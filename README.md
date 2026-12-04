@@ -3,6 +3,31 @@
 DungeonRealms Map is a free, client-side atlas for Minecraft Java Edition 26.3 on Fabric. It covers
 Andalucia and Avalon and works offline.
 
+## Screenshots
+
+[![Cyrennica with the map filters open](docs/screenshots/cyrennica.png)](docs/screenshots/cyrennica.png)
+
+*Cyrennica with the map filters open.*
+
+<table>
+  <tr>
+    <th width="50%">Named elite</th>
+    <th width="50%">Equipment details</th>
+  </tr>
+  <tr>
+    <td>
+      <a href="docs/screenshots/blayshan-elite.png">
+        <img src="docs/screenshots/blayshan-elite.png" alt="Blayshan, The Naga selected on the map with his equipment listed">
+      </a>
+    </td>
+    <td>
+      <a href="docs/screenshots/blayshan-equipment.png">
+        <img src="docs/screenshots/blayshan-equipment.png" alt="Possible stats for Blayshan's Wicked Axe">
+      </a>
+    </td>
+  </tr>
+</table>
+
 ## Why I made this
 
 Hi, I’m pjr8, a current developer on Dungeon Realms. After seeing malware and other problems crop up online lately, I’ve become more careful about what I download and what I ask others to install. I wanted everyone in DungeonRealms to have free access to the same public map information and the ability to verify the mod for themselves.
