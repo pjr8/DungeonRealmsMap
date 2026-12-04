@@ -55,7 +55,7 @@ The atlas includes 85 points of interest, 98 regions, and 10 geography labels.
 
 ## Explore the atlas
 
-The atlas opens around your character in DungeonRealms and remembers your view for each map during the session. Use the world selector to switch between Andalucia, Avalon, and any installed packs. Search accepts names and coordinates and can find places on both maps. Filters, pins, and settings open from the top controls.
+Each time you open the atlas in DungeonRealms, it centers on your character. It remembers your view when you switch between maps during the session. Use the world selector to switch between Andalucia, Avalon, and any installed packs. Search accepts names and coordinates and can find places on both maps. Filters, pins, and settings open from the top controls.
 
 | Input | Action |
 | --- | --- |
