@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "dungeonrealmsmap",
+  "version": "${version}",
+  "name": "DungeonRealms Map",
+  "description": "World map, minimap, and waypoint navigation for DungeonRealms.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.dungeonrealms.map.DungeonRealmsMapClient"]
+  },
+  "depends": {
+    "fabricloader": ">=${loaderVersion}",
+    "fabric-api": ">=${fabricApiVersion}",
+    "minecraft": "${minecraftVersion}",
+    "java": ">=${javaRelease}"
+  }
+}

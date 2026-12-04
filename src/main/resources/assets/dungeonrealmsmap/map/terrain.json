@@ -1,0 +1,525 @@
+{
+  "maps": [
+    {
+      "id": "mainland",
+      "name": "Andalucia",
+      "dimension": "minecraft:overworld",
+      "bounds": {
+        "x1": -1790,
+        "x2": 1551,
+        "z1": -950,
+        "z2": 2301
+      },
+      "tiles": [
+        {
+          "path": "terrain/mainland/-4_-2.png",
+          "x1": -1790,
+          "z1": -950,
+          "x2": -1536,
+          "z2": -512,
+          "width": 254,
+          "height": 438
+        },
+        {
+          "path": "terrain/mainland/-4_-1.png",
+          "x1": -1790,
+          "z1": -512,
+          "x2": -1536,
+          "z2": 0,
+          "width": 254,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-4_0.png",
+          "x1": -1790,
+          "z1": 0,
+          "x2": -1536,
+          "z2": 512,
+          "width": 254,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-4_1.png",
+          "x1": -1790,
+          "z1": 512,
+          "x2": -1536,
+          "z2": 1024,
+          "width": 254,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-4_2.png",
+          "x1": -1790,
+          "z1": 1024,
+          "x2": -1536,
+          "z2": 1536,
+          "width": 254,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-3_-2.png",
+          "x1": -1536,
+          "z1": -950,
+          "x2": -1024,
+          "z2": -512,
+          "width": 512,
+          "height": 438
+        },
+        {
+          "path": "terrain/mainland/-3_-1.png",
+          "x1": -1536,
+          "z1": -512,
+          "x2": -1024,
+          "z2": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-3_0.png",
+          "x1": -1536,
+          "z1": 0,
+          "x2": -1024,
+          "z2": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-3_1.png",
+          "x1": -1536,
+          "z1": 512,
+          "x2": -1024,
+          "z2": 1024,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-3_2.png",
+          "x1": -1536,
+          "z1": 1024,
+          "x2": -1024,
+          "z2": 1536,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-3_3.png",
+          "x1": -1536,
+          "z1": 1536,
+          "x2": -1024,
+          "z2": 2048,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-3_4.png",
+          "x1": -1536,
+          "z1": 2048,
+          "x2": -1024,
+          "z2": 2301,
+          "width": 512,
+          "height": 253
+        },
+        {
+          "path": "terrain/mainland/-2_-2.png",
+          "x1": -1024,
+          "z1": -950,
+          "x2": -512,
+          "z2": -512,
+          "width": 512,
+          "height": 438
+        },
+        {
+          "path": "terrain/mainland/-2_-1.png",
+          "x1": -1024,
+          "z1": -512,
+          "x2": -512,
+          "z2": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-2_0.png",
+          "x1": -1024,
+          "z1": 0,
+          "x2": -512,
+          "z2": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-2_1.png",
+          "x1": -1024,
+          "z1": 512,
+          "x2": -512,
+          "z2": 1024,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-2_2.png",
+          "x1": -1024,
+          "z1": 1024,
+          "x2": -512,
+          "z2": 1536,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-2_3.png",
+          "x1": -1024,
+          "z1": 1536,
+          "x2": -512,
+          "z2": 2048,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-2_4.png",
+          "x1": -1024,
+          "z1": 2048,
+          "x2": -512,
+          "z2": 2301,
+          "width": 512,
+          "height": 253
+        },
+        {
+          "path": "terrain/mainland/-1_-2.png",
+          "x1": -512,
+          "z1": -950,
+          "x2": 0,
+          "z2": -512,
+          "width": 512,
+          "height": 438
+        },
+        {
+          "path": "terrain/mainland/-1_-1.png",
+          "x1": -512,
+          "z1": -512,
+          "x2": 0,
+          "z2": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-1_0.png",
+          "x1": -512,
+          "z1": 0,
+          "x2": 0,
+          "z2": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-1_1.png",
+          "x1": -512,
+          "z1": 512,
+          "x2": 0,
+          "z2": 1024,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-1_2.png",
+          "x1": -512,
+          "z1": 1024,
+          "x2": 0,
+          "z2": 1536,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/-1_3.png",
+          "x1": -512,
+          "z1": 1536,
+          "x2": 0,
+          "z2": 2048,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/0_-2.png",
+          "x1": 0,
+          "z1": -950,
+          "x2": 512,
+          "z2": -512,
+          "width": 512,
+          "height": 438
+        },
+        {
+          "path": "terrain/mainland/0_-1.png",
+          "x1": 0,
+          "z1": -512,
+          "x2": 512,
+          "z2": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/0_0.png",
+          "x1": 0,
+          "z1": 0,
+          "x2": 512,
+          "z2": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/0_1.png",
+          "x1": 0,
+          "z1": 512,
+          "x2": 512,
+          "z2": 1024,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/0_2.png",
+          "x1": 0,
+          "z1": 1024,
+          "x2": 512,
+          "z2": 1536,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/0_3.png",
+          "x1": 0,
+          "z1": 1536,
+          "x2": 512,
+          "z2": 2048,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/1_-2.png",
+          "x1": 512,
+          "z1": -950,
+          "x2": 1024,
+          "z2": -512,
+          "width": 512,
+          "height": 438
+        },
+        {
+          "path": "terrain/mainland/1_-1.png",
+          "x1": 512,
+          "z1": -512,
+          "x2": 1024,
+          "z2": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/1_0.png",
+          "x1": 512,
+          "z1": 0,
+          "x2": 1024,
+          "z2": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/1_1.png",
+          "x1": 512,
+          "z1": 512,
+          "x2": 1024,
+          "z2": 1024,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/1_2.png",
+          "x1": 512,
+          "z1": 1024,
+          "x2": 1024,
+          "z2": 1536,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/1_3.png",
+          "x1": 512,
+          "z1": 1536,
+          "x2": 1024,
+          "z2": 2048,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/2_0.png",
+          "x1": 1024,
+          "z1": 0,
+          "x2": 1536,
+          "z2": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/2_1.png",
+          "x1": 1024,
+          "z1": 512,
+          "x2": 1536,
+          "z2": 1024,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/2_2.png",
+          "x1": 1024,
+          "z1": 1024,
+          "x2": 1536,
+          "z2": 1536,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/2_3.png",
+          "x1": 1024,
+          "z1": 1536,
+          "x2": 1536,
+          "z2": 2048,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/3_0.png",
+          "x1": 1536,
+          "z1": 0,
+          "x2": 1551,
+          "z2": 512,
+          "width": 15,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/3_1.png",
+          "x1": 1536,
+          "z1": 512,
+          "x2": 1551,
+          "z2": 1024,
+          "width": 15,
+          "height": 512
+        },
+        {
+          "path": "terrain/mainland/3_2.png",
+          "x1": 1536,
+          "z1": 1024,
+          "x2": 1551,
+          "z2": 1536,
+          "width": 15,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "avalon",
+      "name": "Avalon",
+      "dimension": "minecraft:overworld",
+      "bounds": {
+        "x1": -2240,
+        "x2": -863,
+        "z1": -3840,
+        "z2": -2463
+      },
+      "tiles": [
+        {
+          "path": "terrain/avalon/-5_-7.png",
+          "x1": -2240,
+          "z1": -3584,
+          "x2": -2048,
+          "z2": -3072,
+          "width": 192,
+          "height": 512
+        },
+        {
+          "path": "terrain/avalon/-4_-7.png",
+          "x1": -2048,
+          "z1": -3584,
+          "x2": -1536,
+          "z2": -3072,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/avalon/-4_-6.png",
+          "x1": -2048,
+          "z1": -3072,
+          "x2": -1536,
+          "z2": -2560,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/avalon/-4_-5.png",
+          "x1": -2048,
+          "z1": -2560,
+          "x2": -1536,
+          "z2": -2463,
+          "width": 512,
+          "height": 97
+        },
+        {
+          "path": "terrain/avalon/-3_-8.png",
+          "x1": -1536,
+          "z1": -3840,
+          "x2": -1024,
+          "z2": -3584,
+          "width": 512,
+          "height": 256
+        },
+        {
+          "path": "terrain/avalon/-3_-7.png",
+          "x1": -1536,
+          "z1": -3584,
+          "x2": -1024,
+          "z2": -3072,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/avalon/-3_-6.png",
+          "x1": -1536,
+          "z1": -3072,
+          "x2": -1024,
+          "z2": -2560,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "terrain/avalon/-3_-5.png",
+          "x1": -1536,
+          "z1": -2560,
+          "x2": -1024,
+          "z2": -2463,
+          "width": 512,
+          "height": 97
+        },
+        {
+          "path": "terrain/avalon/-2_-8.png",
+          "x1": -1024,
+          "z1": -3840,
+          "x2": -863,
+          "z2": -3584,
+          "width": 161,
+          "height": 256
+        },
+        {
+          "path": "terrain/avalon/-2_-7.png",
+          "x1": -1024,
+          "z1": -3584,
+          "x2": -863,
+          "z2": -3072,
+          "width": 161,
+          "height": 512
+        },
+        {
+          "path": "terrain/avalon/-2_-6.png",
+          "x1": -1024,
+          "z1": -3072,
+          "x2": -863,
+          "z2": -2560,
+          "width": 161,
+          "height": 512
+        }
+      ]
+    }
+  ]
+}

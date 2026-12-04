@@ -1,0 +1,9333 @@
+{
+  "categories": [
+    {
+      "id": "dungeon_entrances",
+      "name": "Dungeon entrances",
+      "icon": "dungeon_entrances",
+      "color": "#F0B771",
+      "minZoom": 0.045,
+      "fullscreen": true,
+      "minimap": true,
+      "defaultEnabled": true
+    },
+    {
+      "id": "altar",
+      "name": "Altars",
+      "icon": "altar",
+      "color": "#DBAFF5",
+      "minZoom": 0.23,
+      "fullscreen": true,
+      "minimap": true,
+      "defaultEnabled": true
+    },
+    {
+      "id": "markets",
+      "name": "Markets and merchants",
+      "icon": "markets",
+      "color": "#FFE099",
+      "minZoom": 0.28,
+      "fullscreen": true,
+      "minimap": true,
+      "defaultEnabled": true
+    },
+    {
+      "id": "territory",
+      "name": "Territories",
+      "icon": "territory",
+      "color": "#7EC5DB",
+      "minZoom": 0.14,
+      "fullscreen": true,
+      "minimap": true,
+      "defaultEnabled": false
+    },
+    {
+      "id": "chaotic",
+      "name": "Chaotic Zones",
+      "icon": "chaotic",
+      "color": "#F4867D",
+      "minZoom": 0.14,
+      "fullscreen": true,
+      "minimap": true,
+      "defaultEnabled": false
+    },
+    {
+      "id": "stronghold",
+      "name": "Strongholds",
+      "icon": "stronghold",
+      "color": "#DE9AE7",
+      "minZoom": 0.14,
+      "fullscreen": true,
+      "minimap": true,
+      "defaultEnabled": true
+    },
+    {
+      "id": "named",
+      "name": "Landmarks",
+      "icon": "named",
+      "color": "#F6EDCF",
+      "minZoom": 0.0,
+      "fullscreen": true,
+      "minimap": true,
+      "defaultEnabled": true
+    },
+    {
+      "id": "elite",
+      "name": "Named elites",
+      "icon": "elite",
+      "color": "#F3A266",
+      "minZoom": 0.3,
+      "fullscreen": true,
+      "minimap": true,
+      "defaultEnabled": true
+    }
+  ],
+  "icons": [
+    {
+      "id": "dungeon_entrances",
+      "glyph": "⚔"
+    },
+    {
+      "id": "altar",
+      "glyph": "✦"
+    },
+    {
+      "id": "markets",
+      "glyph": "¤"
+    },
+    {
+      "id": "territory",
+      "glyph": "◆"
+    },
+    {
+      "id": "chaotic",
+      "glyph": "!"
+    },
+    {
+      "id": "stronghold",
+      "glyph": "♜"
+    },
+    {
+      "id": "named",
+      "glyph": "●"
+    },
+    {
+      "id": "elite",
+      "glyph": "♦"
+    }
+  ],
+  "points": [
+    {
+      "id": "mainland.dungeon_entrances.the-bandit-trove",
+      "name": "The Bandit Trove",
+      "category": "dungeon_entrances",
+      "mapId": "mainland",
+      "description": "Dungeon entrance",
+      "x": -977,
+      "y": 62,
+      "z": 742,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.dungeon_entrances.the-conjurer-s-chapel",
+      "name": "The Conjurer's Chapel",
+      "category": "dungeon_entrances",
+      "mapId": "mainland",
+      "description": "Dungeon entrance",
+      "x": -1076,
+      "y": 72,
+      "z": 1001.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.dungeon_entrances.varenglade",
+      "name": "Varenglade",
+      "category": "dungeon_entrances",
+      "mapId": "mainland",
+      "description": "Dungeon entrance",
+      "x": -817.5,
+      "y": 59,
+      "z": 1400.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.dungeon_entrances.the-infernal-abyss",
+      "name": "The Infernal Abyss",
+      "category": "dungeon_entrances",
+      "mapId": "mainland",
+      "description": "Dungeon entrance",
+      "x": -281.5,
+      "y": 28,
+      "z": -478,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.dungeon_entrances.towers-of-the-crystalline-void",
+      "name": "Towers of the Crystalline Void",
+      "category": "dungeon_entrances",
+      "mapId": "mainland",
+      "description": "Dungeon entrance",
+      "x": 938.5,
+      "y": 42,
+      "z": 1054.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.altar.plains-of-cyrene-altar",
+      "name": "Plains of Cyrene Altar",
+      "category": "altar",
+      "mapId": "mainland",
+      "description": "Tier 1 altar",
+      "x": -956.0,
+      "y": 74.0,
+      "z": 744.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.altar.dreadwood-altar",
+      "name": "Dreadwood Altar",
+      "category": "altar",
+      "mapId": "mainland",
+      "description": "Tier 1 altar",
+      "x": -744.0,
+      "y": 49.0,
+      "z": 151.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.altar.naga-temples-altar",
+      "name": "Naga Temples Altar",
+      "category": "altar",
+      "mapId": "mainland",
+      "description": "Tier 3 altar",
+      "x": -108.0,
+      "y": 41.0,
+      "z": -162.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.altar.al-sahra-altar",
+      "name": "Al Sahra Altar",
+      "category": "altar",
+      "mapId": "mainland",
+      "description": "Tier 2 altar",
+      "x": -1126.0,
+      "y": 87.0,
+      "z": 415.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.altar.dark-oak-altar",
+      "name": "Dark Oak Altar",
+      "category": "altar",
+      "mapId": "mainland",
+      "description": "Tier 2 altar",
+      "x": 105.0,
+      "y": 56.0,
+      "z": 738.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.altar.jagged-rocks-altar",
+      "name": "Jagged Rocks Altar",
+      "category": "altar",
+      "mapId": "mainland",
+      "description": "Tier 3 altar",
+      "x": 538.0,
+      "y": 65.0,
+      "z": 1346.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.altar.arid-expanse-altar",
+      "name": "Arid Expanse Altar",
+      "category": "altar",
+      "mapId": "mainland",
+      "description": "Tier 4 altar",
+      "x": 595.0,
+      "y": 73.0,
+      "z": 1517.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.altar.frozen-north-altar",
+      "name": "Frozen North Altar",
+      "category": "altar",
+      "mapId": "mainland",
+      "description": "Tier 4 altar",
+      "x": -885.0,
+      "y": 156.0,
+      "z": -626.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.altar.crestguard-altar",
+      "name": "Crestguard Altar",
+      "category": "altar",
+      "mapId": "mainland",
+      "description": "Tier 5 altar",
+      "x": -1764.0,
+      "y": 116.0,
+      "z": -498.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.crestguard-lower-market-merchant",
+      "name": "Crestguard Lower Market · Merchant",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": -1399.0,
+      "y": 77.0,
+      "z": -557.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.cyrennica-bank-merchant",
+      "name": "Cyrennica Bank · Merchant",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": -360.5,
+      "y": 77.0,
+      "z": 352.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.gloomy-bank-merchant",
+      "name": "Gloomy Bank · Merchant",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": -537.5,
+      "y": 47.0,
+      "z": -99.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.deadpeaks-bank-merchant",
+      "name": "Deadpeaks Bank · Merchant",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": -1155.5,
+      "y": 103.0625,
+      "z": 1060.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.cyrennica-market-merchant",
+      "name": "Cyrennica Market · Merchant",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": -343.5,
+      "y": 77.0,
+      "z": 432.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.crestguard-market-2-merchant",
+      "name": "Crestguard Market 2 · Merchant",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": -1334.5,
+      "y": 77.0,
+      "z": -485.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.dark-oak-bank-merchant",
+      "name": "Dark Oak Bank · Merchant",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": 274.5,
+      "y": 58.0,
+      "z": 1149.0,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.roughblood-bank-merchant",
+      "name": "Roughblood Bank · Merchant",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": -512.0,
+      "y": 66.0,
+      "z": 1577.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.crestguard-lower-market-item-vendor",
+      "name": "Crestguard Lower Market · Item Vendor",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": -1407.0,
+      "y": 77.0,
+      "z": -557.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.andleheim-market-cinder",
+      "name": "Andleheim Market · Cinder",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": 846.5,
+      "y": 36.0625,
+      "z": 1556.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.markets.andleheim-market-ash",
+      "name": "Andleheim Market · Ash",
+      "category": "markets",
+      "mapId": "mainland",
+      "description": "Market or merchant",
+      "x": 846.5,
+      "y": 36.0,
+      "z": 1550.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.tripoli",
+      "name": "Tripoli",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": -1336,
+      "y": 64,
+      "z": 348,
+      "labelStyle": "settlement",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.roughblood",
+      "name": "Roughblood",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": -479,
+      "y": 64,
+      "z": 1518,
+      "labelStyle": "settlement",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.cyrennica",
+      "name": "Cyrennica",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": -246,
+      "y": 64,
+      "z": 412,
+      "labelStyle": "settlement",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.harrison-s-field",
+      "name": "Harrison's Field",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": -600,
+      "y": 64,
+      "z": 688,
+      "labelStyle": "settlement",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.stonehenge",
+      "name": "Stonehenge",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": -968,
+      "y": 64,
+      "z": 733,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.redbeard-s-cove",
+      "name": "Redbeard's Cove",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": 154,
+      "y": 64,
+      "z": 783,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.dark-oak-tavern",
+      "name": "Dark Oak Tavern",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": 271,
+      "y": 64,
+      "z": 1142,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.mountain-camp",
+      "name": "Mountain Camp",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": -1170,
+      "y": 64,
+      "z": 1019,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.gloomy-hollows",
+      "name": "Gloomy Hollows",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": -577,
+      "y": 64,
+      "z": -62,
+      "labelStyle": "settlement",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.crestguard",
+      "name": "Crestguard",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": -1448,
+      "y": 64,
+      "z": -527,
+      "labelStyle": "settlement",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.crestwatch",
+      "name": "Crestwatch",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": -513,
+      "y": 64,
+      "z": -409,
+      "labelStyle": "settlement",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.trollsbane-tavern",
+      "name": "Trollsbane Tavern",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": 962,
+      "y": 64,
+      "z": 1040,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.named.andleheim-pier",
+      "name": "Andleheim Pier",
+      "category": "named",
+      "mapId": "mainland",
+      "description": "Landmark",
+      "x": 854,
+      "y": 64,
+      "z": 1618,
+      "labelStyle": "settlement",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.old-wheat-farmer",
+      "name": "Old Wheat Farmer",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -915.0,
+      "y": 60.0,
+      "z": 939.0,
+      "gear": [
+        {
+          "name": "Tattered Farmer's Boots",
+          "slot": "feet",
+          "tier": 1,
+          "icon": "copper_boots",
+          "stats": [
+            "INT",
+            "VIT",
+            "HEALING",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "The Scythe of Harvest",
+          "slot": "hand",
+          "tier": 1,
+          "icon": "copper_hoe",
+          "stats": [
+            "ICE DMG",
+            "CLEAVE",
+            "vs. MONSTERS"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.old-carrot-farmer",
+      "name": "Old Carrot Farmer",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -282.5,
+      "y": 60.0,
+      "z": 654.5,
+      "gear": [
+        {
+          "name": "Bloodstained Farmer's Hat",
+          "slot": "head",
+          "tier": 1,
+          "icon": "copper_helmet",
+          "stats": [
+            "VIT",
+            "STR",
+            "THORNS",
+            "BLOCK"
+          ]
+        },
+        {
+          "name": "The Shovel of Harvest",
+          "slot": "hand",
+          "tier": 1,
+          "icon": "copper_shovel",
+          "stats": [
+            "POISON DMG",
+            "CRUSHING",
+            "vs. PLAYERS",
+            "PIERCING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.adra-the-shrine-guardian",
+      "name": "Adra, The Shrine Guardian",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -685.5,
+      "y": 43.0,
+      "z": -79.5,
+      "gear": [
+        {
+          "name": "Adra's Cloak",
+          "slot": "legs",
+          "tier": 1,
+          "icon": "copper_leggings",
+          "stats": [
+            "STR",
+            "INT",
+            "ELEMENTAL RESISTANCE",
+            "THORNS"
+          ]
+        },
+        {
+          "name": "Shrinekeeper",
+          "slot": "hand",
+          "tier": 1,
+          "icon": "copper_axe",
+          "stats": [
+            "PURE DMG",
+            "ICE DMG",
+            "SHATTER"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.mitsuki-the-dominator",
+      "name": "Mitsuki, The Dominator",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -946.5,
+      "y": 72.0,
+      "z": 738.5,
+      "gear": [
+        {
+          "name": "Mitsuki's Tarnished Copper Plate",
+          "slot": "chest",
+          "tier": 1,
+          "icon": "copper_chestplate",
+          "stats": [
+            "DEX",
+            "INT",
+            "DODGE",
+            "REFLECT"
+          ]
+        },
+        {
+          "name": "Mitsuki's Sword of Bloodthirst",
+          "slot": "hand",
+          "tier": 1,
+          "icon": "copper_sword",
+          "stats": [
+            "VOID DMG",
+            "LIFE STEAL",
+            "EXECUTE"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.shog-the-overseer",
+      "name": "Shog, The Overseer",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1013.0,
+      "y": 102.0,
+      "z": 291.5,
+      "gear": [
+        {
+          "name": "Overseer's Sabatons",
+          "slot": "feet",
+          "tier": 2,
+          "icon": "chainmail_boots",
+          "stats": [
+            "STR",
+            "VIT",
+            "BLOCK",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "Overseer's Engraved Waraxe",
+          "slot": "hand",
+          "tier": 2,
+          "icon": "stone_axe",
+          "stats": [
+            "FIRE DMG",
+            "CRITICAL HIT",
+            "vs. MONSTERS"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.captain-redbeard",
+      "name": "Captain Redbeard",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 128.5,
+      "y": 54.0,
+      "z": 768.5,
+      "gear": [
+        {
+          "name": "Redbeard's Captain Hat",
+          "slot": "head",
+          "tier": 2,
+          "icon": "chainmail_helmet",
+          "stats": [
+            "DEX",
+            "STR",
+            "GEM FIND",
+            "DODGE"
+          ]
+        },
+        {
+          "name": "The Rival's Saber",
+          "slot": "hand",
+          "tier": 2,
+          "icon": "stone_sword",
+          "stats": [
+            "ICE DMG",
+            "EXECUTE",
+            "PIERCING",
+            "vs. ELITES"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.raelynn-the-crimson-sorceress",
+      "name": "Raelynn, The Crimson Sorceress",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1077.0,
+      "y": 69.0,
+      "z": 1028.5,
+      "gear": [
+        {
+          "name": "Robes of the Deceased",
+          "slot": "chest",
+          "tier": 2,
+          "icon": "chainmail_chestplate",
+          "stats": [
+            "INT",
+            "DEX",
+            "ELEMENTAL RESISTANCE",
+            "REFLECT"
+          ]
+        },
+        {
+          "name": "Vindicta Requia",
+          "slot": "hand",
+          "tier": 2,
+          "icon": "stone_sword",
+          "stats": [
+            "VOID DMG",
+            "CLEAVE",
+            "LIFE STEAL"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.the-nest-queen",
+      "name": "The Nest Queen",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 289.5,
+      "y": 33.0,
+      "z": 823.5,
+      "gear": [
+        {
+          "name": "Queen's Looted Leggings",
+          "slot": "legs",
+          "tier": 2,
+          "icon": "chainmail_leggings",
+          "stats": [
+            "INT",
+            "VIT",
+            "ITEM FIND",
+            "THORNS"
+          ]
+        },
+        {
+          "name": "The Nest Queen's Fang",
+          "slot": "hand",
+          "tier": 2,
+          "icon": "stone_hoe",
+          "stats": [
+            "POISON DMG",
+            "CLEAVE",
+            "PIERCING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.merida-the-huntress",
+      "name": "Merida, The Huntress",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1630.5,
+      "y": 64.0,
+      "z": 588.5,
+      "gear": [
+        {
+          "name": "Merida's Thorned Slippers",
+          "slot": "feet",
+          "tier": 2,
+          "icon": "chainmail_boots",
+          "stats": [
+            "DEX",
+            "VIT",
+            "DODGE",
+            "ITEM FIND",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "Death's Whisper",
+          "slot": "offhand",
+          "tier": 2,
+          "icon": "crossbow",
+          "stats": [
+            "LIGHTNING DMG",
+            "EXECUTE",
+            "IMPALE",
+            "SLOW"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.cop-jak",
+      "name": "Cop'Jak",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -81.5,
+      "y": 98.0,
+      "z": 1270.0,
+      "gear": [
+        {
+          "name": "Cop'Jak's Chainlinked Leggings",
+          "slot": "legs",
+          "tier": 2,
+          "icon": "chainmail_leggings",
+          "stats": [
+            "STR",
+            "VIT",
+            "THORNS",
+            "BLOCK"
+          ]
+        },
+        {
+          "name": "Cop'Jak's Deadly War Axe",
+          "slot": "hand",
+          "tier": 2,
+          "icon": "stone_axe",
+          "stats": [
+            "SHATTER",
+            "CRITICAL HIT",
+            "CRUSHING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.taylor-the-helmchen-lord",
+      "name": "Taylor, The Helmchen Lord",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1034.5,
+      "y": 117.0,
+      "z": 1262.5,
+      "gear": [
+        {
+          "name": "Royal Helm of Helmchen",
+          "slot": "head",
+          "tier": 2,
+          "icon": "chainmail_helmet",
+          "stats": [
+            "VIT",
+            "INT",
+            "BLOCK",
+            "DODGE"
+          ]
+        },
+        {
+          "name": "Helmchen Family Mace",
+          "slot": "hand",
+          "tier": 2,
+          "icon": "stone_shovel",
+          "stats": [
+            "PURE DMG",
+            "CRUSHING",
+            "CRITICAL HIT",
+            "vs. PLAYERS"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.ragnar-the-commander",
+      "name": "Ragnar, The Commander",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1197.0,
+      "y": 85.0,
+      "z": 143.0,
+      "gear": [
+        {
+          "name": "Ironclad Walkers",
+          "slot": "feet",
+          "tier": 3,
+          "icon": "iron_boots",
+          "stats": [
+            "VIT",
+            "STR",
+            "BLOCK",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "Fearstriker",
+          "slot": "hand",
+          "tier": 3,
+          "icon": "iron_shovel",
+          "stats": [
+            "PURE DMG",
+            "ACCURACY",
+            "CRUSHING",
+            "vs. PLAYERS"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.pyro-the-crazed-bandit",
+      "name": "Pyro, The Crazed Bandit",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -255.5,
+      "y": 38.0,
+      "z": -399.5,
+      "gear": [
+        {
+          "name": "Pyro's Loaded Leggings",
+          "slot": "legs",
+          "tier": 3,
+          "icon": "iron_leggings",
+          "stats": [
+            "STR",
+            "INT",
+            "ELEMENTAL RESISTANCE",
+            "REFLECT"
+          ]
+        },
+        {
+          "name": "Pyro Bandit's Molten Axe",
+          "slot": "hand",
+          "tier": 3,
+          "icon": "iron_axe",
+          "stats": [
+            "FIRE DMG",
+            "CRITICAL HIT",
+            "vs. MONSTERS",
+            "GLOWING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.yakhel-the-ravager",
+      "name": "Yakhel, The Ravager",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1585.5,
+      "y": 88.0,
+      "z": 401.5,
+      "gear": [
+        {
+          "name": "Yakhel's Dusty Footwear",
+          "slot": "feet",
+          "tier": 3,
+          "icon": "iron_boots",
+          "stats": [
+            "DEX",
+            "STR",
+            "DODGE",
+            "KEY FIND",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "Yakhel's Haunted Crossbow",
+          "slot": "offhand",
+          "tier": 3,
+          "icon": "crossbow",
+          "stats": [
+            "LIGHTNING DMG",
+            "PIERCING",
+            "CHAIN",
+            "EXECUTE"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.the-king-of-greed",
+      "name": "The King of Greed",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 657.0,
+      "y": 120.0,
+      "z": 836.0,
+      "gear": [
+        {
+          "name": "The Crown of Greed",
+          "slot": "head",
+          "tier": 3,
+          "icon": "iron_helmet",
+          "stats": [
+            "VIT",
+            "DEX",
+            "ITEM FIND",
+            "GEM FIND"
+          ]
+        },
+        {
+          "name": "The Thieving Mace of Greed",
+          "slot": "hand",
+          "tier": 3,
+          "icon": "iron_shovel",
+          "stats": [
+            "LIGHTNING DMG",
+            "FIRE DMG",
+            "CRITICAL HIT",
+            "LIFE STEAL"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.zion-the-skeleton-king",
+      "name": "Zion, The Skeleton King",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -459.5,
+      "y": 25.0,
+      "z": 1512.5,
+      "gear": [
+        {
+          "name": "Zion's Soul-Fused Armor",
+          "slot": "chest",
+          "tier": 3,
+          "icon": "iron_chestplate",
+          "stats": [
+            "DEX",
+            "VIT",
+            "DODGE",
+            "HEALING"
+          ]
+        },
+        {
+          "name": "Zion's Sword of Banishment",
+          "slot": "hand",
+          "tier": 3,
+          "icon": "iron_sword",
+          "stats": [
+            "PURE DMG",
+            "PIERCING",
+            "LIFE STEAL"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.siora-the-shaman",
+      "name": "Siora, The Shaman",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -84.5,
+      "y": 31.0,
+      "z": -251.5,
+      "gear": [
+        {
+          "name": "Rustic Treads",
+          "slot": "feet",
+          "tier": 3,
+          "icon": "iron_boots",
+          "stats": [
+            "INT",
+            "VIT",
+            "HEALING",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "Harvester of Life",
+          "slot": "hand",
+          "tier": 3,
+          "icon": "iron_hoe",
+          "stats": [
+            "PURE DMG",
+            "LIFE STEAL",
+            "CLEAVE",
+            "vs. ELITES"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.redeye-the-exiled-bandit",
+      "name": "Redeye, The Exiled Bandit",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 184.0,
+      "y": 86.0,
+      "z": -618.0,
+      "gear": [
+        {
+          "name": "Redeye's Plate of the North",
+          "slot": "chest",
+          "tier": 3,
+          "icon": "iron_chestplate",
+          "stats": [
+            "INT",
+            "DEX",
+            "ITEM FIND",
+            "DODGE"
+          ]
+        },
+        {
+          "name": "Redeye's Frigid Crossbow",
+          "slot": "offhand",
+          "tier": 3,
+          "icon": "crossbow",
+          "stats": [
+            "ICE DMG",
+            "SLOW",
+            "CRITICAL HIT",
+            "MULTISHOT"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.azemar-the-great-knight",
+      "name": "Azemar, The Great Knight",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 849.0,
+      "y": 62.0625,
+      "z": 1313.0,
+      "gear": [
+        {
+          "name": "Full Helmet of the Damned",
+          "slot": "head",
+          "tier": 3,
+          "icon": "iron_helmet",
+          "stats": [
+            "DEX",
+            "STR",
+            "DODGE",
+            "BLOCK"
+          ]
+        },
+        {
+          "name": "Lightsbane",
+          "slot": "hand",
+          "tier": 3,
+          "icon": "iron_sword",
+          "stats": [
+            "VOID DMG",
+            "ACCURACY",
+            "CRITICAL HIT",
+            "EXECUTE"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.collector-of-treasure",
+      "name": "Collector of Treasure",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1255.5,
+      "y": 143.0,
+      "z": 1027.5,
+      "gear": [
+        {
+          "name": "The Collector's Shimmering Garbs",
+          "slot": "legs",
+          "tier": 4,
+          "icon": "diamond_leggings",
+          "stats": [
+            "VIT",
+            "STR",
+            "ITEM FIND",
+            "GEM FIND"
+          ]
+        },
+        {
+          "name": "The Collector's Shiny Mace",
+          "slot": "hand",
+          "tier": 4,
+          "icon": "diamond_shovel",
+          "stats": [
+            "ICE DMG",
+            "CRITICAL HIT",
+            "vs. MONSTERS"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.sylasia-the-mender",
+      "name": "Sylasia, The Mender",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 611.5,
+      "y": 86.0,
+      "z": 1753.5,
+      "gear": [
+        {
+          "name": "Fairysilk Robes",
+          "slot": "chest",
+          "tier": 4,
+          "icon": "diamond_chestplate",
+          "stats": [
+            "INT",
+            "VIT",
+            "HEALING",
+            "REFLECT"
+          ]
+        },
+        {
+          "name": "The Earthweaver",
+          "slot": "hand",
+          "tier": 4,
+          "icon": "diamond_hoe",
+          "stats": [
+            "PURE DMG",
+            "LIFE STEAL",
+            "CLEAVE"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.larith-the-guardian",
+      "name": "Larith, The Guardian",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 291.5,
+      "y": 105.0,
+      "z": -464.5,
+      "gear": [
+        {
+          "name": "Crown of Everlasting Prestige",
+          "slot": "head",
+          "tier": 4,
+          "icon": "diamond_helmet",
+          "stats": [
+            "DEX",
+            "STR",
+            "ITEM FIND",
+            "DODGE"
+          ]
+        },
+        {
+          "name": "Crossbow of Eternal Glory",
+          "slot": "offhand",
+          "tier": 4,
+          "icon": "crossbow",
+          "stats": [
+            "ICE DMG",
+            "SLOW",
+            "ACCURACY",
+            "IMPALE"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.zephyr-the-grand-wizard",
+      "name": "Zephyr, The Grand Wizard",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -798.5,
+      "y": 115.0,
+      "z": 1566.5,
+      "gear": [
+        {
+          "name": "Zephyr's Hood of Illusion",
+          "slot": "head",
+          "tier": 4,
+          "icon": "diamond_helmet",
+          "stats": [
+            "INT",
+            "DEX",
+            "REFLECT",
+            "COOLDOWN RECOVERY"
+          ]
+        },
+        {
+          "name": "Zephyr's Arcane Scythe",
+          "slot": "hand",
+          "tier": 4,
+          "icon": "diamond_hoe",
+          "stats": [
+            "VOID DMG",
+            "FIRE DMG",
+            "LIGHTNING DMG",
+            "ICE DMG"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.drak-thul-the-scourge",
+      "name": "Drak'Thul, The Scourge",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -46.5,
+      "y": 126.0,
+      "z": 1702.5,
+      "gear": [
+        {
+          "name": "Hellfire Stompers",
+          "slot": "feet",
+          "tier": 4,
+          "icon": "diamond_boots",
+          "stats": [
+            "STR",
+            "INT",
+            "BLOCK",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "Cleaver of Abaddon",
+          "slot": "hand",
+          "tier": 4,
+          "icon": "diamond_axe",
+          "stats": [
+            "FIRE DMG",
+            "CRITICAL HIT",
+            "CRUSHING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.mother-of-doom",
+      "name": "Mother of Doom",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 450.0,
+      "y": 62.0,
+      "z": 809.5,
+      "gear": [
+        {
+          "name": "Mother of Doom's Crystalhide Plate",
+          "slot": "chest",
+          "tier": 4,
+          "icon": "diamond_chestplate",
+          "stats": [
+            "DEX",
+            "INT",
+            "REFLECT",
+            "THORNS"
+          ]
+        },
+        {
+          "name": "Mother of Doom's Poisonous Fang",
+          "slot": "hand",
+          "tier": 4,
+          "icon": "diamond_sword",
+          "stats": [
+            "POISON DMG",
+            "PIERCING",
+            "EXECUTE",
+            "vs. PLAYERS"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.blayshan-the-naga",
+      "name": "Blayshan, The Naga",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -281.5,
+      "y": 85.0,
+      "z": -209.5,
+      "gear": [
+        {
+          "name": "Blayshan's Thorned Leggings",
+          "slot": "legs",
+          "tier": 4,
+          "icon": "diamond_leggings",
+          "stats": [
+            "STR",
+            "INT",
+            "THORNS"
+          ]
+        },
+        {
+          "name": "Blayshan's Wicked Axe",
+          "slot": "hand",
+          "tier": 4,
+          "icon": "diamond_axe",
+          "stats": [
+            "ICE DMG",
+            "PURE DMG",
+            "SHATTER",
+            "CRITICAL HIT"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.the-forgotten-librarian",
+      "name": "The Forgotten Librarian",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -981.5,
+      "y": 106.75,
+      "z": -842.5,
+      "gear": [
+        {
+          "name": "Heavy Book Platemail",
+          "slot": "chest",
+          "tier": 5,
+          "icon": "golden_chestplate",
+          "stats": [
+            "VIT",
+            "STR",
+            "BLOCK",
+            "GEM FIND"
+          ]
+        },
+        {
+          "name": "The Golden Glaive",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_shovel",
+          "stats": [
+            "PURE DMG",
+            "SHATTER",
+            "CRUSHING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.the-dark-one",
+      "name": "The Dark One",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1077.5,
+      "y": 74.0,
+      "z": -116.5,
+      "gear": [
+        {
+          "name": "Void Striders",
+          "slot": "feet",
+          "tier": 5,
+          "icon": "golden_boots",
+          "stats": [
+            "DEX",
+            "INT",
+            "DODGE",
+            "ITEM FIND",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "Weaver of Shadows",
+          "slot": "offhand",
+          "tier": 5,
+          "icon": "crossbow",
+          "stats": [
+            "VOID DMG",
+            "CRITICAL HIT",
+            "MULTISHOT",
+            "CHAIN",
+            "PIERCING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.valkir-the-storm-caller",
+      "name": "Valkir, The Storm Caller",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 346.5,
+      "y": 157.0,
+      "z": 1901.5,
+      "gear": [
+        {
+          "name": "Storm Caller's Platemail",
+          "slot": "chest",
+          "tier": 5,
+          "icon": "golden_chestplate",
+          "stats": [
+            "DEX",
+            "STR",
+            "KEY FIND",
+            "ELEMENTAL RESISTANCE"
+          ]
+        },
+        {
+          "name": "The Stormweaver",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_sword",
+          "stats": [
+            "LIGHTNING DMG",
+            "CRITICAL HIT",
+            "EXECUTE",
+            "PIERCING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.the-blood-butcher",
+      "name": "The Blood Butcher",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1227.5,
+      "y": 65.5,
+      "z": 1319.5,
+      "gear": [
+        {
+          "name": "The Butcher's Apron",
+          "slot": "legs",
+          "tier": 5,
+          "icon": "golden_leggings",
+          "stats": [
+            "STR",
+            "INT",
+            "BLOCK",
+            "ELEMENTAL RESISTANCE"
+          ]
+        },
+        {
+          "name": "The Butcher's Cleaver",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_axe",
+          "stats": [
+            "FIRE DMG",
+            "vs. MONSTERS",
+            "LIFE STEAL",
+            "CRITICAL HIT"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.skarr-the-conqueror",
+      "name": "Skarr, The Conqueror",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 972.0,
+      "y": 134.0,
+      "z": 580.5,
+      "gear": [
+        {
+          "name": "Conqueror's War-stained Boots",
+          "slot": "feet",
+          "tier": 5,
+          "icon": "golden_boots",
+          "stats": [
+            "VIT",
+            "DEX",
+            "DODGE",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "Heart of Rebellion",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_shovel",
+          "stats": [
+            "LIGHTNING DMG",
+            "ACCURACY",
+            "SHATTER",
+            "CRITICAL HIT"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.krell-the-general",
+      "name": "Krell, The General",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": 90.5,
+      "y": 153.0,
+      "z": 1794.5,
+      "gear": [
+        {
+          "name": "Krell's Peaked Helm",
+          "slot": "head",
+          "tier": 5,
+          "icon": "golden_helmet",
+          "stats": [
+            "VIT",
+            "STR",
+            "BLOCK",
+            "COOLDOWN RECOVERY"
+          ]
+        },
+        {
+          "name": "Siegebreaker",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_shovel",
+          "stats": [
+            "PURE DMG",
+            "CRUSHING",
+            "EXECUTE",
+            "CLEAVE"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.priscilla-the-ice-queen",
+      "name": "Priscilla, The Ice Queen",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1274.5,
+      "y": 45.5,
+      "z": -672.5,
+      "gear": [
+        {
+          "name": "Frozen Silk Pants",
+          "slot": "legs",
+          "tier": 5,
+          "icon": "golden_leggings",
+          "stats": [
+            "DEX",
+            "INT",
+            "REFLECT",
+            "DODGE"
+          ]
+        },
+        {
+          "name": "Priscilla's Frozen Longsword",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_sword",
+          "stats": [
+            "ICE DMG",
+            "CRITICAL HIT",
+            "ACCURACY",
+            "EXECUTE"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "mainland.elite.xul-grath-the-champion",
+      "name": "Xul'Grath, The Champion",
+      "category": "elite",
+      "mapId": "mainland",
+      "description": "Named elite site",
+      "x": -1628.0,
+      "y": 77.0,
+      "z": 1312.0,
+      "gear": [
+        {
+          "name": "Xul'Grath's Warded Leggings of the Underworld",
+          "slot": "legs",
+          "tier": 5,
+          "icon": "golden_leggings",
+          "stats": [
+            "STR",
+            "DEX",
+            "BLOCK",
+            "DODGE",
+            "ELEMENTAL RESISTANCE"
+          ]
+        },
+        {
+          "name": "Xul'Grath's Axe of Banishment",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_axe",
+          "stats": [
+            "PURE DMG",
+            "SHATTER",
+            "CRITICAL HIT",
+            "CRUSHING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.markets.avalon-bank-merchant",
+      "name": "Avalon Bank · Merchant",
+      "category": "markets",
+      "mapId": "avalon",
+      "description": "Market or merchant",
+      "x": -1304.5,
+      "y": 193.0,
+      "z": -3380.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.markets.avalon-stronghold-merchant",
+      "name": "Avalon Stronghold · Merchant",
+      "category": "markets",
+      "mapId": "avalon",
+      "description": "Market or merchant",
+      "x": -1570.5,
+      "y": 89.0,
+      "z": -2661.5,
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.named.avalon-city",
+      "name": "Avalon City",
+      "category": "named",
+      "mapId": "avalon",
+      "description": "Landmark",
+      "x": -1295.5,
+      "y": 193,
+      "z": -3371.5,
+      "labelStyle": "settlement",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.named.avalon-crossroads",
+      "name": "Avalon Crossroads",
+      "category": "named",
+      "mapId": "avalon",
+      "description": "Landmark",
+      "x": -1575.5,
+      "y": 83,
+      "z": -2978.5,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.named.eternal-caverns",
+      "name": "Eternal Caverns",
+      "category": "named",
+      "mapId": "avalon",
+      "description": "Landmark",
+      "x": -1973.5,
+      "y": 138,
+      "z": -3169.5,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.named.forge",
+      "name": "Forge",
+      "category": "named",
+      "mapId": "avalon",
+      "description": "Landmark",
+      "x": -1015.5,
+      "y": 88,
+      "z": -3400.5,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.named.dwarven-mines",
+      "name": "Dwarven Mines",
+      "category": "named",
+      "mapId": "avalon",
+      "description": "Landmark",
+      "x": -1696.5,
+      "y": 77,
+      "z": -3360.5,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.named.nymph-caverns",
+      "name": "Nymph Caverns",
+      "category": "named",
+      "mapId": "avalon",
+      "description": "Landmark",
+      "x": -1255.5,
+      "y": 89,
+      "z": -2950.5,
+      "labelStyle": "landmark",
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.elite.impa-the-impaler",
+      "name": "Impa, The Impaler",
+      "category": "elite",
+      "mapId": "avalon",
+      "description": "Named elite site",
+      "x": -1055.0,
+      "y": 105.0,
+      "z": -3636.0,
+      "gear": [
+        {
+          "name": "Skeletal Death Walkers",
+          "slot": "feet",
+          "tier": 4,
+          "icon": "diamond_boots",
+          "stats": [
+            "DEX",
+            "VIT",
+            "DODGE",
+            "MOVEMENT SPEED"
+          ]
+        },
+        {
+          "name": "Impa's Dreaded Longsword",
+          "slot": "hand",
+          "tier": 4,
+          "icon": "diamond_sword",
+          "stats": [
+            "LIGHTNING DMG",
+            "ACCURACY",
+            "PIERCING",
+            "vs. ELITES"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.elite.duranor-the-enslaver",
+      "name": "Duranor, The Enslaver",
+      "category": "elite",
+      "mapId": "avalon",
+      "description": "Named elite site",
+      "x": -1691.5,
+      "y": 79.0,
+      "z": -3385.5,
+      "gear": [
+        {
+          "name": "Duranor's Robust Crown",
+          "slot": "head",
+          "tier": 4,
+          "icon": "diamond_helmet",
+          "stats": [
+            "VIT",
+            "STR",
+            "BLOCK",
+            "HEALING"
+          ]
+        },
+        {
+          "name": "Duranor's Mace of Torture",
+          "slot": "hand",
+          "tier": 4,
+          "icon": "diamond_shovel",
+          "stats": [
+            "FIRE DMG",
+            "PURE DMG",
+            "CRUSHING",
+            "CRITICAL HIT"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.elite.arethusa-the-empress",
+      "name": "Arethusa, The Empress",
+      "category": "elite",
+      "mapId": "avalon",
+      "description": "Named elite site",
+      "x": -1394.5,
+      "y": 85.0,
+      "z": -2896.5,
+      "gear": [
+        {
+          "name": "Fungi Robe",
+          "slot": "chest",
+          "tier": 5,
+          "icon": "golden_chestplate",
+          "stats": [
+            "INT",
+            "VIT",
+            "THORNS",
+            "HEALING"
+          ]
+        },
+        {
+          "name": "The Harvester",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_hoe",
+          "stats": [
+            "POISON DMG",
+            "CRITICAL HIT",
+            "CLEAVE",
+            "ACCURACY"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.elite.ben-the-undead-chef",
+      "name": "Ben, The Undead Chef",
+      "category": "elite",
+      "mapId": "avalon",
+      "description": "Named elite site",
+      "x": -1513.5,
+      "y": 96.0,
+      "z": -3037.0,
+      "gear": [
+        {
+          "name": "Chef's Legendary Toque Blanche",
+          "slot": "head",
+          "tier": 5,
+          "icon": "golden_helmet",
+          "stats": [
+            "DEX",
+            "VIT",
+            "HEALING",
+            "DODGE"
+          ]
+        },
+        {
+          "name": "Cursed Filet Knife",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_sword",
+          "stats": [
+            "FIRE DMG",
+            "ACCURACY",
+            "PIERCING",
+            "LIFE STEAL"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    },
+    {
+      "id": "avalon.elite.kilatan-the-daemon-lord",
+      "name": "Kilatan, The Daemon Lord",
+      "category": "elite",
+      "mapId": "avalon",
+      "description": "Named elite site",
+      "x": -1002.5,
+      "y": 91.5,
+      "z": -3400.5,
+      "gear": [
+        {
+          "name": "Kilatan's Legendary Platelegs",
+          "slot": "legs",
+          "tier": 5,
+          "icon": "golden_leggings",
+          "stats": [
+            "INT",
+            "STR",
+            "HEALING",
+            "DODGE"
+          ]
+        },
+        {
+          "name": "Kilatan's Reaver of Destruction",
+          "slot": "hand",
+          "tier": 5,
+          "icon": "golden_hoe",
+          "stats": [
+            "FIRE DMG",
+            "CLEAVE",
+            "LIFE STEAL",
+            "PIERCING"
+          ]
+        }
+      ],
+      "action": "setWaypoint"
+    }
+  ],
+  "regions": [
+    {
+      "id": "mainland.territory.blayshan-s-tree",
+      "name": "Blayshan's Tree",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 5v5 outpost",
+      "x": -272,
+      "y": 64,
+      "z": -170,
+      "vertices": [
+        {
+          "x": -270.0,
+          "z": -122.0
+        },
+        {
+          "x": -232.0,
+          "z": -149.0
+        },
+        {
+          "x": -235.0,
+          "z": -207.0
+        },
+        {
+          "x": -295.0,
+          "z": -219.0
+        },
+        {
+          "x": -313.0,
+          "z": -176.0
+        },
+        {
+          "x": -313.0,
+          "z": -139.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.zephyr-s-tower",
+      "name": "Zephyr's Tower",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 3v3 outpost",
+      "x": -841,
+      "y": 64,
+      "z": 1566,
+      "vertices": [
+        {
+          "x": -762.0,
+          "z": 1632.0
+        },
+        {
+          "x": -762.0,
+          "z": 1516.0
+        },
+        {
+          "x": -830.0,
+          "z": 1516.0
+        },
+        {
+          "x": -873.0,
+          "z": 1501.0
+        },
+        {
+          "x": -907.0,
+          "z": 1514.0
+        },
+        {
+          "x": -920.0,
+          "z": 1579.0
+        },
+        {
+          "x": -877.0,
+          "z": 1632.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.fort-ironcrown",
+      "name": "Fort Ironcrown",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 3v3 outpost",
+      "x": 80,
+      "y": 64,
+      "z": 1792,
+      "vertices": [
+        {
+          "x": 3.0,
+          "z": 1831.0
+        },
+        {
+          "x": 42.0,
+          "z": 1869.0
+        },
+        {
+          "x": 97.0,
+          "z": 1869.0
+        },
+        {
+          "x": 157.0,
+          "z": 1839.0
+        },
+        {
+          "x": 157.0,
+          "z": 1747.0
+        },
+        {
+          "x": 129.0,
+          "z": 1715.0
+        },
+        {
+          "x": 63.0,
+          "z": 1718.0
+        },
+        {
+          "x": 11.0,
+          "z": 1760.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.dead-peaks-quarry",
+      "name": "Dead Peaks Quarry",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 4v4 outpost",
+      "x": -1286,
+      "y": 64,
+      "z": 1329,
+      "vertices": [
+        {
+          "x": -1211.0,
+          "z": 1332.0
+        },
+        {
+          "x": -1205.0,
+          "z": 1332.0
+        },
+        {
+          "x": -1205.0,
+          "z": 1313.0
+        },
+        {
+          "x": -1216.0,
+          "z": 1313.0
+        },
+        {
+          "x": -1216.0,
+          "z": 1292.0
+        },
+        {
+          "x": -1236.0,
+          "z": 1292.0
+        },
+        {
+          "x": -1236.0,
+          "z": 1256.0
+        },
+        {
+          "x": -1249.0,
+          "z": 1256.0
+        },
+        {
+          "x": -1249.0,
+          "z": 1248.0
+        },
+        {
+          "x": -1343.0,
+          "z": 1248.0
+        },
+        {
+          "x": -1366.0,
+          "z": 1303.0
+        },
+        {
+          "x": -1366.0,
+          "z": 1410.0
+        },
+        {
+          "x": -1211.0,
+          "z": 1410.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.frozen-abyss",
+      "name": "Frozen Abyss",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 3v3 outpost",
+      "x": -950,
+      "y": 64,
+      "z": -213,
+      "vertices": [
+        {
+          "x": -1040.0,
+          "z": -205.0
+        },
+        {
+          "x": -1000.0,
+          "z": -205.0
+        },
+        {
+          "x": -977.0,
+          "z": -165.0
+        },
+        {
+          "x": -910.0,
+          "z": -165.0
+        },
+        {
+          "x": -893.0,
+          "z": -141.0
+        },
+        {
+          "x": -886.0,
+          "z": -149.0
+        },
+        {
+          "x": -879.0,
+          "z": -157.0
+        },
+        {
+          "x": -872.0,
+          "z": -165.0
+        },
+        {
+          "x": -865.0,
+          "z": -173.0
+        },
+        {
+          "x": -858.0,
+          "z": -181.0
+        },
+        {
+          "x": -854.0,
+          "z": -186.0
+        },
+        {
+          "x": -854.0,
+          "z": -285.0
+        },
+        {
+          "x": -1035.0,
+          "z": -285.0
+        },
+        {
+          "x": -1040.0,
+          "z": -271.0
+        },
+        {
+          "x": -1047.0,
+          "z": -251.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.chief-s-glory",
+      "name": "Chief's Glory",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 1v1 outpost",
+      "x": 974,
+      "y": 64,
+      "z": 556,
+      "vertices": [
+        {
+          "x": 912.0,
+          "z": 671.0
+        },
+        {
+          "x": 1036.0,
+          "z": 671.0
+        },
+        {
+          "x": 1036.0,
+          "z": 440.0
+        },
+        {
+          "x": 912.0,
+          "z": 440.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.bone-s-maw",
+      "name": "Bone's Maw",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 3v3 outpost",
+      "x": -46,
+      "y": 64,
+      "z": 1633,
+      "vertices": [
+        {
+          "x": 85.0,
+          "z": 1717.0
+        },
+        {
+          "x": 71.0,
+          "z": 1646.0
+        },
+        {
+          "x": 31.0,
+          "z": 1563.0
+        },
+        {
+          "x": -72.0,
+          "z": 1528.0
+        },
+        {
+          "x": -97.0,
+          "z": 1528.0
+        },
+        {
+          "x": -123.0,
+          "z": 1570.0
+        },
+        {
+          "x": -158.0,
+          "z": 1570.0
+        },
+        {
+          "x": -177.0,
+          "z": 1552.0
+        },
+        {
+          "x": -177.0,
+          "z": 1670.0
+        },
+        {
+          "x": -98.0,
+          "z": 1704.0
+        },
+        {
+          "x": -86.0,
+          "z": 1723.0
+        },
+        {
+          "x": -40.0,
+          "z": 1738.0
+        },
+        {
+          "x": -3.0,
+          "z": 1719.0
+        },
+        {
+          "x": 61.0,
+          "z": 1719.0
+        },
+        {
+          "x": 63.0,
+          "z": 1718.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.maltai",
+      "name": "Maltai",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 5v5 outpost",
+      "x": -1550,
+      "y": 64,
+      "z": 1288,
+      "vertices": [
+        {
+          "x": -1665.0,
+          "z": 1410.0
+        },
+        {
+          "x": -1435.0,
+          "z": 1410.0
+        },
+        {
+          "x": -1435.0,
+          "z": 1245.0
+        },
+        {
+          "x": -1463.0,
+          "z": 1202.0
+        },
+        {
+          "x": -1524.0,
+          "z": 1165.0
+        },
+        {
+          "x": -1665.0,
+          "z": 1165.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.steelpeak-mines",
+      "name": "Steelpeak Mines",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": -1584.0,
+      "y": 64,
+      "z": 1001.0,
+      "vertices": [
+        {
+          "x": -1665.0,
+          "z": 945.0
+        },
+        {
+          "x": -1702.0,
+          "z": 945.0
+        },
+        {
+          "x": -1702.0,
+          "z": 1040.0
+        },
+        {
+          "x": -1665.0,
+          "z": 1040.0
+        },
+        {
+          "x": -1665.0,
+          "z": 1126.0
+        },
+        {
+          "x": -1580.0,
+          "z": 1126.0
+        },
+        {
+          "x": -1532.0,
+          "z": 1066.0
+        },
+        {
+          "x": -1491.0,
+          "z": 1069.0
+        },
+        {
+          "x": -1463.0,
+          "z": 1015.0
+        },
+        {
+          "x": -1523.0,
+          "z": 995.0
+        },
+        {
+          "x": -1564.0,
+          "z": 1018.0
+        },
+        {
+          "x": -1584.0,
+          "z": 1001.0
+        },
+        {
+          "x": -1600.0,
+          "z": 960.0
+        },
+        {
+          "x": -1610.0,
+          "z": 875.0
+        },
+        {
+          "x": -1665.0,
+          "z": 875.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.helmchen",
+      "name": "Helmchen",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 4v4 outpost",
+      "x": -1014,
+      "y": 64,
+      "z": 1267,
+      "vertices": [
+        {
+          "x": -1124.0,
+          "z": 1124.0
+        },
+        {
+          "x": -1102.0,
+          "z": 1280.0
+        },
+        {
+          "x": -1070.0,
+          "z": 1328.0
+        },
+        {
+          "x": -1070.0,
+          "z": 1410.0
+        },
+        {
+          "x": -903.0,
+          "z": 1410.0
+        },
+        {
+          "x": -903.0,
+          "z": 1124.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.sebrata",
+      "name": "Sebrata",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": -950,
+      "y": 64,
+      "z": 30,
+      "vertices": [
+        {
+          "x": -1037.0,
+          "z": 137.0
+        },
+        {
+          "x": -1024.0,
+          "z": 145.0
+        },
+        {
+          "x": -966.0,
+          "z": 128.0
+        },
+        {
+          "x": -937.0,
+          "z": 147.0
+        },
+        {
+          "x": -908.0,
+          "z": 147.0
+        },
+        {
+          "x": -878.0,
+          "z": 135.0
+        },
+        {
+          "x": -811.0,
+          "z": 135.0
+        },
+        {
+          "x": -811.0,
+          "z": 65.0
+        },
+        {
+          "x": -840.0,
+          "z": -10.0
+        },
+        {
+          "x": -817.0,
+          "z": -51.0
+        },
+        {
+          "x": -847.0,
+          "z": -86.0
+        },
+        {
+          "x": -974.0,
+          "z": -86.0
+        },
+        {
+          "x": -974.0,
+          "z": -46.0
+        },
+        {
+          "x": -1021.0,
+          "z": -46.0
+        },
+        {
+          "x": -1029.0,
+          "z": -35.0
+        },
+        {
+          "x": -1088.0,
+          "z": 43.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.the-crimson-monastery",
+      "name": "The Crimson Monastery",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 3v3 outpost",
+      "x": -1014,
+      "y": 64,
+      "z": 978,
+      "vertices": [
+        {
+          "x": -903.0,
+          "z": 1124.0
+        },
+        {
+          "x": -903.0,
+          "z": 1021.0
+        },
+        {
+          "x": -994.0,
+          "z": 963.0
+        },
+        {
+          "x": -1016.0,
+          "z": 831.0
+        },
+        {
+          "x": -1124.0,
+          "z": 930.0
+        },
+        {
+          "x": -1124.0,
+          "z": 1124.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.the-overgrown-caverns",
+      "name": "The Overgrown Caverns",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 3v3 outpost",
+      "x": -1008,
+      "y": 64,
+      "z": -120,
+      "vertices": [
+        {
+          "x": -1000.0,
+          "z": -205.0
+        },
+        {
+          "x": -1040.0,
+          "z": -205.0
+        },
+        {
+          "x": -1200.0,
+          "z": -205.0
+        },
+        {
+          "x": -1187.0,
+          "z": -123.0
+        },
+        {
+          "x": -1111.0,
+          "z": -132.0
+        },
+        {
+          "x": -1091.0,
+          "z": -86.0
+        },
+        {
+          "x": -1125.0,
+          "z": -36.0
+        },
+        {
+          "x": -1029.0,
+          "z": -35.0
+        },
+        {
+          "x": -1021.0,
+          "z": -46.0
+        },
+        {
+          "x": -974.0,
+          "z": -46.0
+        },
+        {
+          "x": -974.0,
+          "z": -86.0
+        },
+        {
+          "x": -847.0,
+          "z": -86.0
+        },
+        {
+          "x": -817.0,
+          "z": -51.0
+        },
+        {
+          "x": -893.0,
+          "z": -141.0
+        },
+        {
+          "x": -910.0,
+          "z": -165.0
+        },
+        {
+          "x": -977.0,
+          "z": -165.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.crown-fissure",
+      "name": "Crown Fissure",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 4v4 outpost",
+      "x": 436,
+      "y": 64,
+      "z": 741,
+      "vertices": [
+        {
+          "x": 442.0,
+          "z": 888.0
+        },
+        {
+          "x": 496.0,
+          "z": 905.0
+        },
+        {
+          "x": 530.0,
+          "z": 905.0
+        },
+        {
+          "x": 530.0,
+          "z": 702.0
+        },
+        {
+          "x": 532.0,
+          "z": 567.0
+        },
+        {
+          "x": 340.0,
+          "z": 567.0
+        },
+        {
+          "x": 340.0,
+          "z": 760.0
+        },
+        {
+          "x": 367.0,
+          "z": 798.0
+        },
+        {
+          "x": 367.0,
+          "z": 915.0
+        },
+        {
+          "x": 428.0,
+          "z": 915.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.ibnir-ruins",
+      "name": "Ibnir Ruins",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 3v3 outpost",
+      "x": -1646,
+      "y": 64,
+      "z": 179,
+      "vertices": [
+        {
+          "x": -1507.0,
+          "z": 226.0
+        },
+        {
+          "x": -1530.0,
+          "z": 204.0
+        },
+        {
+          "x": -1551.0,
+          "z": 186.0
+        },
+        {
+          "x": -1523.0,
+          "z": 164.0
+        },
+        {
+          "x": -1515.0,
+          "z": 153.0
+        },
+        {
+          "x": -1509.0,
+          "z": 117.0
+        },
+        {
+          "x": -1515.0,
+          "z": 103.0
+        },
+        {
+          "x": -1553.0,
+          "z": 77.0
+        },
+        {
+          "x": -1790.0,
+          "z": 77.0
+        },
+        {
+          "x": -1790.0,
+          "z": 281.0
+        },
+        {
+          "x": -1505.0,
+          "z": 281.0
+        },
+        {
+          "x": -1502.0,
+          "z": 261.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.goblindor",
+      "name": "Goblindor",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 3v3 outpost",
+      "x": 548,
+      "y": 64,
+      "z": 1334,
+      "vertices": [
+        {
+          "x": 424.0,
+          "z": 1424.0
+        },
+        {
+          "x": 538.0,
+          "z": 1424.0
+        },
+        {
+          "x": 664.0,
+          "z": 1453.0
+        },
+        {
+          "x": 694.0,
+          "z": 1453.0
+        },
+        {
+          "x": 694.0,
+          "z": 1215.0
+        },
+        {
+          "x": 619.0,
+          "z": 1250.0
+        },
+        {
+          "x": 585.0,
+          "z": 1292.0
+        },
+        {
+          "x": 562.0,
+          "z": 1262.0
+        },
+        {
+          "x": 555.0,
+          "z": 1262.0
+        },
+        {
+          "x": 555.0,
+          "z": 1294.0
+        },
+        {
+          "x": 406.0,
+          "z": 1294.0
+        },
+        {
+          "x": 403.0,
+          "z": 1343.0
+        },
+        {
+          "x": 403.0,
+          "z": 1389.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.varenglade-ravine",
+      "name": "Varenglade Ravine",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 2v2 outpost",
+      "x": -583,
+      "y": 64,
+      "z": 1355,
+      "vertices": [
+        {
+          "x": -903.0,
+          "z": 1410.0
+        },
+        {
+          "x": -787.0,
+          "z": 1410.0
+        },
+        {
+          "x": -787.0,
+          "z": 1389.0
+        },
+        {
+          "x": -263.0,
+          "z": 1389.0
+        },
+        {
+          "x": -263.0,
+          "z": 1340.0
+        },
+        {
+          "x": -591.0,
+          "z": 1340.0
+        },
+        {
+          "x": -616.0,
+          "z": 1310.0
+        },
+        {
+          "x": -641.0,
+          "z": 1300.0
+        },
+        {
+          "x": -903.0,
+          "z": 1300.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.tomb-of-champions",
+      "name": "Tomb of Champions",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 5v5 outpost",
+      "x": 811,
+      "y": 64,
+      "z": 1297,
+      "vertices": [
+        {
+          "x": 694.0,
+          "z": 1319.0
+        },
+        {
+          "x": 694.0,
+          "z": 1453.0
+        },
+        {
+          "x": 806.0,
+          "z": 1439.0
+        },
+        {
+          "x": 867.0,
+          "z": 1380.0
+        },
+        {
+          "x": 867.0,
+          "z": 1260.0
+        },
+        {
+          "x": 928.0,
+          "z": 1211.0
+        },
+        {
+          "x": 903.0,
+          "z": 1141.0
+        },
+        {
+          "x": 870.0,
+          "z": 1141.0
+        },
+        {
+          "x": 857.0,
+          "z": 1204.0
+        },
+        {
+          "x": 806.0,
+          "z": 1250.0
+        },
+        {
+          "x": 777.0,
+          "z": 1319.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.toadstool-vale",
+      "name": "Toadstool Vale",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 3v3 outpost",
+      "x": 658,
+      "y": 64,
+      "z": 1852,
+      "vertices": [
+        {
+          "x": 535.0,
+          "z": 1713.0
+        },
+        {
+          "x": 535.0,
+          "z": 1783.0
+        },
+        {
+          "x": 587.0,
+          "z": 1797.0
+        },
+        {
+          "x": 543.7394957983194,
+          "z": 1995.0
+        },
+        {
+          "x": 781.7460317460317,
+          "z": 1995.0
+        },
+        {
+          "x": 780.0,
+          "z": 1720.0
+        },
+        {
+          "x": 677.0,
+          "z": 1709.0
+        },
+        {
+          "x": 587.0,
+          "z": 1713.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.fezzan",
+      "name": "Fezzan",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": -1587,
+      "y": 64,
+      "z": -86,
+      "vertices": [
+        {
+          "x": -1556.0,
+          "z": -3.0
+        },
+        {
+          "x": -1491.0,
+          "z": 9.0
+        },
+        {
+          "x": -1428.0,
+          "z": -2.0
+        },
+        {
+          "x": -1400.0,
+          "z": -53.0
+        },
+        {
+          "x": -1384.0,
+          "z": -53.0
+        },
+        {
+          "x": -1384.0,
+          "z": -180.0
+        },
+        {
+          "x": -1790.0,
+          "z": -180.0
+        },
+        {
+          "x": -1790.0,
+          "z": -53.0
+        },
+        {
+          "x": -1580.0,
+          "z": -53.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.dead-peaks-encampment",
+      "name": "Dead Peaks Encampment",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 2v2 outpost",
+      "x": -1168,
+      "y": 64,
+      "z": 1152,
+      "vertices": [
+        {
+          "x": -1229.0,
+          "z": 1045.0
+        },
+        {
+          "x": -1246.0,
+          "z": 1076.0
+        },
+        {
+          "x": -1240.0,
+          "z": 1106.0
+        },
+        {
+          "x": -1208.0,
+          "z": 1147.0
+        },
+        {
+          "x": -1194.0,
+          "z": 1214.0
+        },
+        {
+          "x": -1166.0,
+          "z": 1261.0
+        },
+        {
+          "x": -1070.0,
+          "z": 1375.0
+        },
+        {
+          "x": -1070.0,
+          "z": 1328.0
+        },
+        {
+          "x": -1102.0,
+          "z": 1280.0
+        },
+        {
+          "x": -1124.0,
+          "z": 1124.0
+        },
+        {
+          "x": -1124.0,
+          "z": 930.0
+        },
+        {
+          "x": -1197.0,
+          "z": 957.0
+        },
+        {
+          "x": -1205.0,
+          "z": 957.0
+        },
+        {
+          "x": -1205.0,
+          "z": 960.0
+        },
+        {
+          "x": -1267.0,
+          "z": 982.0
+        },
+        {
+          "x": -1229.0,
+          "z": 1002.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.the-wildwood",
+      "name": "The Wildwood",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": 454,
+      "y": 64,
+      "z": 1586,
+      "vertices": [
+        {
+          "x": 535.0,
+          "z": 1783.0
+        },
+        {
+          "x": 535.0,
+          "z": 1713.0
+        },
+        {
+          "x": 535.0,
+          "z": 1671.0
+        },
+        {
+          "x": 552.0,
+          "z": 1671.0
+        },
+        {
+          "x": 550.0,
+          "z": 1603.0
+        },
+        {
+          "x": 571.0,
+          "z": 1548.0
+        },
+        {
+          "x": 571.0,
+          "z": 1462.0
+        },
+        {
+          "x": 538.0,
+          "z": 1424.0
+        },
+        {
+          "x": 424.0,
+          "z": 1424.0
+        },
+        {
+          "x": 403.0,
+          "z": 1389.0
+        },
+        {
+          "x": 352.0,
+          "z": 1389.0
+        },
+        {
+          "x": 352.0,
+          "z": 1527.0
+        },
+        {
+          "x": 362.0,
+          "z": 1550.0
+        },
+        {
+          "x": 362.0,
+          "z": 1603.0
+        },
+        {
+          "x": 338.0,
+          "z": 1675.0
+        },
+        {
+          "x": 362.0,
+          "z": 1762.0
+        },
+        {
+          "x": 386.0,
+          "z": 1783.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.stone-forest",
+      "name": "Stone Forest",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 3v3 outpost",
+      "x": 410,
+      "y": 64,
+      "z": 1878,
+      "vertices": [
+        {
+          "x": 362.0,
+          "z": 1762.0
+        },
+        {
+          "x": 294.0,
+          "z": 1762.0
+        },
+        {
+          "x": 260.0,
+          "z": 1792.0
+        },
+        {
+          "x": 233.0,
+          "z": 1858.0
+        },
+        {
+          "x": 233.0,
+          "z": 1995.0
+        },
+        {
+          "x": 543.7394957983194,
+          "z": 1995.0
+        },
+        {
+          "x": 587.0,
+          "z": 1797.0
+        },
+        {
+          "x": 535.0,
+          "z": 1783.0
+        },
+        {
+          "x": 386.0,
+          "z": 1783.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.trollingor",
+      "name": "Trollingor",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 3v3 outpost",
+      "x": 964,
+      "y": 64,
+      "z": 1254,
+      "vertices": [
+        {
+          "x": 806.0,
+          "z": 1439.0
+        },
+        {
+          "x": 905.0,
+          "z": 1381.0
+        },
+        {
+          "x": 1097.0,
+          "z": 1381.0
+        },
+        {
+          "x": 1097.0,
+          "z": 1196.0
+        },
+        {
+          "x": 1123.0,
+          "z": 1148.0
+        },
+        {
+          "x": 1020.0,
+          "z": 1148.0
+        },
+        {
+          "x": 1001.0,
+          "z": 1080.0
+        },
+        {
+          "x": 941.0,
+          "z": 1080.0
+        },
+        {
+          "x": 905.0,
+          "z": 1068.0
+        },
+        {
+          "x": 903.0,
+          "z": 1141.0
+        },
+        {
+          "x": 928.0,
+          "z": 1211.0
+        },
+        {
+          "x": 867.0,
+          "z": 1260.0
+        },
+        {
+          "x": 867.0,
+          "z": 1380.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.tripoli-ruins",
+      "name": "Tripoli Ruins",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 3v3 outpost",
+      "x": -1587,
+      "y": 64,
+      "z": 390,
+      "vertices": [
+        {
+          "x": -1790.0,
+          "z": 524.0
+        },
+        {
+          "x": -1528.0,
+          "z": 524.0
+        },
+        {
+          "x": -1507.0,
+          "z": 520.0
+        },
+        {
+          "x": -1486.0,
+          "z": 516.0
+        },
+        {
+          "x": -1465.0,
+          "z": 512.0
+        },
+        {
+          "x": -1444.0,
+          "z": 508.0
+        },
+        {
+          "x": -1423.0,
+          "z": 504.0
+        },
+        {
+          "x": -1407.0,
+          "z": 501.0
+        },
+        {
+          "x": -1397.0,
+          "z": 499.0
+        },
+        {
+          "x": -1396.0,
+          "z": 498.0
+        },
+        {
+          "x": -1384.0,
+          "z": 404.0
+        },
+        {
+          "x": -1384.0,
+          "z": 255.0
+        },
+        {
+          "x": -1505.0,
+          "z": 281.0
+        },
+        {
+          "x": -1790.0,
+          "z": 281.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.ember-pass",
+      "name": "Ember Pass",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 2v2 outpost",
+      "x": -1463.0,
+      "y": 64,
+      "z": 1202.0,
+      "vertices": [
+        {
+          "x": -1665.0,
+          "z": 1165.0
+        },
+        {
+          "x": -1524.0,
+          "z": 1165.0
+        },
+        {
+          "x": -1463.0,
+          "z": 1202.0
+        },
+        {
+          "x": -1435.0,
+          "z": 1245.0
+        },
+        {
+          "x": -1435.0,
+          "z": 1410.0
+        },
+        {
+          "x": -1366.0,
+          "z": 1410.0
+        },
+        {
+          "x": -1366.0,
+          "z": 1303.0
+        },
+        {
+          "x": -1343.0,
+          "z": 1248.0
+        },
+        {
+          "x": -1300.0,
+          "z": 1248.0
+        },
+        {
+          "x": -1300.0,
+          "z": 1157.0
+        },
+        {
+          "x": -1323.0,
+          "z": 1157.0
+        },
+        {
+          "x": -1371.0,
+          "z": 1125.0
+        },
+        {
+          "x": -1432.0,
+          "z": 1121.0
+        },
+        {
+          "x": -1491.0,
+          "z": 1069.0
+        },
+        {
+          "x": -1532.0,
+          "z": 1066.0
+        },
+        {
+          "x": -1580.0,
+          "z": 1126.0
+        },
+        {
+          "x": -1665.0,
+          "z": 1126.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.cragstone-ridge",
+      "name": "Cragstone Ridge",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 2v2 outpost",
+      "x": 458,
+      "y": 64,
+      "z": 1116,
+      "vertices": [
+        {
+          "x": 442.0,
+          "z": 888.0
+        },
+        {
+          "x": 428.0,
+          "z": 915.0
+        },
+        {
+          "x": 367.0,
+          "z": 915.0
+        },
+        {
+          "x": 379.0,
+          "z": 976.0
+        },
+        {
+          "x": 379.0,
+          "z": 1003.0
+        },
+        {
+          "x": 316.0,
+          "z": 1122.0
+        },
+        {
+          "x": 316.0,
+          "z": 1151.0
+        },
+        {
+          "x": 403.0,
+          "z": 1343.0
+        },
+        {
+          "x": 406.0,
+          "z": 1294.0
+        },
+        {
+          "x": 555.0,
+          "z": 1294.0
+        },
+        {
+          "x": 555.0,
+          "z": 1262.0
+        },
+        {
+          "x": 562.0,
+          "z": 1262.0
+        },
+        {
+          "x": 548.0,
+          "z": 1146.0
+        },
+        {
+          "x": 502.0,
+          "z": 1124.0
+        },
+        {
+          "x": 599.0,
+          "z": 1065.0
+        },
+        {
+          "x": 576.0,
+          "z": 1054.0
+        },
+        {
+          "x": 594.0,
+          "z": 983.0
+        },
+        {
+          "x": 579.0,
+          "z": 906.0
+        },
+        {
+          "x": 579.0,
+          "z": 905.0
+        },
+        {
+          "x": 530.0,
+          "z": 905.0
+        },
+        {
+          "x": 496.0,
+          "z": 905.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.crystal-peak-tower",
+      "name": "Crystal Peak Tower",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 2v2 outpost",
+      "x": 992,
+      "y": 64,
+      "z": 946,
+      "vertices": [
+        {
+          "x": 941.0,
+          "z": 1080.0
+        },
+        {
+          "x": 1001.0,
+          "z": 1080.0
+        },
+        {
+          "x": 1020.0,
+          "z": 1148.0
+        },
+        {
+          "x": 1123.0,
+          "z": 1148.0
+        },
+        {
+          "x": 1182.0,
+          "z": 1037.0
+        },
+        {
+          "x": 1182.0,
+          "z": 971.0
+        },
+        {
+          "x": 1129.0,
+          "z": 971.0
+        },
+        {
+          "x": 1115.0,
+          "z": 899.0
+        },
+        {
+          "x": 1139.0,
+          "z": 834.0
+        },
+        {
+          "x": 1110.0,
+          "z": 801.0
+        },
+        {
+          "x": 1057.0,
+          "z": 804.0
+        },
+        {
+          "x": 1023.0,
+          "z": 825.0
+        },
+        {
+          "x": 853.0,
+          "z": 745.0
+        },
+        {
+          "x": 853.0,
+          "z": 808.0
+        },
+        {
+          "x": 818.0,
+          "z": 837.0
+        },
+        {
+          "x": 818.0,
+          "z": 903.0
+        },
+        {
+          "x": 801.0,
+          "z": 930.0
+        },
+        {
+          "x": 846.0,
+          "z": 950.0
+        },
+        {
+          "x": 905.0,
+          "z": 1066.0
+        },
+        {
+          "x": 905.0,
+          "z": 1068.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.skullneck-caverns",
+      "name": "Skullneck Caverns",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 4v4 outpost",
+      "x": 697,
+      "y": 64,
+      "z": 672,
+      "vertices": [
+        {
+          "x": 642.0,
+          "z": 888.0
+        },
+        {
+          "x": 704.0,
+          "z": 888.0
+        },
+        {
+          "x": 704.0,
+          "z": 795.0
+        },
+        {
+          "x": 722.0,
+          "z": 745.0
+        },
+        {
+          "x": 853.0,
+          "z": 745.0
+        },
+        {
+          "x": 864.0,
+          "z": 695.0
+        },
+        {
+          "x": 864.0,
+          "z": 640.0
+        },
+        {
+          "x": 856.0,
+          "z": 638.0
+        },
+        {
+          "x": 852.0,
+          "z": 622.0
+        },
+        {
+          "x": 846.0,
+          "z": 622.0
+        },
+        {
+          "x": 842.0,
+          "z": 608.0
+        },
+        {
+          "x": 836.0,
+          "z": 608.0
+        },
+        {
+          "x": 826.0,
+          "z": 586.0
+        },
+        {
+          "x": 820.0,
+          "z": 586.0
+        },
+        {
+          "x": 816.0,
+          "z": 570.0
+        },
+        {
+          "x": 810.0,
+          "z": 570.0
+        },
+        {
+          "x": 810.0,
+          "z": 440.0
+        },
+        {
+          "x": 750.0,
+          "z": 440.0
+        },
+        {
+          "x": 750.0,
+          "z": 567.0
+        },
+        {
+          "x": 532.0,
+          "z": 567.0
+        },
+        {
+          "x": 530.0,
+          "z": 702.0
+        },
+        {
+          "x": 530.0,
+          "z": 905.0
+        },
+        {
+          "x": 579.0,
+          "z": 905.0
+        },
+        {
+          "x": 611.0,
+          "z": 905.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.widow-s-cove",
+      "name": "Widow's Cove",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 3v3 outpost",
+      "x": 194,
+      "y": 64,
+      "z": 787,
+      "vertices": [
+        {
+          "x": 197.0,
+          "z": 1000.0
+        },
+        {
+          "x": 379.0,
+          "z": 997.0
+        },
+        {
+          "x": 379.0,
+          "z": 976.0
+        },
+        {
+          "x": 367.0,
+          "z": 915.0
+        },
+        {
+          "x": 367.0,
+          "z": 798.0
+        },
+        {
+          "x": 340.0,
+          "z": 760.0
+        },
+        {
+          "x": 340.0,
+          "z": 680.0
+        },
+        {
+          "x": 220.0,
+          "z": 680.0
+        },
+        {
+          "x": 164.0,
+          "z": 574.0
+        },
+        {
+          "x": 133.0,
+          "z": 633.0
+        },
+        {
+          "x": 10.0,
+          "z": 741.0
+        },
+        {
+          "x": 10.0,
+          "z": 853.0
+        },
+        {
+          "x": 25.0,
+          "z": 919.0
+        },
+        {
+          "x": 193.0,
+          "z": 933.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.great-chasm-outlook",
+      "name": "Great Chasm Outlook",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 1v1 outpost",
+      "x": 40.0,
+      "y": 64,
+      "z": 1305.0,
+      "vertices": [
+        {
+          "x": 352.0,
+          "z": 1389.0
+        },
+        {
+          "x": 403.0,
+          "z": 1389.0
+        },
+        {
+          "x": 403.0,
+          "z": 1343.0
+        },
+        {
+          "x": 316.0,
+          "z": 1151.0
+        },
+        {
+          "x": 298.0,
+          "z": 1151.0
+        },
+        {
+          "x": 285.0,
+          "z": 1166.0
+        },
+        {
+          "x": 285.0,
+          "z": 1295.0
+        },
+        {
+          "x": 274.0,
+          "z": 1305.0
+        },
+        {
+          "x": 40.0,
+          "z": 1305.0
+        },
+        {
+          "x": -14.0,
+          "z": 1318.0
+        },
+        {
+          "x": -263.0,
+          "z": 1324.0
+        },
+        {
+          "x": -263.0,
+          "z": 1340.0
+        },
+        {
+          "x": -263.0,
+          "z": 1389.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.deadwater-clearing",
+      "name": "Deadwater Clearing",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 1v1 outpost",
+      "x": -1394,
+      "y": 64,
+      "z": 890,
+      "vertices": [
+        {
+          "x": -1600.0,
+          "z": 960.0
+        },
+        {
+          "x": -1584.0,
+          "z": 1001.0
+        },
+        {
+          "x": -1564.0,
+          "z": 1018.0
+        },
+        {
+          "x": -1523.0,
+          "z": 995.0
+        },
+        {
+          "x": -1463.0,
+          "z": 1015.0
+        },
+        {
+          "x": -1418.0,
+          "z": 1040.0
+        },
+        {
+          "x": -1359.0,
+          "z": 1023.0
+        },
+        {
+          "x": -1267.0,
+          "z": 982.0
+        },
+        {
+          "x": -1205.0,
+          "z": 960.0
+        },
+        {
+          "x": -1205.0,
+          "z": 957.0
+        },
+        {
+          "x": -1197.0,
+          "z": 957.0
+        },
+        {
+          "x": -1124.0,
+          "z": 930.0
+        },
+        {
+          "x": -1202.0,
+          "z": 836.0
+        },
+        {
+          "x": -1351.0,
+          "z": 782.0
+        },
+        {
+          "x": -1502.0,
+          "z": 782.0
+        },
+        {
+          "x": -1534.0,
+          "z": 741.0
+        },
+        {
+          "x": -1665.0,
+          "z": 741.0
+        },
+        {
+          "x": -1665.0,
+          "z": 875.0
+        },
+        {
+          "x": -1610.0,
+          "z": 875.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.redeye-s-hideout",
+      "name": "Redeye's Hideout",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 3v3 outpost",
+      "x": 152,
+      "y": 64,
+      "z": -596,
+      "vertices": [
+        {
+          "x": 129.0,
+          "z": -583.0
+        },
+        {
+          "x": 92.0,
+          "z": -583.0
+        },
+        {
+          "x": 79.0,
+          "z": -577.0
+        },
+        {
+          "x": 47.0,
+          "z": -577.0
+        },
+        {
+          "x": 34.0,
+          "z": -563.0
+        },
+        {
+          "x": 16.0,
+          "z": -563.0
+        },
+        {
+          "x": 16.0,
+          "z": -562.0
+        },
+        {
+          "x": 50.0,
+          "z": -477.0
+        },
+        {
+          "x": 90.0,
+          "z": -415.0
+        },
+        {
+          "x": 98.0,
+          "z": -383.0
+        },
+        {
+          "x": 98.0,
+          "z": -300.0
+        },
+        {
+          "x": 199.0,
+          "z": -283.0
+        },
+        {
+          "x": 224.0,
+          "z": -338.0
+        },
+        {
+          "x": 187.0,
+          "z": -390.0
+        },
+        {
+          "x": 177.0,
+          "z": -459.0
+        },
+        {
+          "x": 240.0,
+          "z": -527.0
+        },
+        {
+          "x": 273.0,
+          "z": -577.0
+        },
+        {
+          "x": 273.0,
+          "z": -642.0
+        },
+        {
+          "x": 287.0,
+          "z": -655.0
+        },
+        {
+          "x": 286.0,
+          "z": -910.0
+        },
+        {
+          "x": 88.0,
+          "z": -910.0
+        },
+        {
+          "x": 88.0,
+          "z": -726.0
+        },
+        {
+          "x": 74.0,
+          "z": -702.0
+        },
+        {
+          "x": 74.0,
+          "z": -670.0
+        },
+        {
+          "x": 112.0,
+          "z": -670.0
+        },
+        {
+          "x": 112.0,
+          "z": -679.0
+        },
+        {
+          "x": 121.0,
+          "z": -679.0
+        },
+        {
+          "x": 121.0,
+          "z": -670.0
+        },
+        {
+          "x": 129.0,
+          "z": -670.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.cragstone-pass",
+      "name": "Cragstone Pass",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 2v2 outpost",
+      "x": 704,
+      "y": 64,
+      "z": 1104,
+      "vertices": [
+        {
+          "x": 619.0,
+          "z": 1250.0
+        },
+        {
+          "x": 694.0,
+          "z": 1215.0
+        },
+        {
+          "x": 694.0,
+          "z": 1319.0
+        },
+        {
+          "x": 777.0,
+          "z": 1319.0
+        },
+        {
+          "x": 806.0,
+          "z": 1250.0
+        },
+        {
+          "x": 857.0,
+          "z": 1204.0
+        },
+        {
+          "x": 870.0,
+          "z": 1141.0
+        },
+        {
+          "x": 903.0,
+          "z": 1141.0
+        },
+        {
+          "x": 905.0,
+          "z": 1068.0
+        },
+        {
+          "x": 905.0,
+          "z": 1066.0
+        },
+        {
+          "x": 846.0,
+          "z": 950.0
+        },
+        {
+          "x": 801.0,
+          "z": 930.0
+        },
+        {
+          "x": 756.0,
+          "z": 958.0
+        },
+        {
+          "x": 732.0,
+          "z": 933.0
+        },
+        {
+          "x": 704.0,
+          "z": 903.0
+        },
+        {
+          "x": 704.0,
+          "z": 888.0
+        },
+        {
+          "x": 642.0,
+          "z": 888.0
+        },
+        {
+          "x": 611.0,
+          "z": 905.0
+        },
+        {
+          "x": 579.0,
+          "z": 905.0
+        },
+        {
+          "x": 579.0,
+          "z": 906.0
+        },
+        {
+          "x": 594.0,
+          "z": 983.0
+        },
+        {
+          "x": 576.0,
+          "z": 1054.0
+        },
+        {
+          "x": 599.0,
+          "z": 1065.0
+        },
+        {
+          "x": 502.0,
+          "z": 1124.0
+        },
+        {
+          "x": 548.0,
+          "z": 1146.0
+        },
+        {
+          "x": 562.0,
+          "z": 1262.0
+        },
+        {
+          "x": 585.0,
+          "z": 1292.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.dreadwood-bluffs",
+      "name": "Dreadwood Bluffs",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 2v2 outpost",
+      "x": -174,
+      "y": 64,
+      "z": 0,
+      "vertices": [
+        {
+          "x": -352.0,
+          "z": 187.0
+        },
+        {
+          "x": -322.0,
+          "z": 194.0
+        },
+        {
+          "x": -30.0,
+          "z": 194.0
+        },
+        {
+          "x": 55.0,
+          "z": -193.0
+        },
+        {
+          "x": 23.0,
+          "z": -171.0
+        },
+        {
+          "x": -97.0,
+          "z": -122.0
+        },
+        {
+          "x": -136.0,
+          "z": -110.0
+        },
+        {
+          "x": -217.0,
+          "z": -111.0
+        },
+        {
+          "x": -262.0,
+          "z": -88.0
+        },
+        {
+          "x": -318.0,
+          "z": -84.0
+        },
+        {
+          "x": -341.0,
+          "z": -51.0
+        },
+        {
+          "x": -311.0,
+          "z": -48.0
+        },
+        {
+          "x": -306.0,
+          "z": -18.0
+        },
+        {
+          "x": -306.0,
+          "z": 34.0
+        },
+        {
+          "x": -318.0,
+          "z": 44.0
+        },
+        {
+          "x": -384.0,
+          "z": 40.0
+        },
+        {
+          "x": -402.0,
+          "z": 44.0
+        },
+        {
+          "x": -402.0,
+          "z": 126.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.merchant-s-pass",
+      "name": "Merchant's Pass",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 3v3 outpost",
+      "x": -1280,
+      "y": 64,
+      "z": 1196,
+      "vertices": [
+        {
+          "x": -1371.0,
+          "z": 1125.0
+        },
+        {
+          "x": -1323.0,
+          "z": 1157.0
+        },
+        {
+          "x": -1300.0,
+          "z": 1157.0
+        },
+        {
+          "x": -1300.0,
+          "z": 1248.0
+        },
+        {
+          "x": -1249.0,
+          "z": 1248.0
+        },
+        {
+          "x": -1249.0,
+          "z": 1256.0
+        },
+        {
+          "x": -1236.0,
+          "z": 1256.0
+        },
+        {
+          "x": -1236.0,
+          "z": 1292.0
+        },
+        {
+          "x": -1216.0,
+          "z": 1292.0
+        },
+        {
+          "x": -1216.0,
+          "z": 1313.0
+        },
+        {
+          "x": -1205.0,
+          "z": 1313.0
+        },
+        {
+          "x": -1205.0,
+          "z": 1332.0
+        },
+        {
+          "x": -1211.0,
+          "z": 1332.0
+        },
+        {
+          "x": -1211.0,
+          "z": 1410.0
+        },
+        {
+          "x": -1070.0,
+          "z": 1410.0
+        },
+        {
+          "x": -1070.0,
+          "z": 1375.0
+        },
+        {
+          "x": -1166.0,
+          "z": 1261.0
+        },
+        {
+          "x": -1194.0,
+          "z": 1214.0
+        },
+        {
+          "x": -1208.0,
+          "z": 1147.0
+        },
+        {
+          "x": -1240.0,
+          "z": 1106.0
+        },
+        {
+          "x": -1246.0,
+          "z": 1076.0
+        },
+        {
+          "x": -1229.0,
+          "z": 1045.0
+        },
+        {
+          "x": -1229.0,
+          "z": 1002.0
+        },
+        {
+          "x": -1267.0,
+          "z": 982.0
+        },
+        {
+          "x": -1359.0,
+          "z": 1023.0
+        },
+        {
+          "x": -1418.0,
+          "z": 1040.0
+        },
+        {
+          "x": -1463.0,
+          "z": 1015.0
+        },
+        {
+          "x": -1491.0,
+          "z": 1069.0
+        },
+        {
+          "x": -1432.0,
+          "z": 1121.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.crestguard-keep",
+      "name": "Crestguard Keep",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 1v1 outpost",
+      "x": -1643.0,
+      "y": 64,
+      "z": -555.0,
+      "vertices": [
+        {
+          "x": -1755.0,
+          "z": -257.0
+        },
+        {
+          "x": -1643.0,
+          "z": -369.0
+        },
+        {
+          "x": -1643.0,
+          "z": -394.0
+        },
+        {
+          "x": -1642.0,
+          "z": -393.0
+        },
+        {
+          "x": -1643.0,
+          "z": -555.0
+        },
+        {
+          "x": -1675.0,
+          "z": -555.0
+        },
+        {
+          "x": -1675.0,
+          "z": -685.0
+        },
+        {
+          "x": -1526.0,
+          "z": -686.0
+        },
+        {
+          "x": -1526.0,
+          "z": -910.0
+        },
+        {
+          "x": -1790.0,
+          "z": -910.0
+        },
+        {
+          "x": -1790.0,
+          "z": -285.8666666666667
+        },
+        {
+          "x": -1755.0,
+          "z": -256.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.bandit-s-forest",
+      "name": "Bandit's Forest",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 1v1 outpost",
+      "x": -1336,
+      "y": 64,
+      "z": 629,
+      "vertices": [
+        {
+          "x": -1188.0,
+          "z": 505.0
+        },
+        {
+          "x": -1222.0,
+          "z": 530.0
+        },
+        {
+          "x": -1307.0,
+          "z": 482.0
+        },
+        {
+          "x": -1528.0,
+          "z": 524.0
+        },
+        {
+          "x": -1665.0,
+          "z": 524.0
+        },
+        {
+          "x": -1665.0,
+          "z": 741.0
+        },
+        {
+          "x": -1534.0,
+          "z": 741.0
+        },
+        {
+          "x": -1502.0,
+          "z": 782.0
+        },
+        {
+          "x": -1351.0,
+          "z": 782.0
+        },
+        {
+          "x": -1218.0,
+          "z": 614.0
+        },
+        {
+          "x": -1089.0,
+          "z": 614.0
+        },
+        {
+          "x": -1008.0,
+          "z": 525.0
+        },
+        {
+          "x": -1020.0,
+          "z": 476.0
+        },
+        {
+          "x": -1078.0,
+          "z": 505.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.arid-wasteland",
+      "name": "Arid Wasteland",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 2v2 outpost",
+      "x": -615,
+      "y": 64,
+      "z": 1834,
+      "vertices": [
+        {
+          "x": -840.0,
+          "z": 1663.0
+        },
+        {
+          "x": -840.0,
+          "z": 1943.0
+        },
+        {
+          "x": -791.0,
+          "z": 2035.0
+        },
+        {
+          "x": -750.0,
+          "z": 2035.0
+        },
+        {
+          "x": -750.0,
+          "z": 1995.0
+        },
+        {
+          "x": -353.0,
+          "z": 1995.0
+        },
+        {
+          "x": -353.0,
+          "z": 1929.0
+        },
+        {
+          "x": -353.0,
+          "z": 1850.0
+        },
+        {
+          "x": -400.0,
+          "z": 1850.0
+        },
+        {
+          "x": -400.0,
+          "z": 1730.0
+        },
+        {
+          "x": -375.0,
+          "z": 1710.0
+        },
+        {
+          "x": -375.0,
+          "z": 1655.0
+        },
+        {
+          "x": -564.0,
+          "z": 1650.0
+        },
+        {
+          "x": -714.0,
+          "z": 1632.0
+        },
+        {
+          "x": -762.0,
+          "z": 1632.0
+        },
+        {
+          "x": -877.0,
+          "z": 1632.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.witchwood-marshes",
+      "name": "Witchwood Marshes",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 2v2 outpost",
+      "x": -578,
+      "y": 64,
+      "z": -124,
+      "vertices": [
+        {
+          "x": -759.0,
+          "z": -294.0
+        },
+        {
+          "x": -893.0,
+          "z": -141.0
+        },
+        {
+          "x": -817.0,
+          "z": -51.0
+        },
+        {
+          "x": -722.0,
+          "z": -74.0
+        },
+        {
+          "x": -696.0,
+          "z": -135.0
+        },
+        {
+          "x": -648.0,
+          "z": -71.0
+        },
+        {
+          "x": -637.0,
+          "z": -48.0
+        },
+        {
+          "x": -636.0,
+          "z": -45.0
+        },
+        {
+          "x": -622.0,
+          "z": 7.0
+        },
+        {
+          "x": -622.0,
+          "z": 8.0
+        },
+        {
+          "x": -616.0,
+          "z": 36.0
+        },
+        {
+          "x": -602.0,
+          "z": 47.0
+        },
+        {
+          "x": -402.0,
+          "z": 44.0
+        },
+        {
+          "x": -384.0,
+          "z": 40.0
+        },
+        {
+          "x": -384.0,
+          "z": -42.0
+        },
+        {
+          "x": -351.0,
+          "z": -52.0
+        },
+        {
+          "x": -341.0,
+          "z": -51.0
+        },
+        {
+          "x": -318.0,
+          "z": -84.0
+        },
+        {
+          "x": -262.0,
+          "z": -88.0
+        },
+        {
+          "x": -270.0,
+          "z": -122.0
+        },
+        {
+          "x": -313.0,
+          "z": -139.0
+        },
+        {
+          "x": -313.0,
+          "z": -176.0
+        },
+        {
+          "x": -350.0,
+          "z": -186.0
+        },
+        {
+          "x": -394.0,
+          "z": -212.0
+        },
+        {
+          "x": -469.0,
+          "z": -228.0
+        },
+        {
+          "x": -502.0,
+          "z": -252.0
+        },
+        {
+          "x": -502.0,
+          "z": -253.0
+        },
+        {
+          "x": -529.0,
+          "z": -236.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.the-iron-isles",
+      "name": "The Iron Isles",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": 273.0,
+      "y": 64,
+      "z": -577.0,
+      "vertices": [
+        {
+          "x": 273.0,
+          "z": -577.0
+        },
+        {
+          "x": 240.0,
+          "z": -527.0
+        },
+        {
+          "x": 177.0,
+          "z": -459.0
+        },
+        {
+          "x": 187.0,
+          "z": -390.0
+        },
+        {
+          "x": 224.0,
+          "z": -338.0
+        },
+        {
+          "x": 199.0,
+          "z": -283.0
+        },
+        {
+          "x": 98.0,
+          "z": -300.0
+        },
+        {
+          "x": 98.0,
+          "z": -295.0
+        },
+        {
+          "x": 241.0,
+          "z": -232.0
+        },
+        {
+          "x": 420.0,
+          "z": -232.0
+        },
+        {
+          "x": 420.0,
+          "z": -910.0
+        },
+        {
+          "x": 286.0,
+          "z": -910.0
+        },
+        {
+          "x": 287.0,
+          "z": -655.0
+        },
+        {
+          "x": 273.0,
+          "z": -642.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.vinerot-woods",
+      "name": "Vinerot Woods",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 1 guild territory · 4v4 outpost",
+      "x": -624,
+      "y": 64,
+      "z": 112,
+      "vertices": [
+        {
+          "x": -811.0,
+          "z": 135.0
+        },
+        {
+          "x": -811.0,
+          "z": 139.0
+        },
+        {
+          "x": -845.0,
+          "z": 211.0
+        },
+        {
+          "x": -845.0,
+          "z": 342.0
+        },
+        {
+          "x": -834.0,
+          "z": 358.0
+        },
+        {
+          "x": -744.0,
+          "z": 306.0
+        },
+        {
+          "x": -625.0,
+          "z": 306.0
+        },
+        {
+          "x": -601.0,
+          "z": 237.0
+        },
+        {
+          "x": -505.0,
+          "z": 106.0
+        },
+        {
+          "x": -402.0,
+          "z": 44.0
+        },
+        {
+          "x": -602.0,
+          "z": 47.0
+        },
+        {
+          "x": -616.0,
+          "z": 36.0
+        },
+        {
+          "x": -622.0,
+          "z": 8.0
+        },
+        {
+          "x": -622.0,
+          "z": 7.0
+        },
+        {
+          "x": -636.0,
+          "z": -45.0
+        },
+        {
+          "x": -637.0,
+          "z": -48.0
+        },
+        {
+          "x": -648.0,
+          "z": -71.0
+        },
+        {
+          "x": -696.0,
+          "z": -135.0
+        },
+        {
+          "x": -722.0,
+          "z": -74.0
+        },
+        {
+          "x": -817.0,
+          "z": -51.0
+        },
+        {
+          "x": -840.0,
+          "z": -10.0
+        },
+        {
+          "x": -811.0,
+          "z": 65.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.tripoli-outskirts",
+      "name": "Tripoli Outskirts",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 3v3 outpost",
+      "x": -1104,
+      "y": 64,
+      "z": 332,
+      "vertices": [
+        {
+          "x": -1386.0,
+          "z": 497.0
+        },
+        {
+          "x": -1307.0,
+          "z": 482.0
+        },
+        {
+          "x": -1222.0,
+          "z": 530.0
+        },
+        {
+          "x": -1188.0,
+          "z": 505.0
+        },
+        {
+          "x": -1078.0,
+          "z": 505.0
+        },
+        {
+          "x": -1020.0,
+          "z": 476.0
+        },
+        {
+          "x": -912.0,
+          "z": 394.0
+        },
+        {
+          "x": -870.0,
+          "z": 394.0
+        },
+        {
+          "x": -845.0,
+          "z": 342.0
+        },
+        {
+          "x": -845.0,
+          "z": 211.0
+        },
+        {
+          "x": -811.0,
+          "z": 139.0
+        },
+        {
+          "x": -811.0,
+          "z": 135.0
+        },
+        {
+          "x": -878.0,
+          "z": 135.0
+        },
+        {
+          "x": -908.0,
+          "z": 147.0
+        },
+        {
+          "x": -928.0,
+          "z": 155.0
+        },
+        {
+          "x": -953.0,
+          "z": 195.0
+        },
+        {
+          "x": -1053.0,
+          "z": 195.0
+        },
+        {
+          "x": -1157.0,
+          "z": 224.0
+        },
+        {
+          "x": -1285.0,
+          "z": 224.0
+        },
+        {
+          "x": -1290.0,
+          "z": 255.0
+        },
+        {
+          "x": -1384.0,
+          "z": 255.0
+        },
+        {
+          "x": -1384.0,
+          "z": 404.0
+        },
+        {
+          "x": -1396.0,
+          "z": 498.0
+        },
+        {
+          "x": -1397.0,
+          "z": 499.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.bandit-tundra",
+      "name": "Bandit Tundra",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 2v2 outpost",
+      "x": -383,
+      "y": 64,
+      "z": -628,
+      "vertices": [
+        {
+          "x": -444.0,
+          "z": -359.0
+        },
+        {
+          "x": -353.0,
+          "z": -347.0
+        },
+        {
+          "x": -318.0,
+          "z": -366.0
+        },
+        {
+          "x": -239.0,
+          "z": -366.0
+        },
+        {
+          "x": -225.0,
+          "z": -411.0
+        },
+        {
+          "x": -219.0,
+          "z": -432.0
+        },
+        {
+          "x": -306.0,
+          "z": -474.0
+        },
+        {
+          "x": -250.0,
+          "z": -528.0
+        },
+        {
+          "x": -250.0,
+          "z": -656.0
+        },
+        {
+          "x": -188.0,
+          "z": -716.0
+        },
+        {
+          "x": -174.0,
+          "z": -750.0
+        },
+        {
+          "x": -174.0,
+          "z": -910.0
+        },
+        {
+          "x": -434.0,
+          "z": -910.0
+        },
+        {
+          "x": -434.0,
+          "z": -858.0
+        },
+        {
+          "x": -444.0,
+          "z": -792.0
+        },
+        {
+          "x": -592.0,
+          "z": -543.0
+        },
+        {
+          "x": -547.0,
+          "z": -479.0
+        },
+        {
+          "x": -504.0,
+          "z": -463.0
+        },
+        {
+          "x": -504.0,
+          "z": -439.0
+        },
+        {
+          "x": -492.0,
+          "z": -438.0
+        },
+        {
+          "x": -480.0,
+          "z": -439.0
+        },
+        {
+          "x": -480.0,
+          "z": -386.0
+        },
+        {
+          "x": -474.0,
+          "z": -382.0
+        },
+        {
+          "x": -474.0,
+          "z": -381.0
+        },
+        {
+          "x": -473.0,
+          "z": -380.0
+        },
+        {
+          "x": -472.0,
+          "z": -380.0
+        },
+        {
+          "x": -458.0,
+          "z": -370.0
+        },
+        {
+          "x": -458.0,
+          "z": -369.0
+        },
+        {
+          "x": -457.0,
+          "z": -368.0
+        },
+        {
+          "x": -456.0,
+          "z": -368.0
+        },
+        {
+          "x": -450.0,
+          "z": -364.0
+        },
+        {
+          "x": -450.0,
+          "z": -363.0
+        },
+        {
+          "x": -449.0,
+          "z": -362.0
+        },
+        {
+          "x": -448.0,
+          "z": -362.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.naga-temples",
+      "name": "Naga Temples",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 4v4 outpost",
+      "x": -130,
+      "y": 64,
+      "z": -250,
+      "vertices": [
+        {
+          "x": -469.0,
+          "z": -228.0
+        },
+        {
+          "x": -394.0,
+          "z": -212.0
+        },
+        {
+          "x": -350.0,
+          "z": -186.0
+        },
+        {
+          "x": -313.0,
+          "z": -176.0
+        },
+        {
+          "x": -295.0,
+          "z": -219.0
+        },
+        {
+          "x": -235.0,
+          "z": -207.0
+        },
+        {
+          "x": -232.0,
+          "z": -149.0
+        },
+        {
+          "x": -270.0,
+          "z": -122.0
+        },
+        {
+          "x": -262.0,
+          "z": -88.0
+        },
+        {
+          "x": -217.0,
+          "z": -111.0
+        },
+        {
+          "x": -136.0,
+          "z": -110.0
+        },
+        {
+          "x": -97.0,
+          "z": -122.0
+        },
+        {
+          "x": 23.0,
+          "z": -171.0
+        },
+        {
+          "x": 55.0,
+          "z": -193.0
+        },
+        {
+          "x": 241.0,
+          "z": -232.0
+        },
+        {
+          "x": 98.0,
+          "z": -295.0
+        },
+        {
+          "x": 98.0,
+          "z": -295.10526315789474
+        },
+        {
+          "x": -6.0,
+          "z": -341.0
+        },
+        {
+          "x": -80.0,
+          "z": -373.0
+        },
+        {
+          "x": -164.0,
+          "z": -389.0
+        },
+        {
+          "x": -176.0,
+          "z": -401.0
+        },
+        {
+          "x": -225.0,
+          "z": -411.0
+        },
+        {
+          "x": -239.0,
+          "z": -366.0
+        },
+        {
+          "x": -318.0,
+          "z": -366.0
+        },
+        {
+          "x": -353.0,
+          "z": -347.0
+        },
+        {
+          "x": -483.0,
+          "z": -265.0
+        },
+        {
+          "x": -502.0,
+          "z": -253.0
+        },
+        {
+          "x": -502.0,
+          "z": -252.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.infernal-caverns",
+      "name": "Infernal Caverns",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": -104,
+      "y": 64,
+      "z": -603,
+      "vertices": [
+        {
+          "x": -188.0,
+          "z": -716.0
+        },
+        {
+          "x": -250.0,
+          "z": -656.0
+        },
+        {
+          "x": -250.0,
+          "z": -528.0
+        },
+        {
+          "x": -306.0,
+          "z": -474.0
+        },
+        {
+          "x": -219.0,
+          "z": -432.0
+        },
+        {
+          "x": -225.0,
+          "z": -411.0
+        },
+        {
+          "x": -176.0,
+          "z": -401.0
+        },
+        {
+          "x": -164.0,
+          "z": -389.0
+        },
+        {
+          "x": -80.0,
+          "z": -373.0
+        },
+        {
+          "x": -6.0,
+          "z": -341.0
+        },
+        {
+          "x": 98.0,
+          "z": -295.10526315789474
+        },
+        {
+          "x": 98.0,
+          "z": -300.0
+        },
+        {
+          "x": 98.0,
+          "z": -383.0
+        },
+        {
+          "x": 90.0,
+          "z": -415.0
+        },
+        {
+          "x": 50.0,
+          "z": -477.0
+        },
+        {
+          "x": 16.0,
+          "z": -562.0
+        },
+        {
+          "x": 16.0,
+          "z": -563.0
+        },
+        {
+          "x": 16.0,
+          "z": -670.0
+        },
+        {
+          "x": 74.0,
+          "z": -670.0
+        },
+        {
+          "x": 74.0,
+          "z": -702.0
+        },
+        {
+          "x": 88.0,
+          "z": -726.0
+        },
+        {
+          "x": 88.0,
+          "z": -910.0
+        },
+        {
+          "x": -174.0,
+          "z": -910.0
+        },
+        {
+          "x": -174.0,
+          "z": -750.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.smuggler-s-docks",
+      "name": "Smuggler's Docks",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": 1050,
+      "y": 64,
+      "z": 1778,
+      "vertices": [
+        {
+          "x": 1321.0,
+          "z": 1995.0
+        },
+        {
+          "x": 1321.0,
+          "z": 1562.0
+        },
+        {
+          "x": 1004.0,
+          "z": 1562.0
+        },
+        {
+          "x": 943.0,
+          "z": 1594.0
+        },
+        {
+          "x": 861.0,
+          "z": 1668.0
+        },
+        {
+          "x": 861.0,
+          "z": 1695.0
+        },
+        {
+          "x": 829.0,
+          "z": 1695.0
+        },
+        {
+          "x": 829.0,
+          "z": 1708.0
+        },
+        {
+          "x": 780.0,
+          "z": 1720.0
+        },
+        {
+          "x": 781.7460317460317,
+          "z": 1995.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.heart-of-the-forest",
+      "name": "Heart of the Forest",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 3v3 outpost",
+      "x": 58,
+      "y": 64,
+      "z": 1124,
+      "vertices": [
+        {
+          "x": 16.0,
+          "z": 999.0
+        },
+        {
+          "x": -59.0,
+          "z": 1062.0
+        },
+        {
+          "x": -109.0,
+          "z": 1062.0
+        },
+        {
+          "x": -168.0,
+          "z": 1124.0
+        },
+        {
+          "x": -155.0,
+          "z": 1215.0
+        },
+        {
+          "x": -263.0,
+          "z": 1324.0
+        },
+        {
+          "x": -14.0,
+          "z": 1318.0
+        },
+        {
+          "x": 40.0,
+          "z": 1305.0
+        },
+        {
+          "x": 274.0,
+          "z": 1305.0
+        },
+        {
+          "x": 285.0,
+          "z": 1295.0
+        },
+        {
+          "x": 285.0,
+          "z": 1166.0
+        },
+        {
+          "x": 298.0,
+          "z": 1151.0
+        },
+        {
+          "x": 316.0,
+          "z": 1151.0
+        },
+        {
+          "x": 316.0,
+          "z": 1122.0
+        },
+        {
+          "x": 379.0,
+          "z": 1003.0
+        },
+        {
+          "x": 379.0,
+          "z": 997.0
+        },
+        {
+          "x": 197.0,
+          "z": 1000.0
+        },
+        {
+          "x": 193.0,
+          "z": 933.0
+        },
+        {
+          "x": 73.0,
+          "z": 923.0
+        },
+        {
+          "x": 73.0,
+          "z": 977.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.fae-ruins",
+      "name": "Fae Ruins",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": 928,
+      "y": 64,
+      "z": 1550,
+      "vertices": [
+        {
+          "x": 677.0,
+          "z": 1709.0
+        },
+        {
+          "x": 780.0,
+          "z": 1720.0
+        },
+        {
+          "x": 829.0,
+          "z": 1708.0
+        },
+        {
+          "x": 829.0,
+          "z": 1695.0
+        },
+        {
+          "x": 861.0,
+          "z": 1695.0
+        },
+        {
+          "x": 861.0,
+          "z": 1668.0
+        },
+        {
+          "x": 943.0,
+          "z": 1594.0
+        },
+        {
+          "x": 1004.0,
+          "z": 1562.0
+        },
+        {
+          "x": 1321.0,
+          "z": 1562.0
+        },
+        {
+          "x": 1321.0,
+          "z": 1381.0
+        },
+        {
+          "x": 1097.0,
+          "z": 1381.0
+        },
+        {
+          "x": 905.0,
+          "z": 1381.0
+        },
+        {
+          "x": 806.0,
+          "z": 1439.0
+        },
+        {
+          "x": 694.0,
+          "z": 1453.0
+        },
+        {
+          "x": 664.0,
+          "z": 1453.0
+        },
+        {
+          "x": 538.0,
+          "z": 1424.0
+        },
+        {
+          "x": 571.0,
+          "z": 1462.0
+        },
+        {
+          "x": 571.0,
+          "z": 1548.0
+        },
+        {
+          "x": 550.0,
+          "z": 1603.0
+        },
+        {
+          "x": 552.0,
+          "z": 1671.0
+        },
+        {
+          "x": 535.0,
+          "z": 1671.0
+        },
+        {
+          "x": 535.0,
+          "z": 1713.0
+        },
+        {
+          "x": 587.0,
+          "z": 1713.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.chief-s-glory-encampment",
+      "name": "Chief's Glory Encampment",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": 1066,
+      "y": 64,
+      "z": 706,
+      "vertices": [
+        {
+          "x": 810.0,
+          "z": 570.0
+        },
+        {
+          "x": 816.0,
+          "z": 570.0
+        },
+        {
+          "x": 820.0,
+          "z": 586.0
+        },
+        {
+          "x": 826.0,
+          "z": 586.0
+        },
+        {
+          "x": 836.0,
+          "z": 608.0
+        },
+        {
+          "x": 842.0,
+          "z": 608.0
+        },
+        {
+          "x": 846.0,
+          "z": 622.0
+        },
+        {
+          "x": 852.0,
+          "z": 622.0
+        },
+        {
+          "x": 856.0,
+          "z": 638.0
+        },
+        {
+          "x": 864.0,
+          "z": 640.0
+        },
+        {
+          "x": 864.0,
+          "z": 695.0
+        },
+        {
+          "x": 853.0,
+          "z": 745.0
+        },
+        {
+          "x": 1023.0,
+          "z": 825.0
+        },
+        {
+          "x": 1057.0,
+          "z": 804.0
+        },
+        {
+          "x": 1110.0,
+          "z": 801.0
+        },
+        {
+          "x": 1139.0,
+          "z": 834.0
+        },
+        {
+          "x": 1115.0,
+          "z": 899.0
+        },
+        {
+          "x": 1129.0,
+          "z": 971.0
+        },
+        {
+          "x": 1182.0,
+          "z": 971.0
+        },
+        {
+          "x": 1182.0,
+          "z": 937.0
+        },
+        {
+          "x": 1188.0,
+          "z": 825.0
+        },
+        {
+          "x": 1211.0,
+          "z": 710.0
+        },
+        {
+          "x": 1321.0,
+          "z": 710.0
+        },
+        {
+          "x": 1321.0,
+          "z": 440.0
+        },
+        {
+          "x": 1036.0,
+          "z": 440.0
+        },
+        {
+          "x": 1036.0,
+          "z": 671.0
+        },
+        {
+          "x": 912.0,
+          "z": 671.0
+        },
+        {
+          "x": 912.0,
+          "z": 440.0
+        },
+        {
+          "x": 810.0,
+          "z": 440.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.kona-lake-vantage",
+      "name": "Kona Lake Vantage",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 3v3 outpost",
+      "x": -754,
+      "y": 64,
+      "z": -364,
+      "vertices": [
+        {
+          "x": -793.0,
+          "z": -470.0
+        },
+        {
+          "x": -893.0,
+          "z": -429.0
+        },
+        {
+          "x": -932.0,
+          "z": -476.0
+        },
+        {
+          "x": -1155.0,
+          "z": -476.0
+        },
+        {
+          "x": -1040.0,
+          "z": -338.0
+        },
+        {
+          "x": -1040.0,
+          "z": -271.0
+        },
+        {
+          "x": -1035.0,
+          "z": -285.0
+        },
+        {
+          "x": -854.0,
+          "z": -285.0
+        },
+        {
+          "x": -854.0,
+          "z": -186.0
+        },
+        {
+          "x": -851.0,
+          "z": -189.0
+        },
+        {
+          "x": -759.0,
+          "z": -294.0
+        },
+        {
+          "x": -529.0,
+          "z": -236.0
+        },
+        {
+          "x": -353.0,
+          "z": -347.0
+        },
+        {
+          "x": -444.0,
+          "z": -359.0
+        },
+        {
+          "x": -448.0,
+          "z": -362.0
+        },
+        {
+          "x": -449.0,
+          "z": -362.0
+        },
+        {
+          "x": -450.0,
+          "z": -363.0
+        },
+        {
+          "x": -450.0,
+          "z": -364.0
+        },
+        {
+          "x": -456.0,
+          "z": -368.0
+        },
+        {
+          "x": -457.0,
+          "z": -368.0
+        },
+        {
+          "x": -458.0,
+          "z": -369.0
+        },
+        {
+          "x": -458.0,
+          "z": -370.0
+        },
+        {
+          "x": -472.0,
+          "z": -380.0
+        },
+        {
+          "x": -473.0,
+          "z": -380.0
+        },
+        {
+          "x": -474.0,
+          "z": -381.0
+        },
+        {
+          "x": -474.0,
+          "z": -382.0
+        },
+        {
+          "x": -480.0,
+          "z": -386.0
+        },
+        {
+          "x": -480.0,
+          "z": -439.0
+        },
+        {
+          "x": -492.0,
+          "z": -438.0
+        },
+        {
+          "x": -504.0,
+          "z": -439.0
+        },
+        {
+          "x": -504.0,
+          "z": -463.0
+        },
+        {
+          "x": -547.0,
+          "z": -479.0
+        },
+        {
+          "x": -592.0,
+          "z": -543.0
+        },
+        {
+          "x": -739.0,
+          "z": -543.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.avalon-peaks",
+      "name": "Avalon Peaks",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 5 guild territory · 4v4 outpost",
+      "x": -1117,
+      "y": 64,
+      "z": -731,
+      "vertices": [
+        {
+          "x": -1526.0,
+          "z": -686.0
+        },
+        {
+          "x": -1394.0,
+          "z": -685.0
+        },
+        {
+          "x": -1392.0,
+          "z": -686.0
+        },
+        {
+          "x": -1385.0,
+          "z": -680.0
+        },
+        {
+          "x": -1386.0,
+          "z": -680.0
+        },
+        {
+          "x": -1394.0,
+          "z": -674.0
+        },
+        {
+          "x": -1329.0,
+          "z": -613.0
+        },
+        {
+          "x": -1272.0,
+          "z": -603.0
+        },
+        {
+          "x": -1246.0,
+          "z": -592.0
+        },
+        {
+          "x": -1242.0,
+          "z": -590.0
+        },
+        {
+          "x": -1155.0,
+          "z": -552.0
+        },
+        {
+          "x": -1114.0,
+          "z": -629.0
+        },
+        {
+          "x": -1114.0,
+          "z": -630.0
+        },
+        {
+          "x": -772.0,
+          "z": -630.0
+        },
+        {
+          "x": -772.0,
+          "z": -712.0
+        },
+        {
+          "x": -771.0,
+          "z": -712.0
+        },
+        {
+          "x": -766.0,
+          "z": -718.0
+        },
+        {
+          "x": -766.0,
+          "z": -719.0
+        },
+        {
+          "x": -760.0,
+          "z": -719.0
+        },
+        {
+          "x": -760.0,
+          "z": -726.0
+        },
+        {
+          "x": -759.0,
+          "z": -727.0
+        },
+        {
+          "x": -722.0,
+          "z": -773.0
+        },
+        {
+          "x": -708.0,
+          "z": -862.0
+        },
+        {
+          "x": -708.0,
+          "z": -910.0
+        },
+        {
+          "x": -1526.0,
+          "z": -910.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.great-plateau",
+      "name": "Great Plateau",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 3v3 outpost",
+      "x": -19,
+      "y": 64,
+      "z": 1792,
+      "vertices": [
+        {
+          "x": -375.0,
+          "z": 1710.0
+        },
+        {
+          "x": -400.0,
+          "z": 1730.0
+        },
+        {
+          "x": -400.0,
+          "z": 1850.0
+        },
+        {
+          "x": -353.0,
+          "z": 1850.0
+        },
+        {
+          "x": -309.0,
+          "z": 1819.0
+        },
+        {
+          "x": -217.0,
+          "z": 1819.0
+        },
+        {
+          "x": -217.0,
+          "z": 1929.0
+        },
+        {
+          "x": -353.0,
+          "z": 1929.0
+        },
+        {
+          "x": -353.0,
+          "z": 1995.0
+        },
+        {
+          "x": 233.0,
+          "z": 1995.0
+        },
+        {
+          "x": 233.0,
+          "z": 1858.0
+        },
+        {
+          "x": 260.0,
+          "z": 1792.0
+        },
+        {
+          "x": 294.0,
+          "z": 1762.0
+        },
+        {
+          "x": 362.0,
+          "z": 1762.0
+        },
+        {
+          "x": 338.0,
+          "z": 1675.0
+        },
+        {
+          "x": 362.0,
+          "z": 1603.0
+        },
+        {
+          "x": 362.0,
+          "z": 1590.0
+        },
+        {
+          "x": 44.01204819277108,
+          "z": 1590.0
+        },
+        {
+          "x": 71.0,
+          "z": 1646.0
+        },
+        {
+          "x": 85.0,
+          "z": 1717.0
+        },
+        {
+          "x": 129.0,
+          "z": 1715.0
+        },
+        {
+          "x": 157.0,
+          "z": 1747.0
+        },
+        {
+          "x": 157.0,
+          "z": 1839.0
+        },
+        {
+          "x": 97.0,
+          "z": 1869.0
+        },
+        {
+          "x": 42.0,
+          "z": 1869.0
+        },
+        {
+          "x": 3.0,
+          "z": 1831.0
+        },
+        {
+          "x": 11.0,
+          "z": 1760.0
+        },
+        {
+          "x": 63.0,
+          "z": 1718.0
+        },
+        {
+          "x": 61.0,
+          "z": 1719.0
+        },
+        {
+          "x": -3.0,
+          "z": 1719.0
+        },
+        {
+          "x": -40.0,
+          "z": 1738.0
+        },
+        {
+          "x": -86.0,
+          "z": 1723.0
+        },
+        {
+          "x": -98.0,
+          "z": 1704.0
+        },
+        {
+          "x": -177.0,
+          "z": 1670.0
+        },
+        {
+          "x": -177.0,
+          "z": 1655.0
+        },
+        {
+          "x": -375.0,
+          "z": 1655.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.roughblood-reaches",
+      "name": "Roughblood Reaches",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 3v3 outpost",
+      "x": -279,
+      "y": 64,
+      "z": 1522,
+      "vertices": [
+        {
+          "x": 352.0,
+          "z": 1527.0
+        },
+        {
+          "x": 352.0,
+          "z": 1389.0
+        },
+        {
+          "x": -263.0,
+          "z": 1389.0
+        },
+        {
+          "x": -787.0,
+          "z": 1389.0
+        },
+        {
+          "x": -787.0,
+          "z": 1410.0
+        },
+        {
+          "x": -903.0,
+          "z": 1410.0
+        },
+        {
+          "x": -920.0,
+          "z": 1410.0
+        },
+        {
+          "x": -920.0,
+          "z": 1579.0
+        },
+        {
+          "x": -907.0,
+          "z": 1514.0
+        },
+        {
+          "x": -873.0,
+          "z": 1501.0
+        },
+        {
+          "x": -830.0,
+          "z": 1516.0
+        },
+        {
+          "x": -762.0,
+          "z": 1516.0
+        },
+        {
+          "x": -762.0,
+          "z": 1632.0
+        },
+        {
+          "x": -714.0,
+          "z": 1632.0
+        },
+        {
+          "x": -564.0,
+          "z": 1650.0
+        },
+        {
+          "x": -375.0,
+          "z": 1655.0
+        },
+        {
+          "x": -177.0,
+          "z": 1655.0
+        },
+        {
+          "x": -177.0,
+          "z": 1552.0
+        },
+        {
+          "x": -158.0,
+          "z": 1570.0
+        },
+        {
+          "x": -123.0,
+          "z": 1570.0
+        },
+        {
+          "x": -97.0,
+          "z": 1528.0
+        },
+        {
+          "x": -72.0,
+          "z": 1528.0
+        },
+        {
+          "x": 31.0,
+          "z": 1563.0
+        },
+        {
+          "x": 44.01204819277108,
+          "z": 1590.0
+        },
+        {
+          "x": 362.0,
+          "z": 1590.0
+        },
+        {
+          "x": 362.0,
+          "z": 1550.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.shattered-chasm",
+      "name": "Shattered Chasm",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": -1398,
+      "y": 64,
+      "z": -433,
+      "vertices": [
+        {
+          "x": -1384.0,
+          "z": -180.0
+        },
+        {
+          "x": -1260.0,
+          "z": -180.0
+        },
+        {
+          "x": -1200.0,
+          "z": -205.0
+        },
+        {
+          "x": -1040.0,
+          "z": -205.0
+        },
+        {
+          "x": -1047.0,
+          "z": -251.0
+        },
+        {
+          "x": -1040.0,
+          "z": -271.0
+        },
+        {
+          "x": -1040.0,
+          "z": -338.0
+        },
+        {
+          "x": -1155.0,
+          "z": -476.0
+        },
+        {
+          "x": -1218.0,
+          "z": -504.0
+        },
+        {
+          "x": -1218.0,
+          "z": -552.0
+        },
+        {
+          "x": -1227.0,
+          "z": -565.0
+        },
+        {
+          "x": -1235.0,
+          "z": -575.0
+        },
+        {
+          "x": -1236.0,
+          "z": -576.0
+        },
+        {
+          "x": -1239.0,
+          "z": -582.0
+        },
+        {
+          "x": -1242.0,
+          "z": -590.0
+        },
+        {
+          "x": -1246.0,
+          "z": -592.0
+        },
+        {
+          "x": -1272.0,
+          "z": -603.0
+        },
+        {
+          "x": -1329.0,
+          "z": -613.0
+        },
+        {
+          "x": -1394.0,
+          "z": -674.0
+        },
+        {
+          "x": -1386.0,
+          "z": -680.0
+        },
+        {
+          "x": -1385.0,
+          "z": -680.0
+        },
+        {
+          "x": -1392.0,
+          "z": -686.0
+        },
+        {
+          "x": -1394.0,
+          "z": -685.0
+        },
+        {
+          "x": -1526.0,
+          "z": -686.0
+        },
+        {
+          "x": -1675.0,
+          "z": -685.0
+        },
+        {
+          "x": -1675.0,
+          "z": -555.0
+        },
+        {
+          "x": -1643.0,
+          "z": -555.0
+        },
+        {
+          "x": -1642.0,
+          "z": -393.0
+        },
+        {
+          "x": -1643.0,
+          "z": -394.0
+        },
+        {
+          "x": -1643.0,
+          "z": -369.0
+        },
+        {
+          "x": -1755.0,
+          "z": -257.0
+        },
+        {
+          "x": -1755.0,
+          "z": -256.0
+        },
+        {
+          "x": -1665.0,
+          "z": -180.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.glacial-spires",
+      "name": "Glacial Spires",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": -772.0,
+      "y": 64,
+      "z": -630.0,
+      "vertices": [
+        {
+          "x": -1239.0,
+          "z": -582.0
+        },
+        {
+          "x": -1236.0,
+          "z": -576.0
+        },
+        {
+          "x": -1235.0,
+          "z": -575.0
+        },
+        {
+          "x": -1227.0,
+          "z": -565.0
+        },
+        {
+          "x": -1218.0,
+          "z": -552.0
+        },
+        {
+          "x": -1218.0,
+          "z": -504.0
+        },
+        {
+          "x": -1155.0,
+          "z": -476.0
+        },
+        {
+          "x": -932.0,
+          "z": -476.0
+        },
+        {
+          "x": -893.0,
+          "z": -429.0
+        },
+        {
+          "x": -793.0,
+          "z": -470.0
+        },
+        {
+          "x": -739.0,
+          "z": -543.0
+        },
+        {
+          "x": -592.0,
+          "z": -543.0
+        },
+        {
+          "x": -444.0,
+          "z": -792.0
+        },
+        {
+          "x": -434.0,
+          "z": -858.0
+        },
+        {
+          "x": -434.0,
+          "z": -910.0
+        },
+        {
+          "x": -708.0,
+          "z": -910.0
+        },
+        {
+          "x": -708.0,
+          "z": -862.0
+        },
+        {
+          "x": -722.0,
+          "z": -773.0
+        },
+        {
+          "x": -759.0,
+          "z": -727.0
+        },
+        {
+          "x": -760.0,
+          "z": -726.0
+        },
+        {
+          "x": -760.0,
+          "z": -719.0
+        },
+        {
+          "x": -766.0,
+          "z": -719.0
+        },
+        {
+          "x": -766.0,
+          "z": -718.0
+        },
+        {
+          "x": -771.0,
+          "z": -712.0
+        },
+        {
+          "x": -772.0,
+          "z": -712.0
+        },
+        {
+          "x": -772.0,
+          "z": -630.0
+        },
+        {
+          "x": -1114.0,
+          "z": -630.0
+        },
+        {
+          "x": -1114.0,
+          "z": -629.0
+        },
+        {
+          "x": -1155.0,
+          "z": -552.0
+        },
+        {
+          "x": -1242.0,
+          "z": -590.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.cyrene-fields",
+      "name": "Cyrene Fields",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 1 guild territory · 3v3 outpost",
+      "x": -238,
+      "y": 64,
+      "z": 653,
+      "vertices": [
+        {
+          "x": 62.0,
+          "z": 488.0
+        },
+        {
+          "x": -33.0,
+          "z": 570.0
+        },
+        {
+          "x": -151.0,
+          "z": 594.0
+        },
+        {
+          "x": -333.0,
+          "z": 554.0
+        },
+        {
+          "x": -401.0,
+          "z": 554.0
+        },
+        {
+          "x": -535.0,
+          "z": 526.0
+        },
+        {
+          "x": -551.0,
+          "z": 640.0
+        },
+        {
+          "x": -626.0,
+          "z": 640.0
+        },
+        {
+          "x": -626.0,
+          "z": 655.0
+        },
+        {
+          "x": -638.0,
+          "z": 655.0
+        },
+        {
+          "x": -638.0,
+          "z": 721.0
+        },
+        {
+          "x": -641.0,
+          "z": 916.0
+        },
+        {
+          "x": -546.0,
+          "z": 916.0
+        },
+        {
+          "x": -355.0,
+          "z": 792.0
+        },
+        {
+          "x": -224.0,
+          "z": 792.0
+        },
+        {
+          "x": 72.0,
+          "z": 625.0
+        },
+        {
+          "x": 164.0,
+          "z": 574.0
+        },
+        {
+          "x": -30.0,
+          "z": 390.0
+        },
+        {
+          "x": 68.0,
+          "z": 483.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.stonecarved-coast",
+      "name": "Stonecarved Coast",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 4 guild territory · 3v3 outpost",
+      "x": 1324,
+      "y": 64,
+      "z": 910,
+      "vertices": [
+        {
+          "x": 1550.0,
+          "z": 440.0
+        },
+        {
+          "x": 1321.0,
+          "z": 440.0
+        },
+        {
+          "x": 1321.0,
+          "z": 710.0
+        },
+        {
+          "x": 1211.0,
+          "z": 710.0
+        },
+        {
+          "x": 1188.0,
+          "z": 825.0
+        },
+        {
+          "x": 1182.0,
+          "z": 937.0
+        },
+        {
+          "x": 1182.0,
+          "z": 971.0
+        },
+        {
+          "x": 1182.0,
+          "z": 1037.0
+        },
+        {
+          "x": 1123.0,
+          "z": 1148.0
+        },
+        {
+          "x": 1097.0,
+          "z": 1196.0
+        },
+        {
+          "x": 1097.0,
+          "z": 1381.0
+        },
+        {
+          "x": 1321.0,
+          "z": 1381.0
+        },
+        {
+          "x": 1550.0,
+          "z": 1381.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.windswept-fields",
+      "name": "Windswept Fields",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 3 guild territory · 3v3 outpost",
+      "x": -1349,
+      "y": 64,
+      "z": 38,
+      "vertices": [
+        {
+          "x": -1790.0,
+          "z": 77.0
+        },
+        {
+          "x": -1553.0,
+          "z": 77.0
+        },
+        {
+          "x": -1515.0,
+          "z": 103.0
+        },
+        {
+          "x": -1509.0,
+          "z": 117.0
+        },
+        {
+          "x": -1515.0,
+          "z": 153.0
+        },
+        {
+          "x": -1523.0,
+          "z": 164.0
+        },
+        {
+          "x": -1551.0,
+          "z": 186.0
+        },
+        {
+          "x": -1530.0,
+          "z": 204.0
+        },
+        {
+          "x": -1507.0,
+          "z": 226.0
+        },
+        {
+          "x": -1502.0,
+          "z": 261.0
+        },
+        {
+          "x": -1505.0,
+          "z": 281.0
+        },
+        {
+          "x": -1384.0,
+          "z": 255.0
+        },
+        {
+          "x": -1290.0,
+          "z": 255.0
+        },
+        {
+          "x": -1285.0,
+          "z": 224.0
+        },
+        {
+          "x": -1157.0,
+          "z": 224.0
+        },
+        {
+          "x": -1053.0,
+          "z": 195.0
+        },
+        {
+          "x": -953.0,
+          "z": 195.0
+        },
+        {
+          "x": -928.0,
+          "z": 155.0
+        },
+        {
+          "x": -908.0,
+          "z": 147.0
+        },
+        {
+          "x": -937.0,
+          "z": 147.0
+        },
+        {
+          "x": -966.0,
+          "z": 128.0
+        },
+        {
+          "x": -1024.0,
+          "z": 145.0
+        },
+        {
+          "x": -1037.0,
+          "z": 137.0
+        },
+        {
+          "x": -1088.0,
+          "z": 43.0
+        },
+        {
+          "x": -1029.0,
+          "z": -35.0
+        },
+        {
+          "x": -1125.0,
+          "z": -36.0
+        },
+        {
+          "x": -1141.0,
+          "z": -36.0
+        },
+        {
+          "x": -1161.0,
+          "z": -21.0
+        },
+        {
+          "x": -1193.0,
+          "z": -6.0
+        },
+        {
+          "x": -1223.0,
+          "z": -70.0
+        },
+        {
+          "x": -1204.0,
+          "z": -77.0
+        },
+        {
+          "x": -1187.0,
+          "z": -123.0
+        },
+        {
+          "x": -1200.0,
+          "z": -205.0
+        },
+        {
+          "x": -1260.0,
+          "z": -180.0
+        },
+        {
+          "x": -1384.0,
+          "z": -180.0
+        },
+        {
+          "x": -1384.0,
+          "z": -53.0
+        },
+        {
+          "x": -1400.0,
+          "z": -53.0
+        },
+        {
+          "x": -1428.0,
+          "z": -2.0
+        },
+        {
+          "x": -1491.0,
+          "z": 9.0
+        },
+        {
+          "x": -1556.0,
+          "z": -3.0
+        },
+        {
+          "x": -1580.0,
+          "z": -53.0
+        },
+        {
+          "x": -1790.0,
+          "z": -53.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.cyrene-plains",
+      "name": "Cyrene Plains",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 1 guild territory · 4v4 outpost",
+      "x": -988,
+      "y": 64,
+      "z": 800,
+      "vertices": [
+        {
+          "x": -1124.0,
+          "z": 930.0
+        },
+        {
+          "x": -1016.0,
+          "z": 831.0
+        },
+        {
+          "x": -994.0,
+          "z": 963.0
+        },
+        {
+          "x": -903.0,
+          "z": 1021.0
+        },
+        {
+          "x": -903.0,
+          "z": 1124.0
+        },
+        {
+          "x": -835.0,
+          "z": 1124.0
+        },
+        {
+          "x": -734.0,
+          "z": 1070.0
+        },
+        {
+          "x": -641.0,
+          "z": 916.0
+        },
+        {
+          "x": -638.0,
+          "z": 721.0
+        },
+        {
+          "x": -638.0,
+          "z": 655.0
+        },
+        {
+          "x": -626.0,
+          "z": 655.0
+        },
+        {
+          "x": -626.0,
+          "z": 640.0
+        },
+        {
+          "x": -773.0,
+          "z": 517.0
+        },
+        {
+          "x": -848.0,
+          "z": 475.0
+        },
+        {
+          "x": -864.0,
+          "z": 526.0
+        },
+        {
+          "x": -939.0,
+          "z": 549.0
+        },
+        {
+          "x": -969.0,
+          "z": 525.0
+        },
+        {
+          "x": -1008.0,
+          "z": 525.0
+        },
+        {
+          "x": -1089.0,
+          "z": 614.0
+        },
+        {
+          "x": -1218.0,
+          "z": 614.0
+        },
+        {
+          "x": -1351.0,
+          "z": 782.0
+        },
+        {
+          "x": -1202.0,
+          "z": 836.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.the-traveler-s-path",
+      "name": "The Traveler's Path",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 1 guild territory · 2v2 outpost",
+      "x": -401,
+      "y": 64,
+      "z": 342,
+      "vertices": [
+        {
+          "x": -864.0,
+          "z": 526.0
+        },
+        {
+          "x": -848.0,
+          "z": 475.0
+        },
+        {
+          "x": -773.0,
+          "z": 517.0
+        },
+        {
+          "x": -626.0,
+          "z": 640.0
+        },
+        {
+          "x": -551.0,
+          "z": 640.0
+        },
+        {
+          "x": -535.0,
+          "z": 526.0
+        },
+        {
+          "x": -401.0,
+          "z": 554.0
+        },
+        {
+          "x": -333.0,
+          "z": 554.0
+        },
+        {
+          "x": -151.0,
+          "z": 594.0
+        },
+        {
+          "x": -33.0,
+          "z": 570.0
+        },
+        {
+          "x": 62.0,
+          "z": 488.0
+        },
+        {
+          "x": 68.0,
+          "z": 483.0
+        },
+        {
+          "x": -30.0,
+          "z": 390.0
+        },
+        {
+          "x": -30.0,
+          "z": 194.0
+        },
+        {
+          "x": -322.0,
+          "z": 194.0
+        },
+        {
+          "x": -352.0,
+          "z": 187.0
+        },
+        {
+          "x": -402.0,
+          "z": 126.0
+        },
+        {
+          "x": -402.0,
+          "z": 44.0
+        },
+        {
+          "x": -505.0,
+          "z": 106.0
+        },
+        {
+          "x": -601.0,
+          "z": 237.0
+        },
+        {
+          "x": -625.0,
+          "z": 306.0
+        },
+        {
+          "x": -744.0,
+          "z": 306.0
+        },
+        {
+          "x": -834.0,
+          "z": 358.0
+        },
+        {
+          "x": -845.0,
+          "z": 342.0
+        },
+        {
+          "x": -870.0,
+          "z": 394.0
+        },
+        {
+          "x": -833.0,
+          "z": 424.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.territory.young-forest",
+      "name": "Young Forest",
+      "category": "territory",
+      "mapId": "mainland",
+      "description": "Tier 2 guild territory · 2v2 outpost",
+      "x": -370,
+      "y": 64,
+      "z": 957,
+      "vertices": [
+        {
+          "x": -546.0,
+          "z": 916.0
+        },
+        {
+          "x": -641.0,
+          "z": 916.0
+        },
+        {
+          "x": -734.0,
+          "z": 1070.0
+        },
+        {
+          "x": -835.0,
+          "z": 1124.0
+        },
+        {
+          "x": -903.0,
+          "z": 1124.0
+        },
+        {
+          "x": -903.0,
+          "z": 1300.0
+        },
+        {
+          "x": -641.0,
+          "z": 1300.0
+        },
+        {
+          "x": -616.0,
+          "z": 1310.0
+        },
+        {
+          "x": -591.0,
+          "z": 1340.0
+        },
+        {
+          "x": -263.0,
+          "z": 1340.0
+        },
+        {
+          "x": -263.0,
+          "z": 1324.0
+        },
+        {
+          "x": -155.0,
+          "z": 1215.0
+        },
+        {
+          "x": -168.0,
+          "z": 1124.0
+        },
+        {
+          "x": -109.0,
+          "z": 1062.0
+        },
+        {
+          "x": -59.0,
+          "z": 1062.0
+        },
+        {
+          "x": 16.0,
+          "z": 999.0
+        },
+        {
+          "x": 73.0,
+          "z": 977.0
+        },
+        {
+          "x": 73.0,
+          "z": 923.0
+        },
+        {
+          "x": 25.0,
+          "z": 919.0
+        },
+        {
+          "x": 10.0,
+          "z": 853.0
+        },
+        {
+          "x": 10.0,
+          "z": 741.0
+        },
+        {
+          "x": 133.0,
+          "z": 633.0
+        },
+        {
+          "x": 164.0,
+          "z": 574.0
+        },
+        {
+          "x": 72.0,
+          "z": 625.0
+        },
+        {
+          "x": -224.0,
+          "z": 792.0
+        },
+        {
+          "x": -355.0,
+          "z": 792.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "mainland.chaotic.mure",
+      "name": "Mure",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -1221,
+      "y": 64,
+      "z": 167,
+      "vertices": [
+        {
+          "x": -1285,
+          "z": 110
+        },
+        {
+          "x": -1157,
+          "z": 110
+        },
+        {
+          "x": -1157,
+          "z": 224
+        },
+        {
+          "x": -1285,
+          "z": 224
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.ibnir-ruins",
+      "name": "Ibnir Ruins",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -1762,
+      "y": 64,
+      "z": 123,
+      "vertices": [
+        {
+          "x": -1790,
+          "z": 77.0
+        },
+        {
+          "x": -1735,
+          "z": 77
+        },
+        {
+          "x": -1735,
+          "z": 169
+        },
+        {
+          "x": -1790,
+          "z": 169.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.fort-ironcrown",
+      "name": "Fort Ironcrown",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": 80,
+      "y": 64,
+      "z": 1792,
+      "vertices": [
+        {
+          "x": 129,
+          "z": 1715
+        },
+        {
+          "x": 157,
+          "z": 1747
+        },
+        {
+          "x": 157,
+          "z": 1839
+        },
+        {
+          "x": 97,
+          "z": 1869
+        },
+        {
+          "x": 42,
+          "z": 1869
+        },
+        {
+          "x": 3,
+          "z": 1831
+        },
+        {
+          "x": 11,
+          "z": 1760
+        },
+        {
+          "x": 63,
+          "z": 1718
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.settler-s-interlude",
+      "name": "Settler's Interlude",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -622,
+      "y": 64,
+      "z": 1886,
+      "vertices": [
+        {
+          "x": -549,
+          "z": 1810
+        },
+        {
+          "x": -526,
+          "z": 1859
+        },
+        {
+          "x": -537,
+          "z": 1911
+        },
+        {
+          "x": -589,
+          "z": 1934
+        },
+        {
+          "x": -647,
+          "z": 1968
+        },
+        {
+          "x": -691,
+          "z": 1944
+        },
+        {
+          "x": -709,
+          "z": 1901
+        },
+        {
+          "x": -717,
+          "z": 1878
+        },
+        {
+          "x": -705,
+          "z": 1850
+        },
+        {
+          "x": -657,
+          "z": 1833
+        },
+        {
+          "x": -624,
+          "z": 1824
+        },
+        {
+          "x": -592,
+          "z": 1805
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.zephyr-s-tower",
+      "name": "Zephyr's Tower",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -841,
+      "y": 64,
+      "z": 1566,
+      "vertices": [
+        {
+          "x": -920,
+          "z": 1579
+        },
+        {
+          "x": -907,
+          "z": 1514
+        },
+        {
+          "x": -873,
+          "z": 1501
+        },
+        {
+          "x": -830,
+          "z": 1516
+        },
+        {
+          "x": -762,
+          "z": 1516
+        },
+        {
+          "x": -762,
+          "z": 1632
+        },
+        {
+          "x": -877,
+          "z": 1632
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.blood-soaked-farm",
+      "name": "Blood-Soaked Farm",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -266,
+      "y": 64,
+      "z": 654,
+      "vertices": [
+        {
+          "x": -351,
+          "z": 554
+        },
+        {
+          "x": -351,
+          "z": 582
+        },
+        {
+          "x": -381,
+          "z": 659
+        },
+        {
+          "x": -314,
+          "z": 755
+        },
+        {
+          "x": -258,
+          "z": 704
+        },
+        {
+          "x": -151,
+          "z": 639
+        },
+        {
+          "x": -151,
+          "z": 594
+        },
+        {
+          "x": -333,
+          "z": 554
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.helmchen",
+      "name": "Helmchen",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -1014,
+      "y": 64,
+      "z": 1267,
+      "vertices": [
+        {
+          "x": -1070,
+          "z": 1410
+        },
+        {
+          "x": -903,
+          "z": 1410
+        },
+        {
+          "x": -903,
+          "z": 1124
+        },
+        {
+          "x": -1124,
+          "z": 1124
+        },
+        {
+          "x": -1102,
+          "z": 1280
+        },
+        {
+          "x": -1070,
+          "z": 1328
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.maltai",
+      "name": "Maltai",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -1592,
+      "y": 64,
+      "z": 1330,
+      "vertices": [
+        {
+          "x": -1665,
+          "z": 1251
+        },
+        {
+          "x": -1568,
+          "z": 1251
+        },
+        {
+          "x": -1535,
+          "z": 1273
+        },
+        {
+          "x": -1519,
+          "z": 1300
+        },
+        {
+          "x": -1519,
+          "z": 1410
+        },
+        {
+          "x": -1665,
+          "z": 1410
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.blayshan-s-tree",
+      "name": "Blayshan's Tree",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -272,
+      "y": 64,
+      "z": -170,
+      "vertices": [
+        {
+          "x": -313,
+          "z": -139
+        },
+        {
+          "x": -270,
+          "z": -122
+        },
+        {
+          "x": -232,
+          "z": -149
+        },
+        {
+          "x": -235,
+          "z": -207
+        },
+        {
+          "x": -295,
+          "z": -219
+        },
+        {
+          "x": -313,
+          "z": -176
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.redeye-s-hideout",
+      "name": "Redeye's Hideout",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": 183,
+      "y": 64,
+      "z": -564,
+      "vertices": [
+        {
+          "x": 92,
+          "z": -583
+        },
+        {
+          "x": 79,
+          "z": -577
+        },
+        {
+          "x": 98,
+          "z": -519
+        },
+        {
+          "x": 127,
+          "z": -482
+        },
+        {
+          "x": 177,
+          "z": -459
+        },
+        {
+          "x": 240,
+          "z": -527
+        },
+        {
+          "x": 273,
+          "z": -577
+        },
+        {
+          "x": 273,
+          "z": -642
+        },
+        {
+          "x": 287,
+          "z": -655
+        },
+        {
+          "x": 240,
+          "z": -670
+        },
+        {
+          "x": 129,
+          "z": -670
+        },
+        {
+          "x": 129,
+          "z": -583
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.the-iron-isles",
+      "name": "The Iron Isles",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": 298,
+      "y": 64,
+      "z": -444,
+      "vertices": [
+        {
+          "x": 199,
+          "z": -283
+        },
+        {
+          "x": 241,
+          "z": -232
+        },
+        {
+          "x": 420,
+          "z": -300
+        },
+        {
+          "x": 420,
+          "z": -460
+        },
+        {
+          "x": 420,
+          "z": -655
+        },
+        {
+          "x": 287,
+          "z": -655
+        },
+        {
+          "x": 273,
+          "z": -642
+        },
+        {
+          "x": 273,
+          "z": -577
+        },
+        {
+          "x": 240,
+          "z": -527
+        },
+        {
+          "x": 177,
+          "z": -459
+        },
+        {
+          "x": 187,
+          "z": -390
+        },
+        {
+          "x": 224,
+          "z": -338
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.shimmering-grotto.664d77a7bd",
+      "name": "Shimmering Grotto",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -1041,
+      "y": 64,
+      "z": -755,
+      "vertices": [
+        {
+          "x": -1310,
+          "z": -880
+        },
+        {
+          "x": -772,
+          "z": -880
+        },
+        {
+          "x": -772,
+          "z": -630
+        },
+        {
+          "x": -1310,
+          "z": -630
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.shimmering-grotto.8650b363f4",
+      "name": "Shimmering Grotto",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -770,
+      "y": 64,
+      "z": -800,
+      "vertices": [
+        {
+          "x": -780,
+          "z": -880
+        },
+        {
+          "x": -760,
+          "z": -880
+        },
+        {
+          "x": -760,
+          "z": -719
+        },
+        {
+          "x": -780,
+          "z": -719
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.chief-s-glory",
+      "name": "Chief's Glory",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": 974,
+      "y": 64,
+      "z": 616,
+      "vertices": [
+        {
+          "x": 912,
+          "z": 560
+        },
+        {
+          "x": 1036,
+          "z": 560
+        },
+        {
+          "x": 1036,
+          "z": 671
+        },
+        {
+          "x": 912,
+          "z": 671
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.crown-fissure",
+      "name": "Crown Fissure",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": 479,
+      "y": 64,
+      "z": 809,
+      "vertices": [
+        {
+          "x": 428,
+          "z": 777
+        },
+        {
+          "x": 530,
+          "z": 777
+        },
+        {
+          "x": 530,
+          "z": 841
+        },
+        {
+          "x": 428,
+          "z": 841
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.chaotic.azemar-s-tomb",
+      "name": "Azemar's Tomb",
+      "category": "chaotic",
+      "mapId": "mainland",
+      "description": "Chaotic zone (Neutral+)",
+      "x": 780,
+      "y": 64,
+      "z": 1352,
+      "vertices": [
+        {
+          "x": 694,
+          "z": 1453
+        },
+        {
+          "x": 806,
+          "z": 1439
+        },
+        {
+          "x": 867,
+          "z": 1380
+        },
+        {
+          "x": 867,
+          "z": 1341
+        },
+        {
+          "x": 867,
+          "z": 1260
+        },
+        {
+          "x": 806,
+          "z": 1250
+        },
+        {
+          "x": 777,
+          "z": 1319
+        },
+        {
+          "x": 694,
+          "z": 1319
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "mainland.stronghold.stronghold-of-al-sahra",
+      "name": "Stronghold of Al Sahra",
+      "category": "stronghold",
+      "mapId": "mainland",
+      "description": "Warzone · Requires Chaotic alignment or higher",
+      "x": -1157,
+      "y": 64,
+      "z": -69,
+      "vertices": [
+        {
+          "x": -1193,
+          "z": -6
+        },
+        {
+          "x": -1161,
+          "z": -21
+        },
+        {
+          "x": -1141,
+          "z": -36
+        },
+        {
+          "x": -1125,
+          "z": -36
+        },
+        {
+          "x": -1091,
+          "z": -86
+        },
+        {
+          "x": -1111,
+          "z": -132
+        },
+        {
+          "x": -1187,
+          "z": -123
+        },
+        {
+          "x": -1204,
+          "z": -77
+        },
+        {
+          "x": -1223,
+          "z": -70
+        }
+      ],
+      "action": "openDetails",
+      "color": "#DE9AE7"
+    },
+    {
+      "id": "mainland.stronghold.stronghold-of-arid-expanse",
+      "name": "Stronghold of Arid Expanse",
+      "category": "stronghold",
+      "mapId": "mainland",
+      "description": "Warzone · Requires Chaotic alignment or higher",
+      "x": -285,
+      "y": 64,
+      "z": 1874,
+      "vertices": [
+        {
+          "x": -353,
+          "z": 1929
+        },
+        {
+          "x": -217,
+          "z": 1929
+        },
+        {
+          "x": -217,
+          "z": 1819
+        },
+        {
+          "x": -309,
+          "z": 1819
+        },
+        {
+          "x": -353,
+          "z": 1850
+        }
+      ],
+      "action": "openDetails",
+      "color": "#DE9AE7"
+    },
+    {
+      "id": "mainland.stronghold.stronghold-of-cyrene",
+      "name": "Stronghold of Cyrene",
+      "category": "stronghold",
+      "mapId": "mainland",
+      "description": "Warzone · Requires Chaotic alignment or higher",
+      "x": -926,
+      "y": 64,
+      "z": 472,
+      "vertices": [
+        {
+          "x": -1008,
+          "z": 525
+        },
+        {
+          "x": -969,
+          "z": 525
+        },
+        {
+          "x": -939,
+          "z": 549
+        },
+        {
+          "x": -864,
+          "z": 526
+        },
+        {
+          "x": -833,
+          "z": 424
+        },
+        {
+          "x": -870,
+          "z": 394
+        },
+        {
+          "x": -912,
+          "z": 394
+        },
+        {
+          "x": -1020,
+          "z": 476
+        }
+      ],
+      "action": "openDetails",
+      "color": "#DE9AE7"
+    },
+    {
+      "id": "mainland.stronghold.stronghold-of-dreadwood",
+      "name": "Stronghold of Dreadwood",
+      "category": "stronghold",
+      "mapId": "mainland",
+      "description": "Warzone · Requires Chaotic alignment or higher",
+      "x": -345,
+      "y": 64,
+      "z": -4,
+      "vertices": [
+        {
+          "x": -311,
+          "z": -48
+        },
+        {
+          "x": -306,
+          "z": -18
+        },
+        {
+          "x": -306,
+          "z": 34
+        },
+        {
+          "x": -318,
+          "z": 44
+        },
+        {
+          "x": -384,
+          "z": 40
+        },
+        {
+          "x": -384,
+          "z": -42
+        },
+        {
+          "x": -351,
+          "z": -52
+        }
+      ],
+      "action": "openDetails",
+      "color": "#DE9AE7"
+    },
+    {
+      "id": "mainland.stronghold.stronghold-of-frozen-north",
+      "name": "Stronghold of Frozen North",
+      "category": "stronghold",
+      "mapId": "mainland",
+      "description": "Warzone · Requires Chaotic alignment or higher",
+      "x": 72,
+      "y": 64,
+      "z": -621,
+      "vertices": [
+        {
+          "x": 16,
+          "z": -563
+        },
+        {
+          "x": 16,
+          "z": -670
+        },
+        {
+          "x": 112,
+          "z": -670
+        },
+        {
+          "x": 112,
+          "z": -679
+        },
+        {
+          "x": 121,
+          "z": -679
+        },
+        {
+          "x": 121,
+          "z": -670
+        },
+        {
+          "x": 129,
+          "z": -670
+        },
+        {
+          "x": 129,
+          "z": -583
+        },
+        {
+          "x": 92,
+          "z": -583
+        },
+        {
+          "x": 79,
+          "z": -577
+        },
+        {
+          "x": 47,
+          "z": -577
+        },
+        {
+          "x": 34,
+          "z": -563
+        }
+      ],
+      "action": "openDetails",
+      "color": "#DE9AE7"
+    },
+    {
+      "id": "mainland.stronghold.stronghold-of-jagged-rocks",
+      "name": "Stronghold of Jagged Rocks",
+      "category": "stronghold",
+      "mapId": "mainland",
+      "description": "Warzone · Requires Chaotic alignment or higher",
+      "x": 778,
+      "y": 64,
+      "z": 852,
+      "vertices": [
+        {
+          "x": 756,
+          "z": 958
+        },
+        {
+          "x": 801,
+          "z": 930
+        },
+        {
+          "x": 818,
+          "z": 903
+        },
+        {
+          "x": 818,
+          "z": 837
+        },
+        {
+          "x": 853,
+          "z": 808
+        },
+        {
+          "x": 853,
+          "z": 745
+        },
+        {
+          "x": 722,
+          "z": 745
+        },
+        {
+          "x": 704,
+          "z": 795
+        },
+        {
+          "x": 704,
+          "z": 903
+        },
+        {
+          "x": 732,
+          "z": 933
+        }
+      ],
+      "action": "openDetails",
+      "color": "#DE9AE7"
+    },
+    {
+      "id": "avalon.territory.eternal-caverns",
+      "name": "Eternal Caverns",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 5 guild territory · 3v3 outpost",
+      "x": -1940,
+      "y": 64,
+      "z": -3148,
+      "vertices": [
+        {
+          "x": -2200.0,
+          "z": -3250.0
+        },
+        {
+          "x": -2200.0,
+          "z": -3045.0
+        },
+        {
+          "x": -1680.0,
+          "z": -3045.0
+        },
+        {
+          "x": -1680.0,
+          "z": -3250.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.territory.residential-district",
+      "name": "Residential District",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 5 guild territory · 3v3 outpost",
+      "x": -1338,
+      "y": 64,
+      "z": -3191,
+      "vertices": [
+        {
+          "x": -1450.0,
+          "z": -3009.0
+        },
+        {
+          "x": -1258.0,
+          "z": -3009.0
+        },
+        {
+          "x": -1198.0,
+          "z": -3090.0
+        },
+        {
+          "x": -1198.0,
+          "z": -3181.0
+        },
+        {
+          "x": -1196.0,
+          "z": -3181.0
+        },
+        {
+          "x": -1196.0,
+          "z": -3244.0
+        },
+        {
+          "x": -1170.0,
+          "z": -3272.0
+        },
+        {
+          "x": -1176.0,
+          "z": -3288.0
+        },
+        {
+          "x": -1198.0,
+          "z": -3308.0
+        },
+        {
+          "x": -1214.0,
+          "z": -3344.0
+        },
+        {
+          "x": -1260.0,
+          "z": -3344.0
+        },
+        {
+          "x": -1261.0,
+          "z": -3373.0
+        },
+        {
+          "x": -1450.0,
+          "z": -3373.0
+        },
+        {
+          "x": -1450.0,
+          "z": -3171.0
+        },
+        {
+          "x": -1507.0,
+          "z": -3126.0
+        },
+        {
+          "x": -1507.0,
+          "z": -3045.0
+        },
+        {
+          "x": -1490.0,
+          "z": -3045.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.territory.imp-quarters",
+      "name": "Imp Quarters",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 4 guild territory · 3v3 outpost",
+      "x": -1222,
+      "y": 64,
+      "z": -3619,
+      "vertices": [
+        {
+          "x": -1188.0,
+          "z": -3698.0
+        },
+        {
+          "x": -1261.0,
+          "z": -3698.0
+        },
+        {
+          "x": -1261.0,
+          "z": -3625.0
+        },
+        {
+          "x": -1326.0,
+          "z": -3560.0
+        },
+        {
+          "x": -1435.0,
+          "z": -3560.0
+        },
+        {
+          "x": -1435.0,
+          "z": -3523.0
+        },
+        {
+          "x": -1332.0,
+          "z": -3475.0
+        },
+        {
+          "x": -1332.0,
+          "z": -3438.0
+        },
+        {
+          "x": -1100.0,
+          "z": -3438.0
+        },
+        {
+          "x": -1070.0,
+          "z": -3455.0
+        },
+        {
+          "x": -1010.0,
+          "z": -3623.0
+        },
+        {
+          "x": -1010.0,
+          "z": -3698.0
+        },
+        {
+          "x": -1068.0,
+          "z": -3800.0
+        },
+        {
+          "x": -1158.0,
+          "z": -3800.0
+        },
+        {
+          "x": -1158.0,
+          "z": -3728.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.territory.avalon-city",
+      "name": "Avalon City",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 4 guild territory · 1v1 outpost",
+      "x": -1450.0,
+      "y": 64,
+      "z": -3373.0,
+      "vertices": [
+        {
+          "x": -1507.0,
+          "z": -3045.0
+        },
+        {
+          "x": -1507.0,
+          "z": -3126.0
+        },
+        {
+          "x": -1450.0,
+          "z": -3171.0
+        },
+        {
+          "x": -1450.0,
+          "z": -3373.0
+        },
+        {
+          "x": -1261.0,
+          "z": -3373.0
+        },
+        {
+          "x": -1261.0,
+          "z": -3438.0
+        },
+        {
+          "x": -1332.0,
+          "z": -3438.0
+        },
+        {
+          "x": -1332.0,
+          "z": -3475.0
+        },
+        {
+          "x": -1435.0,
+          "z": -3523.0
+        },
+        {
+          "x": -1530.0,
+          "z": -3407.0
+        },
+        {
+          "x": -1585.0,
+          "z": -3407.0
+        },
+        {
+          "x": -1585.0,
+          "z": -3045.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.territory.great-forge-of-avalon",
+      "name": "Great Forge of Avalon",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 5 guild territory · 4v4 outpost",
+      "x": -1070.0,
+      "y": 64,
+      "z": -3455.0,
+      "vertices": [
+        {
+          "x": -1010.0,
+          "z": -3623.0
+        },
+        {
+          "x": -1070.0,
+          "z": -3455.0
+        },
+        {
+          "x": -1100.0,
+          "z": -3438.0
+        },
+        {
+          "x": -1261.0,
+          "z": -3438.0
+        },
+        {
+          "x": -1261.0,
+          "z": -3373.0
+        },
+        {
+          "x": -1260.0,
+          "z": -3344.0
+        },
+        {
+          "x": -1214.0,
+          "z": -3344.0
+        },
+        {
+          "x": -1198.0,
+          "z": -3308.0
+        },
+        {
+          "x": -1176.0,
+          "z": -3288.0
+        },
+        {
+          "x": -1170.0,
+          "z": -3272.0
+        },
+        {
+          "x": -1092.0,
+          "z": -3232.0
+        },
+        {
+          "x": -996.0,
+          "z": -3232.0
+        },
+        {
+          "x": -900.0,
+          "z": -3186.0
+        },
+        {
+          "x": -900.0,
+          "z": -3800.0
+        },
+        {
+          "x": -1068.0,
+          "z": -3800.0
+        },
+        {
+          "x": -1010.0,
+          "z": -3698.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.territory.avalon-lake",
+      "name": "Avalon Lake",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 4 guild territory · 2v2 outpost",
+      "x": -1698.0,
+      "y": 64,
+      "z": -3708.0,
+      "vertices": [
+        {
+          "x": -1552.0,
+          "z": -3560.0
+        },
+        {
+          "x": -1435.0,
+          "z": -3560.0
+        },
+        {
+          "x": -1326.0,
+          "z": -3560.0
+        },
+        {
+          "x": -1261.0,
+          "z": -3625.0
+        },
+        {
+          "x": -1261.0,
+          "z": -3698.0
+        },
+        {
+          "x": -1188.0,
+          "z": -3698.0
+        },
+        {
+          "x": -1158.0,
+          "z": -3728.0
+        },
+        {
+          "x": -1158.0,
+          "z": -3800.0
+        },
+        {
+          "x": -2200.0,
+          "z": -3800.0
+        },
+        {
+          "x": -2200.0,
+          "z": -3708.0
+        },
+        {
+          "x": -1698.0,
+          "z": -3708.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.territory.dwarven-mines",
+      "name": "Dwarven Mines",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 4 guild territory · 3v3 outpost",
+      "x": -1892,
+      "y": 64,
+      "z": -3250,
+      "vertices": [
+        {
+          "x": -2200.0,
+          "z": -3250.0
+        },
+        {
+          "x": -1680.0,
+          "z": -3250.0
+        },
+        {
+          "x": -1680.0,
+          "z": -3045.0
+        },
+        {
+          "x": -1585.0,
+          "z": -3045.0
+        },
+        {
+          "x": -1585.0,
+          "z": -3375.0
+        },
+        {
+          "x": -1644.0,
+          "z": -3375.0
+        },
+        {
+          "x": -1644.0,
+          "z": -3400.0
+        },
+        {
+          "x": -1702.0,
+          "z": -3400.0
+        },
+        {
+          "x": -1754.0,
+          "z": -3454.0
+        },
+        {
+          "x": -2200.0,
+          "z": -3454.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.territory.the-barracks",
+      "name": "The Barracks",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 5 guild territory · 3v3 outpost",
+      "x": -1818,
+      "y": 64,
+      "z": -3542,
+      "vertices": [
+        {
+          "x": -2200.0,
+          "z": -3454.0
+        },
+        {
+          "x": -1754.0,
+          "z": -3454.0
+        },
+        {
+          "x": -1702.0,
+          "z": -3400.0
+        },
+        {
+          "x": -1644.0,
+          "z": -3400.0
+        },
+        {
+          "x": -1644.0,
+          "z": -3375.0
+        },
+        {
+          "x": -1585.0,
+          "z": -3375.0
+        },
+        {
+          "x": -1585.0,
+          "z": -3407.0
+        },
+        {
+          "x": -1530.0,
+          "z": -3407.0
+        },
+        {
+          "x": -1435.0,
+          "z": -3523.0
+        },
+        {
+          "x": -1435.0,
+          "z": -3560.0
+        },
+        {
+          "x": -1552.0,
+          "z": -3560.0
+        },
+        {
+          "x": -1698.0,
+          "z": -3708.0
+        },
+        {
+          "x": -2200.0,
+          "z": -3708.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.territory.avalon-crossroads",
+      "name": "Avalon Crossroads",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 5 guild territory · 3v3 outpost",
+      "x": -1825,
+      "y": 64,
+      "z": -2772,
+      "vertices": [
+        {
+          "x": -2200.0,
+          "z": -2500.0
+        },
+        {
+          "x": -1700.0,
+          "z": -2500.0
+        },
+        {
+          "x": -1700.0,
+          "z": -2912.0
+        },
+        {
+          "x": -1474.0,
+          "z": -2912.0
+        },
+        {
+          "x": -1450.0,
+          "z": -2912.0
+        },
+        {
+          "x": -1450.0,
+          "z": -3009.0
+        },
+        {
+          "x": -1490.0,
+          "z": -3045.0
+        },
+        {
+          "x": -1507.0,
+          "z": -3045.0
+        },
+        {
+          "x": -1585.0,
+          "z": -3045.0
+        },
+        {
+          "x": -1680.0,
+          "z": -3045.0
+        },
+        {
+          "x": -2200.0,
+          "z": -3045.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.territory.nymph-caverns",
+      "name": "Nymph Caverns",
+      "category": "territory",
+      "mapId": "avalon",
+      "description": "Tier 5 guild territory · 4v4 outpost",
+      "x": -1187,
+      "y": 64,
+      "z": -2886,
+      "vertices": [
+        {
+          "x": -1474.0,
+          "z": -2912.0
+        },
+        {
+          "x": -1474.0,
+          "z": -2715.0
+        },
+        {
+          "x": -1450.0,
+          "z": -2686.0
+        },
+        {
+          "x": -1450.0,
+          "z": -2500.0
+        },
+        {
+          "x": -900.0,
+          "z": -2500.0
+        },
+        {
+          "x": -900.0,
+          "z": -3186.0
+        },
+        {
+          "x": -996.0,
+          "z": -3232.0
+        },
+        {
+          "x": -1092.0,
+          "z": -3232.0
+        },
+        {
+          "x": -1170.0,
+          "z": -3272.0
+        },
+        {
+          "x": -1196.0,
+          "z": -3244.0
+        },
+        {
+          "x": -1196.0,
+          "z": -3181.0
+        },
+        {
+          "x": -1198.0,
+          "z": -3181.0
+        },
+        {
+          "x": -1198.0,
+          "z": -3090.0
+        },
+        {
+          "x": -1258.0,
+          "z": -3009.0
+        },
+        {
+          "x": -1450.0,
+          "z": -3009.0
+        },
+        {
+          "x": -1450.0,
+          "z": -2912.0
+        }
+      ],
+      "action": "openDetails",
+      "color": "#7EC5DB"
+    },
+    {
+      "id": "avalon.chaotic.eternal-caverns",
+      "name": "Eternal Caverns",
+      "category": "chaotic",
+      "mapId": "avalon",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -1940,
+      "y": 64,
+      "z": -3148,
+      "vertices": [
+        {
+          "x": -2200,
+          "z": -3250
+        },
+        {
+          "x": -1680,
+          "z": -3250
+        },
+        {
+          "x": -1680,
+          "z": -3045
+        },
+        {
+          "x": -2200,
+          "z": -3045
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "avalon.chaotic.forge",
+      "name": "Forge",
+      "category": "chaotic",
+      "mapId": "avalon",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -1070,
+      "y": 64,
+      "z": -3455,
+      "vertices": [
+        {
+          "x": -1261,
+          "z": -3438
+        },
+        {
+          "x": -1100,
+          "z": -3438
+        },
+        {
+          "x": -1070,
+          "z": -3455
+        },
+        {
+          "x": -1010,
+          "z": -3623
+        },
+        {
+          "x": -907,
+          "z": -3560
+        },
+        {
+          "x": -907,
+          "z": -3286
+        },
+        {
+          "x": -1092,
+          "z": -3286
+        },
+        {
+          "x": -1092,
+          "z": -3373
+        },
+        {
+          "x": -1261,
+          "z": -3373
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "avalon.chaotic.dwarven-mines",
+      "name": "Dwarven Mines",
+      "category": "chaotic",
+      "mapId": "avalon",
+      "description": "Chaotic zone (Neutral+)",
+      "x": -1700,
+      "y": 64,
+      "z": -3325,
+      "vertices": [
+        {
+          "x": -1755,
+          "z": -3400
+        },
+        {
+          "x": -1644,
+          "z": -3400
+        },
+        {
+          "x": -1644,
+          "z": -3250
+        },
+        {
+          "x": -1755,
+          "z": -3250
+        }
+      ],
+      "action": "openDetails",
+      "color": "#F4867D"
+    },
+    {
+      "id": "avalon.stronghold.stronghold-of-avalon",
+      "name": "Stronghold of Avalon",
+      "category": "stronghold",
+      "mapId": "avalon",
+      "description": "Warzone · Requires Chaotic alignment or higher",
+      "x": -1575,
+      "y": 64,
+      "z": -2706,
+      "vertices": [
+        {
+          "x": -1450,
+          "z": -2500
+        },
+        {
+          "x": -1700,
+          "z": -2500
+        },
+        {
+          "x": -1700,
+          "z": -2912
+        },
+        {
+          "x": -1474,
+          "z": -2912
+        },
+        {
+          "x": -1474,
+          "z": -2715
+        },
+        {
+          "x": -1450,
+          "z": -2686
+        }
+      ],
+      "action": "openDetails",
+      "color": "#DE9AE7"
+    }
+  ],
+  "routes": [],
+  "labels": [
+    {
+      "id": "mainland.geography.al-sahra",
+      "mapId": "mainland",
+      "name": "Al Sahra",
+      "x": -1344,
+      "z": 192,
+      "style": "region",
+      "halfWidth": 640,
+      "halfDepth": 512
+    },
+    {
+      "id": "mainland.geography.arid-expanse",
+      "mapId": "mainland",
+      "name": "Arid Expanse",
+      "x": -256,
+      "z": 1728,
+      "style": "region",
+      "halfWidth": 768,
+      "halfDepth": 384
+    },
+    {
+      "id": "mainland.geography.birch-forest",
+      "mapId": "mainland",
+      "name": "Birch Forest",
+      "x": -1024,
+      "z": 1856,
+      "style": "region",
+      "halfWidth": 256,
+      "halfDepth": 512
+    },
+    {
+      "id": "mainland.geography.cyrene",
+      "mapId": "mainland",
+      "name": "Cyrene",
+      "x": -768,
+      "z": 576,
+      "style": "region",
+      "halfWidth": 1024,
+      "halfDepth": 640
+    },
+    {
+      "id": "mainland.geography.dark-oak-forest",
+      "mapId": "mainland",
+      "name": "Dark Oak Forest",
+      "x": -384,
+      "z": 1024,
+      "style": "region",
+      "halfWidth": 896,
+      "halfDepth": 512
+    },
+    {
+      "id": "mainland.geography.dead-peaks",
+      "mapId": "mainland",
+      "name": "Dead Peaks",
+      "x": -1408,
+      "z": 1088,
+      "style": "region",
+      "halfWidth": 384,
+      "halfDepth": 384
+    },
+    {
+      "id": "mainland.geography.dreadwood-swamp",
+      "mapId": "mainland",
+      "name": "Dreadwood Swamp",
+      "x": -320,
+      "z": 0,
+      "style": "region",
+      "halfWidth": 640,
+      "halfDepth": 512
+    },
+    {
+      "id": "mainland.geography.frozen-north",
+      "mapId": "mainland",
+      "name": "Frozen North",
+      "x": -704,
+      "z": -512,
+      "style": "region",
+      "halfWidth": 1152,
+      "halfDepth": 512
+    },
+    {
+      "id": "mainland.geography.jagged-rocks",
+      "mapId": "mainland",
+      "name": "Jagged Rocks",
+      "x": 960,
+      "z": 960,
+      "style": "region",
+      "halfWidth": 768,
+      "halfDepth": 640
+    },
+    {
+      "id": "mainland.geography.primeval-forest",
+      "mapId": "mainland",
+      "name": "Primeval Forest",
+      "x": 768,
+      "z": 1728,
+      "style": "region",
+      "halfWidth": 640,
+      "halfDepth": 384
+    }
+  ],
+  "publicSource": {
+    "url": "https://www.dungeonrealms.net/map/",
+    "release": "7d57d9f284ca36e9caabbbaf46d9855b81c1f9acc8fe261607b02d089335ae65"
+  }
+}

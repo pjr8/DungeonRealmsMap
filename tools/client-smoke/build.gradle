@@ -1,0 +1,58 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
+plugins {
+    id 'net.fabricmc.fabric-loom' version "$loom_version"
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:$minecraft_version"
+    implementation "net.fabricmc:fabric-loader:$loader_version"
+    implementation "net.fabricmc.fabric-api:fabric-api:$fabric_api_version"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'dr-map-verification'
+        enableGameTests = false
+        enableClientGameTests = true
+        clearRunDirectory = true
+        eula = true
+    }
+}
+
+def artifact = System.getenv('DRMAP_SMOKE_ARTIFACT')
+def testSource = System.getenv('DRMAP_SMOKE_SOURCE')
+if (!artifact || !testSource) {
+    throw new GradleException('Launch the isolated client test through run.sh with the built mod JAR.')
+}
+sourceSets.named('gametest') {
+    java.setSrcDirs([file("$testSource/src/gametest/java")])
+    resources.setSrcDirs([file("$testSource/src/gametest/resources")])
+}
+def extra = System.getenv('DRMAP_SMOKE_EXTRA_MOD')
+def modFiles = extra ? artifact + File.pathSeparator + extra : artifact
+loom.runs.configureEach {
+    vmArg '-Xmx2304m'
+    vmArg("-Dfabric.addMods=" + modFiles)
+    vmArg '-Dfabric.client.gametest.disableNetworkSynchronizer=true'
+    if (System.getenv('DRMAP_SMOKE_BASELINE') == '1') {
+        vmArg '-Ddrmap.smoke.baseline=true'
+    }
+}
+
+if (System.getenv('DRMAP_SMOKE_BASELINE') != '1') {
+    def seed = layout.projectDirectory.file('seed-state.json').asFile.toPath()
+    def stateFile = layout.buildDirectory.file('run/clientGameTest/config/dungeonrealmsmap/state.json').get().asFile.toPath()
+    tasks.named('runClientGameTest') {
+        doFirst {
+            Files.createDirectories(stateFile.parent)
+            Files.copy(seed, stateFile, StandardCopyOption.REPLACE_EXISTING)
+        }
+    }
+}

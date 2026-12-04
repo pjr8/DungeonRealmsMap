@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "dr-map-verification",
+  "version": "0.1.0",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["net.dungeonrealms.smoke.MapVerification"]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "layers": {
+    "dungeonrealms/avalon": {
+      "visibility": {},
+      "favorites": [],
+      "completed": [],
+      "waypoints": {
+        "poi:avalon.elite.impa-the-impaler": {
+          "id": "poi:avalon.elite.impa-the-impaler",
+          "name": "Impa, The Impaler",
+          "x": -1081.5,
+          "y": 112,
+          "z": -3489.5,
+          "icon": "elite",
+          "color": -895386
+        },
+        "poi:avalon.named.impa-s-throne": {
+          "id": "poi:avalon.named.impa-s-throne",
+          "name": "Impa's Throne",
+          "x": -1096.5,
+          "y": 109,
+          "z": -3489.5,
+          "icon": "named",
+          "color": -1193026
+        },
+        "6e1f840d-2ff0-435b-a8e4-df19fdca966c": {
+          "id": "6e1f840d-2ff0-435b-a8e4-df19fdca966c",
+          "name": "Custom coordinates fixture",
+          "x": -1081.5,
+          "y": 112,
+          "z": -3489.5,
+          "icon": "waypoint",
+          "color": -6579361
+        }
+      },
+      "active": "poi:avalon.elite.impa-the-impaler"
+    }
+  }
+}

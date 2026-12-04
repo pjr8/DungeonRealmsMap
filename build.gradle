@@ -1,0 +1,45 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+group = 'net.dungeonrealms'
+version = mod_version
+
+def javaRelease = 25
+def modMetadata = [
+        version: mod_version,
+        minecraftVersion: minecraft_version,
+        loaderVersion: loader_version,
+        fabricApiVersion: fabric_api_version,
+        javaRelease: javaRelease
+]
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(javaRelease)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaRelease
+}
+
+tasks.named('processResources') {
+    inputs.properties(modMetadata)
+    filteringCharset = 'UTF-8'
+    filesMatching('fabric.mod.json') {
+        expand(modMetadata)
+    }
+}
+
+tasks.named('jar') {
+    from('LICENSE') {
+        into 'META-INF'
+        rename { 'LICENSE-DungeonRealmsMap-code' }
+    }
+}

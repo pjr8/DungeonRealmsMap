@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "dungeonrealms",
+  "name": "DungeonRealms",
+  "servers": [
+    "dungeonrealms.net",
+    "*.dungeonrealms.net",
+    "localhost:25577",
+    "127.0.0.1:25577",
+    "[::1]:25577",
+    "localhost:25578",
+    "127.0.0.1:25578",
+    "[::1]:25578"
+  ],
+  "saves": ["DungeonRealms"]
+}
