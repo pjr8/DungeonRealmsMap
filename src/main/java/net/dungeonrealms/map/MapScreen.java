@@ -41,6 +41,7 @@ final class MapScreen extends Screen {
     private AtlasLayout chromeLayout;
     private MapPack pack;
     private MapPack.Layer layer;
+    private boolean cameraInitialized;
     private MapPack.Feature selectedFeature;
     private String selectedWaypointId;
     private AtlasSearch.Coordinates coordinateTarget;
@@ -864,13 +865,17 @@ final class MapScreen extends Screen {
             return;
         }
 
+        boolean opening = !cameraInitialized;
+        cameraInitialized = true;
         AtlasViewport.Camera saved = controller.atlasCamera(layer);
         if (saved != null) {
             canvas.restore(saved);
-        } else if (isLiveLayer()) {
+        }
+        if ((opening || saved == null) && isLiveLayer()) {
             MapController.PlayerPosition player = controller.player();
-            if (player != null && layer.bounds().contains(player.x(), player.z())) {
-                canvas.focus(player.x(), player.z(), nearbyZoom(), false);
+            if (player != null && (opening || layer.bounds().contains(player.x(), player.z()))) {
+                double zoom = saved == null ? nearbyZoom() : Math.max(nearbyZoom(), canvas.view().zoom());
+                canvas.focus(player.x(), player.z(), zoom, false);
             }
         }
     }
