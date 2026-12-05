@@ -68,7 +68,20 @@ public final class MapVerification implements FabricClientGameTest {
         check(!hasColor(context.takeScreenshot("minimap-hidden"), HUD_FRAME, 50), "J hides the minimap");
         context.getInput().pressKey(InputConstants.KEY_J);
 
+        Screen pannedAtlas = openAtlas(context);
+        Object pannedCamera = field(pannedAtlas, "canvas");
+        double openingZoom = (double) call(call(pannedCamera, "view"), "zoom");
+        context.runOnClient(client -> call(pannedCamera, "focus",
+                client.player.getX() + 96, client.player.getZ() - 96, openingZoom, false));
+        closeAtlas(context, pannedAtlas);
+
         Screen screen = openAtlas(context);
+        check(context.computeOnClient(client -> {
+            Object view = call(field(screen, "canvas"), "view");
+            return Math.abs((double) call(view, "centerX") - client.player.getX()) < 0.01
+                    && Math.abs((double) call(view, "centerZ") - client.player.getZ()) < 0.01
+                    && Math.abs((double) call(view, "zoom") - openingZoom) < 0.001;
+        }), "Reopening the atlas centers the player and preserves useful zoom");
         Object layer = field(screen, "layer");
         Object controller = field(screen, "controller");
         Object state = call(controller, "state");
