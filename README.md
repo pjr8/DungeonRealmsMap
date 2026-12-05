@@ -79,16 +79,15 @@ Select a named elite to browse its published equipment. Select an item to see th
 
 Personal pins and separately installed local map packs are kept on your client. Recognized DungeonRealms worlds use the bundled public atlas for live navigation. See [Map packs](PACKS.md) for the local pack format.
 
-## Download 0.1
+## Download 0.1.1
 
-Download the mod JAR and SHA-256 checksums from [GitHub Releases](https://github.com/pjr8/DungeonRealmsMap/releases/latest). Version 0.1 uses
-`0.1.0` in the JAR metadata. It requires Minecraft Java Edition 26.3, Java 25, Fabric Loader 0.19.5 or newer,
+Download the mod JAR and SHA-256 checksums from [GitHub Releases](https://github.com/pjr8/DungeonRealmsMap/releases/latest). Version 0.1.1 requires Minecraft Java Edition 26.3, Java 25, Fabric Loader 0.19.5 or newer,
 and Fabric API for 26.3.
 
 Confirm the downloaded JAR matches the SHA-256 listed in the release's `SHA256SUMS` file. On Windows, use:
 
 ```powershell
-Get-FileHash .\dungeonrealms-map-0.1.0.jar -Algorithm SHA256
+Get-FileHash .\dungeonrealms-map-0.1.1.jar -Algorithm SHA256
 ```
 
 On Linux, download `SHA256SUMS` and its listed files to the same directory and run `sha256sum -c SHA256SUMS`.
@@ -104,7 +103,7 @@ Use JDK 25 to build the mod.
 .\gradlew.bat build
 ```
 
-On macOS or Linux, run `./gradlew build`. The JAR is written to `build/libs/dungeonrealms-map-0.1.0.jar`.
+On macOS or Linux, run `./gradlew build`. The JAR is written to `build/libs/dungeonrealms-map-0.1.1.jar`.
 
 See [Terrain export](tools/TERRAIN.md) to regenerate terrain. To regenerate features from the pinned public release, run `python tools/import_player_atlas.py`.
 

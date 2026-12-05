@@ -5,7 +5,7 @@ The check launches Minecraft 26.3 in an isolated test instance with the assemble
 Run on Linux or WSL with Java 25, Python 3, `xvfb-run`, and a Vulkan-capable driver such as Mesa's lavapipe. Build the mod first, then pass the exact JAR to the runner.
 
 ```bash
-bash tools/client-smoke/run.sh build/libs/dungeonrealms-map-0.1.0.jar
+bash tools/client-smoke/run.sh build/libs/dungeonrealms-map-0.1.1.jar
 ```
 
 The log, screenshots, SHA-256 of the tested JAR, and latest run status go to `build/verification`. Pass a second argument to use another directory. Add `baseline` after that directory to capture the starting atlas and minimap from an older build.
