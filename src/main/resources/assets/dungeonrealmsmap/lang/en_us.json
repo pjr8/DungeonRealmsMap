@@ -3,5 +3,9 @@
   "key.dungeonrealmsmap.open_map": "Open DungeonRealms Map",
   "key.dungeonrealmsmap.toggle_minimap": "Toggle DungeonRealms Minimap",
   "key.dungeonrealmsmap.reload_pack": "Reload DungeonRealms Map Pack",
-  "key.dungeonrealmsmap.clear_waypoint": "Clear DungeonRealms Waypoint"
+  "key.dungeonrealmsmap.clear_waypoint": "Clear DungeonRealms Waypoint",
+  "key.dungeonrealmsmap.temporary_waypoint": "Place or Remove Temporary DungeonRealms Waypoint",
+  "chat.dungeonrealmsmap.waypoint": "Click to set a temporary waypoint",
+  "chat.dungeonrealmsmap.waypoint_action": " [Set waypoint]",
+  "chat.dungeonrealmsmap.waypoint_set": "Waypoint set in %s"
 }

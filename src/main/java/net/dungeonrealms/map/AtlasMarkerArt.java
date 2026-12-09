@@ -23,11 +23,16 @@ final class AtlasMarkerArt {
             case "dungeon_entrances" -> Symbol.GATE;
             case "altar" -> Symbol.ALTAR;
             case "markets" -> Symbol.MARKET;
+            case "bank" -> Symbol.BANK;
+            case "anvil" -> Symbol.ANVIL;
+            case "dungeoneer" -> Symbol.DUNGEONEER;
+            case "npc" -> Symbol.NPC;
             case "territory" -> Symbol.SHIELD;
             case "chaotic" -> Symbol.BOLT;
             case "stronghold" -> Symbol.KEEP;
             case "named" -> settlement ? Symbol.TOWN : Symbol.LANDMARK;
             case "elite" -> Symbol.ELITE;
+            case "death" -> Symbol.DEATH;
             default -> null;
         };
     }
@@ -110,6 +115,50 @@ final class AtlasMarkerArt {
                 .#######.
                 .........
                 """),
+        BANK(15, """
+                .........
+                ..*****..
+                .*#####+.
+                .*#####+.
+                .---*---.
+                .###*##+.
+                .######+.
+                ..+++++..
+                .........
+                """),
+        ANVIL(15, """
+                .........
+                ..******.
+                ****###+.
+                .*####+..
+                ..+##+...
+                ...##....
+                ..*##+...
+                .#####++.
+                .+++++++.
+                """),
+        DUNGEONEER(15, """
+                ......**.
+                .....*#*.
+                ....*#+..
+                ...*#+...
+                ..**+....
+                .*+#+....
+                ..#.+*...
+                .#.......
+                *........
+                """),
+        NPC(14, """
+                ...***...
+                ..*###+..
+                ..*###+..
+                ...##+...
+                ...+++...
+                ..*###*..
+                .*#####+.
+                .##+-+#+.
+                ..+++++..
+                """),
         SHIELD(15, """
                 .*******.
                 .#######.
@@ -174,6 +223,17 @@ final class AtlasMarkerArt {
                 ..#####+.
                 ...#-#...
                 ...+#+...
+                .........
+                """),
+        DEATH(15, """
+                ..*****..
+                .**###**.
+                .#######.
+                .#--#--#.
+                .#--#--#.
+                ..##-##..
+                ..#-#-#..
+                ..+++++..
                 .........
                 """),
         PIN(17, """

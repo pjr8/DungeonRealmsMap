@@ -3,6 +3,8 @@ package net.dungeonrealms.map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.locale.Language;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2f;
@@ -24,12 +26,14 @@ final class MapRenderer implements AutoCloseable {
     private static final int LABEL_BACKDROP = 0xd00b151d;
 
     private final MapTextures textures = new MapTextures();
+    private final DungeonTerrain dungeonTerrain = new DungeonTerrain();
     private final Map<MapPack.Layer, LayerIndex> layerIndexes = new IdentityHashMap<>();
     private final Matrix3x2f lineTransform = new Matrix3x2f();
     private Plan fullscreenPlan;
     private Plan minimapPlan;
     private Hover fullscreenHover;
     private PolygonFill polygonFill;
+    private MapPack.Layer dungeonLayer;
 
     static Map<MapPack.Layer, LayerIndex> preparePacks(List<MapPack> packs) {
         Map<MapPack.Layer, LayerIndex> result = new IdentityHashMap<>();
@@ -87,24 +91,29 @@ final class MapRenderer implements AutoCloseable {
                 && minimapPlan.bounds.contains(worldX, worldZ) ? minimapPlan.regions
                 : index(layer).regions(ShapeBounds.at(worldX, worldZ));
         for (MapPack.Region region : nearby) {
-            if (state.visible(layer, region.category()) && AtlasGeometry.contains(region.vertices(), worldX, worldZ)) {
+            if (state.visible(layer, region.category(), true)
+                    && AtlasGeometry.contains(region.vertices(), worldX, worldZ)) {
                 return region.name();
             }
         }
         return layer.name();
     }
 
-    void render(GuiGraphicsExtractor graphics, MapPack pack, MapPack.Layer layer, MapState state, MapView view,
-                boolean minimap, String selectedId, String highlightedRouteId) {
-        render(graphics, pack, layer, state, view, minimap, selectedId, highlightedRouteId,
-                !minimap, Double.NaN, Double.NaN);
-    }
-
-    void render(GuiGraphicsExtractor graphics, MapPack pack, MapPack.Layer layer, MapState state, MapView view,
-                boolean minimap, String selectedId, String highlightedRouteId, boolean showLabels,
-                double mouseX, double mouseY) {
-        render(graphics, pack, layer, state, view, minimap, selectedId, highlightedRouteId,
-                showLabels, mouseX, mouseY, List.of());
+    String territoryName(MapPack.Layer layer, double x, double z) {
+        MapPack.Region best = null;
+        double bestSize = Double.POSITIVE_INFINITY;
+        for (MapPack.Region region : index(layer).regions(ShapeBounds.at(x, z))) {
+            if (!"territory".equals(region.category()) || !AtlasGeometry.contains(region.vertices(), x, z)) {
+                continue;
+            }
+            ShapeBounds bounds = ShapeBounds.of(region.vertices());
+            double size = bounds.width() * bounds.height();
+            if (best == null || size < bestSize || (size == bestSize && region.id().compareTo(best.id()) < 0)) {
+                best = region;
+                bestSize = size;
+            }
+        }
+        return best == null ? null : best.name();
     }
 
     void render(GuiGraphicsExtractor graphics, MapPack pack, MapPack.Layer layer, MapState state, MapView view,
@@ -140,7 +149,7 @@ final class MapRenderer implements AutoCloseable {
             drawTerrain(graphics, pack, plan);
 
             graphics.nextStratum();
-            if (!minimap && layer.terrain().isEmpty()) {
+            if (!minimap && layer.terrain().isEmpty() && !showsDungeon(layer)) {
                 drawGrid(graphics, view, visibleBounds);
             }
             for (MapPack.Region region : plan.regions) {
@@ -151,9 +160,13 @@ final class MapRenderer implements AutoCloseable {
                 drawRoute(graphics, layer, state, view, minimap, route,
                         route.id().equals(selectedId), route.id().equals(highlightedRouteId), route == hoveredShape);
             }
-
             graphics.nextStratum();
             for (AtlasMarkers.Marker marker : layout.markers()) {
+                drawMarkerConnector(graphics, marker);
+            }
+            graphics.nextStratum();
+            // The layout is ordered for picking. Paint it back to front wherever icons overlap.
+            for (AtlasMarkers.Marker marker : layout.markers().reversed()) {
                 drawMarker(graphics, pack, font, marker, marker == hoveredMarker);
             }
             if (!layout.captions().isEmpty()) {
@@ -171,29 +184,30 @@ final class MapRenderer implements AutoCloseable {
     }
 
     MapState.Waypoint hitPin(MapPack.Layer layer, MapState state, MapView view, double x, double y) {
-        if (!usesFullscreenLayout(layer, view)) {
-            return AtlasGeometry.hitPin(layer, state.waypoints(layer), view, x, y);
+        Plan plan = fullscreenInputPlan(layer, state, view);
+        if (plan == null) {
+            return null;
         }
         AtlasMarkers.Marker marker = fullscreenHover.matches(x, y)
-                ? fullscreenHover.marker : fullscreenPlan.layout.hitMarker(x, y);
+                ? fullscreenHover.marker : plan.layout.hitMarker(x, y);
         return marker == null ? null : marker.waypoint();
     }
 
     MapPack.Feature hitFeature(MapPack.Layer layer, MapState state, MapView view, double x, double y) {
-        LayerIndex index = index(layer);
-        if (!usesFullscreenLayout(layer, view)) {
-            return AtlasGeometry.hitFeature(layer, index, state, view, x, y);
+        Plan plan = fullscreenInputPlan(layer, state, view);
+        if (plan == null) {
+            return null;
         }
         if (fullscreenHover.matches(x, y)) {
             return fullscreenHover.marker == null ? fullscreenHover.shape : fullscreenHover.marker.point();
         }
-        AtlasMarkers.Marker marker = fullscreenPlan.layout.hitMarker(x, y);
+        AtlasMarkers.Marker marker = plan.layout.hitMarker(x, y);
         if (marker != null) {
             return marker.point();
         }
-        MapPack.Feature caption = fullscreenPlan.layout.hitShapeCaption(x, y);
+        MapPack.Feature caption = plan.layout.hitShapeCaption(x, y);
         return caption == null
-                ? AtlasGeometry.hitShape(layer, index, state, view, x, y, fullscreenPlan.selection, fullscreenPlan.route)
+                ? AtlasGeometry.hitShape(layer, index(layer), state, plan.view, x, y, plan.selection, plan.route)
                 : caption;
     }
 
@@ -221,9 +235,15 @@ final class MapRenderer implements AutoCloseable {
         return false;
     }
 
-    private boolean usesFullscreenLayout(MapPack.Layer layer, MapView view) {
-        return fullscreenPlan != null && fullscreenPlan.layer == layer
-                && fullscreenPlan.view.equals(view);
+    private Plan fullscreenInputPlan(MapPack.Layer layer, MapState state, MapView view) {
+        Plan rendered = fullscreenPlan;
+        if (rendered == null || rendered.layer != layer || rendered.revision != state.layoutRevision()) {
+            return null;
+        }
+        // Camera movement can be queued before the next frame. Pick the positions the player actually saw.
+        MapView drawn = rendered.view;
+        return drawn.left() == view.left() && drawn.top() == view.top()
+                && drawn.right() == view.right() && drawn.bottom() == view.bottom() ? rendered : null;
     }
 
     void drawLegendIcon(GuiGraphicsExtractor graphics, MapPack pack, MapPack.Layer layer, String iconId, int color,
@@ -244,18 +264,71 @@ final class MapRenderer implements AutoCloseable {
         pose.rotate((float) view.rotationRadians());
         pose.scale((float) view.zoom());
         pose.translate((float) -view.centerX(), (float) -view.centerZ());
-        double deviceScale = view.zoom() * plan.windowScale;
-        for (MapPack.Tile tile : plan.terrain) {
-            MapPack.Bounds bounds = tile.bounds();
-            if (!bounds.intersects(plan.bounds.minX(), plan.bounds.minZ(), plan.bounds.maxX(), plan.bounds.maxZ())) {
-                continue;
+        try {
+            if (showsDungeon(plan.layer)) {
+                dungeonTerrain.draw(graphics, plan.bounds);
             }
-            Identifier image = textures.getTile(pack, tile, deviceScale, plan.mipBias);
-            if (image != null) {
-                graphics.blit(image, bounds.minX(), bounds.minZ(), bounds.maxX(), bounds.maxZ(), 0, 1, 0, 1);
+            double deviceScale = view.zoom() * plan.windowScale;
+            for (MapPack.Tile tile : plan.terrain) {
+                MapPack.Bounds bounds = tile.bounds();
+                if (!bounds.intersects(plan.bounds.minX(), plan.bounds.minZ(), plan.bounds.maxX(), plan.bounds.maxZ())) {
+                    continue;
+                }
+                Identifier image = textures.getTile(pack, tile, deviceScale, plan.mipBias);
+                if (image != null) {
+                    graphics.blit(image, bounds.minX(), bounds.minZ(), bounds.maxX(), bounds.maxZ(), 0, 1, 0, 1);
+                }
             }
+        } finally {
+            pose.popMatrix();
         }
-        pose.popMatrix();
+    }
+
+    private boolean showsDungeon(MapPack.Layer layer) {
+        return dungeonLayer == layer;
+    }
+
+    MapPack.Bounds exploredDungeonBounds(MapPack.Layer layer) {
+        return layer != null && layer.dungeonView() == null && showsDungeon(layer)
+                ? dungeonTerrain.exploredBounds() : null;
+    }
+
+    void updateDungeon(MapPack.Layer layer, ClientLevel level, LocalPlayer player) {
+        if (dungeonLayer != layer) {
+            forgetDungeonLayout();
+            dungeonLayer = layer;
+        }
+        dungeonTerrain.update(layer.preferenceKey(), level, player);
+    }
+
+    void clearDungeon() {
+        forgetDungeonLayout();
+        dungeonLayer = null;
+        dungeonTerrain.clear();
+    }
+
+    void forgetDungeonLayers(List<MapPack.Layer> layers) {
+        clearDungeon();
+        layerIndexes.keySet().removeAll(layers);
+        if (fullscreenPlan != null && layers.contains(fullscreenPlan.layer)) {
+            clearFullscreenLayout();
+        }
+        if (minimapPlan != null && layers.contains(minimapPlan.layer)) {
+            minimapPlan = null;
+        }
+    }
+
+    private void forgetDungeonLayout() {
+        if (dungeonLayer == null) {
+            return;
+        }
+        layerIndexes.remove(dungeonLayer);
+        if (fullscreenPlan != null && fullscreenPlan.layer == dungeonLayer) {
+            clearFullscreenLayout();
+        }
+        if (minimapPlan != null && minimapPlan.layer == dungeonLayer) {
+            minimapPlan = null;
+        }
     }
 
     private static void drawGrid(GuiGraphicsExtractor graphics, MapView view, MapPack.Bounds visibleBounds) {
@@ -318,6 +391,7 @@ final class MapRenderer implements AutoCloseable {
 
     private void drawPath(GuiGraphicsExtractor graphics, MapView view, List<MapPack.Vertex> vertices,
                           boolean closed, int weight, int color) {
+        double margin = weight * 0.5;
         MapPack.Vertex first = closed ? vertices.getLast() : vertices.getFirst();
         double x = view.screenX(first.x(), first.z());
         double y = view.screenY(first.x(), first.z());
@@ -325,8 +399,14 @@ final class MapRenderer implements AutoCloseable {
             MapPack.Vertex next = vertices.get(index);
             double nx = view.screenX(next.x(), next.z());
             double ny = view.screenY(next.x(), next.z());
-            if (Math.max(x, nx) >= view.left() && Math.min(x, nx) <= view.right()
-                    && Math.max(y, ny) >= view.top() && Math.min(y, ny) <= view.bottom()) {
+            double dx = nx - x;
+            double dy = ny - y;
+            // Keep the start of a run of subpixel steps so a dense path survives low atlas zoom.
+            if (!closed && index + 1 < vertices.size() && dx * dx + dy * dy < 0.0625) {
+                continue;
+            }
+            if (Math.max(x, nx) + margin >= view.left() && Math.min(x, nx) - margin <= view.right()
+                    && Math.max(y, ny) + margin >= view.top() && Math.min(y, ny) - margin <= view.bottom()) {
                 drawLine(graphics, x, y, nx, ny, weight, color);
             }
             x = nx;
@@ -412,14 +492,20 @@ final class MapRenderer implements AutoCloseable {
 
     private void drawMarker(GuiGraphicsExtractor graphics, MapPack pack, Font font, AtlasMarkers.Marker marker,
                             boolean hovered) {
-        boolean emphasized = marker.active() || marker.selected() || hovered;
+        boolean emphasized = marker.active() || marker.selected() || hovered || marker.ready();
         AtlasMarkers.Rect bounds = marker.bounds();
         if (emphasized) {
-            drawFocusCorners(graphics, bounds, hovered && !marker.active() && !marker.selected()
-                    ? AtlasTheme.FOCUS : AtlasTheme.GOLD);
+            int focus = marker.ready() ? DungeonObjectives.READY_COLOR
+                    : hovered && !marker.active() && !marker.selected() ? AtlasTheme.FOCUS : AtlasTheme.GOLD;
+            drawFocusCorners(graphics, bounds, focus);
         }
         paintIcon(graphics, pack, font, marker.art(), bounds, marker.color(), emphasized);
-        if (marker.favorite() || marker.completed()) {
+        if (marker.completed() && marker.point() != null && marker.point().handIn() != null) {
+            int x = bounds.right() - 1;
+            int y = bounds.top() + 1;
+            graphics.fill(x - 5, y - 5, x + 6, y + 6, AtlasTheme.INK);
+            AtlasTheme.icon(graphics, AtlasTheme.Icon.CHECK, x, y, COMPLETE);
+        } else if (marker.favorite() || marker.completed()) {
             int x = bounds.right() - 1;
             int y = bounds.top() + 1;
             int color = marker.favorite() ? AtlasTheme.GOLD : COMPLETE;
@@ -427,6 +513,20 @@ final class MapRenderer implements AutoCloseable {
             graphics.fill(x, y - 2, x + 1, y + 3, color);
             graphics.fill(x - 2, y, x + 3, y + 1, color);
         }
+    }
+
+    private void drawMarkerConnector(GuiGraphicsExtractor graphics, AtlasMarkers.Marker marker) {
+        AtlasMarkers.Rect natural = marker.naturalBounds();
+        AtlasMarkers.Rect placed = marker.bounds();
+        if (natural.equals(placed)) {
+            return;
+        }
+        AtlasMarkers.Appearance art = marker.art();
+        int x = natural.left() + round(art.width() * art.anchorX());
+        int y = natural.top() + round(art.height() * art.anchorY());
+        int color = alpha(marker.color(), marker.selected() || marker.active() ? 210 : 158);
+        drawLine(graphics, x, y, placed.centerX(), placed.centerY(), 1, color);
+        graphics.fill(x - 1, y - 1, x + 1, y + 1, color);
     }
 
     private void paintIcon(GuiGraphicsExtractor graphics, MapPack pack, Font font,
@@ -497,14 +597,10 @@ final class MapRenderer implements AutoCloseable {
 
     static boolean visible(MapPack.Layer layer, MapState state, String categoryId, double zoom, boolean minimap) {
         MapPack.Category category = layer.category(categoryId);
-        return state.visible(layer, categoryId) && (category == null
-                || (zoom >= category.minZoom() && (minimap ? category.minimap() : category.fullscreen())));
-    }
-
-    static boolean iconHit(MapPack.Layer layer, String iconId, double centerX, double centerY,
-                           double mouseX, double mouseY) {
-        return AtlasMarkers.appearance(layer, iconId, false, false)
-                .position(centerX, centerY).contains(mouseX, mouseY, 2);
+        boolean showAtOverview = !minimap && layer.isPublicTerritoryCategory(categoryId);
+        return state.visible(layer, categoryId, minimap) && (category == null
+                || ((showAtOverview || zoom >= category.minZoom())
+                && (minimap ? category.minimap() : category.fullscreen())));
     }
 
     static void drawPlayer(GuiGraphicsExtractor graphics, MapView view, MapController.PlayerPosition player) {
@@ -554,17 +650,22 @@ final class MapRenderer implements AutoCloseable {
         textures.uploadReady();
     }
 
+    void clearFullscreenLayout() {
+        fullscreenPlan = null;
+        fullscreenHover = null;
+    }
+
     void reset() {
         layerIndexes.clear();
-        fullscreenPlan = null;
+        clearFullscreenLayout();
         minimapPlan = null;
-        fullscreenHover = null;
         polygonFill = null;
         textures.reset();
     }
 
     @Override
     public void close() {
+        clearDungeon();
         textures.close();
     }
 }

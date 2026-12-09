@@ -3,6 +3,7 @@
 import argparse
 import io
 import json
+import math
 import re
 import subprocess
 import sys
@@ -14,7 +15,8 @@ from PIL import Image, ImageChops, ImageDraw
 
 
 ROOT = "assets/dungeonrealmsmap/map/"
-MANIFESTS = {"pack.json", "features.json", "terrain.json"}
+MANIFESTS = {"pack.json", "features.json", "terrain.json", "services.json"}
+SERVICE_CATEGORIES = {"banks": "bank", "dungeoneers": "dungeoneer", "npcs": "npc", "anvils": "anvil"}
 RAW_WORLD_SUFFIXES = {".mca", ".mcr", ".nbt", ".dat", ".npz", ".zst", ".tar", ".log", ".zip"}
 COORDINATES = ("x1", "z1", "x2", "z2")
 TEXT_SUFFIXES = {".java", ".py", ".json", ".md", ".gradle", ".properties", ".sh", ".bat", ".kts"}
@@ -62,6 +64,43 @@ def verify_features(features, categories, public_maps):
             for label in drop.get("stats", []):
                 require(not any(character.isdecimal() for character in label),
                         f"Non-public numeric stat data on bundled feature: {point['id']}")
+
+
+def verify_services(services, features, public_maps):
+    require(set(services) == {"categories", "bankMarkers", "retiredPoints", "points"},
+            "Service manifest contains fields outside public map metadata")
+    categories = services["categories"]
+    require({row["id"]: row["icon"] for row in categories} == SERVICE_CATEGORIES
+            and len(categories) == len(SERVICE_CATEGORIES), "Unexpected service categories or icons")
+    for category in categories:
+        require(set(category) == {"id", "name", "icon", "color", "minZoom", "fullscreen", "minimap", "defaultEnabled"},
+                f"Unexpected metadata on service category: {category['id']}")
+
+    banks = services["bankMarkers"]
+    atlas_banks = {point["id"] for point in features["points"]
+                   if point["category"] == "markets" and point["name"].endswith(" Bank · Merchant")}
+    require(len(banks) == len(atlas_banks) and set(banks) == atlas_banks,
+            "Bank reclassification must reference the published bank markers")
+
+    retired = services["retiredPoints"]
+    markets = {point["id"] for point in features["points"] if point["category"] == "markets"} - atlas_banks
+    require(len(retired) == len(set(retired)) and set(retired) <= markets,
+            "Retired markers must reference distinct public market points outside the banks")
+
+    identifiers = {point["id"] for point in features["points"]}
+    for point in services["points"]:
+        require(set(point) == {"id", "mapId", "name", "category", "x", "y", "z", "description", "action"},
+                "Service point contains fields other than a public location and label")
+        point_id, map_id, category = point["id"], point["mapId"], point["category"]
+        require(map_id in public_maps and category in SERVICE_CATEGORIES and point_id not in identifiers
+                and point_id.startswith(f"{map_id}.{category}."), f"Unexpected service point: {point_id}")
+        identifiers.add(point_id)
+        require(point["action"] == "openDetails", f"Unexpected service action: {point_id}")
+        require(all(type(point[key]) in (int, float) and math.isfinite(point[key]) for key in ("x", "y", "z")),
+                f"Invalid service coordinates: {point_id}")
+        require(any(area["minX"] <= point["x"] < area["maxX"] + 1
+                    and area["minZ"] <= point["z"] < area["maxZ"] + 1
+                    for area in public_maps[map_id]["areas"]), f"Service point outside public map coverage: {point_id}")
 
 
 def coverage_bounds(areas):
@@ -160,6 +199,8 @@ def verify_bundle(jar, policy_path, atlas):
         require(load_json(archive, "pack.json")["id"] == "dungeonrealms", "Unexpected bundled map pack")
         features = load_json(archive, "features.json")
         verify_features(features, categories, public_maps)
+        services = load_json(archive, "services.json")
+        verify_services(services, features, public_maps)
         paths = verify_terrain(archive, load_json(archive, "terrain.json"), public_maps)
         contents = {name[len(ROOT):] for name in entries if name.startswith(ROOT)}
         icons = {icon["path"] for icon in features["icons"] if icon.get("path")}
@@ -172,13 +213,15 @@ def verify_bundle(jar, policy_path, atlas):
         verify_atlas_parity(atlas, features)
     print(f"Verified: public player policy, {len(paths)} masked terrain tiles and declared map archive inventory"
           + (" match the canonical atlas import" if atlas is not None else ""))
+    print(f"Verified: {len(services['bankMarkers'])} published bank markers and "
+          f"{len(services['points'])} additional service points follow the supplement schema and public map bounds")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("jar", type=Path)
     parser.add_argument("--player-policy", required=True, type=Path, help="DungeonRealms tools/world-map/player-map.json")
-    default_atlas = Path(__file__).resolve().parents[1] / "player-atlas-7d57d9f2.zip"
+    default_atlas = Path(__file__).resolve().parents[1] / "player-atlas-32fa7cc1.zip"
     parser.add_argument("--atlas", type=Path, default=default_atlas,
                         help="Official compiled player release captured locally")
     parser.add_argument("--source", type=Path, help="Also check release source files for private metadata")

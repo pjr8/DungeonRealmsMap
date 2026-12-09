@@ -7,10 +7,13 @@ import static net.dungeonrealms.map.AtlasLayout.MARGIN;
 import static net.dungeonrealms.map.AtlasLayout.TOOL_GAP;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.regex.Pattern;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
@@ -21,6 +24,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.phys.Vec3;
 import net.dungeonrealms.map.AtlasLayout.Rect;
 import net.dungeonrealms.map.AtlasMenus.Drawer;
 import net.dungeonrealms.map.AtlasTheme.Icon;
@@ -30,6 +34,8 @@ import net.dungeonrealms.map.AtlasUi.Hitbox;
 final class MapScreen extends Screen {
     private static final long TOAST_DURATION = 2_500_000_000L;
     private static final String MAP_KEY = "key.dungeonrealmsmap.open_map";
+    private static final String CLEAR_WAYPOINT_KEY = "key.dungeonrealmsmap.clear_waypoint";
+    private static final Pattern TERRITORY_TIER = Pattern.compile("^Tier ([1-5]) guild territory\\b");
     private static final Tool[] NAVIGATION = {Tool.ZOOM_OUT, Tool.ZOOM_IN, Tool.FIT, Tool.LOCATE, Tool.HELP};
 
     private final MapController controller;
@@ -42,6 +48,7 @@ final class MapScreen extends Screen {
     private MapPack pack;
     private MapPack.Layer layer;
     private boolean cameraInitialized;
+    private boolean followingPlayer = true;
     private MapPack.Feature selectedFeature;
     private String selectedWaypointId;
     private AtlasSearch.Coordinates coordinateTarget;
@@ -61,6 +68,8 @@ final class MapScreen extends Screen {
     private String notice;
     private long noticeUntil;
     private boolean helpOpen;
+    private boolean temporaryKeyHeld;
+    private boolean clearKeyHeld;
     private double rulerZoom = Double.NaN;
     private int rulerWidth;
     private int rulerPanelWidth;
@@ -72,7 +81,8 @@ final class MapScreen extends Screen {
     MapScreen(MapController controller) {
         super(Component.literal("DungeonRealms Atlas"));
         this.controller = controller;
-        menus = new AtlasMenus(controller, ui, this::chooseWorld, this::focusPin, this::newCenterPin);
+        menus = new AtlasMenus(controller, ui, this::chooseWorld, this::chooseDungeonView, this::followDungeonFloor,
+                this::focusPin, this::newCenterPin, this::openRouteColor);
         searchPane = new AtlasSearchPane(ui, this::selectResult, this::jumpToCoordinates,
                 () -> setInitialFocus(searchBox));
         for (Tool tool : Tool.values()) {
@@ -94,9 +104,10 @@ final class MapScreen extends Screen {
             searchBox = new EditBox(font, boxLeft, boxTop, boxWidth, boxHeight, Component.literal("Search the atlas"));
             searchBox.setBordered(false);
             searchBox.setTextColor(AtlasTheme.TEXT);
-            searchBox.setMaxLength(100);
+            searchBox.setMaxLength(512);
             searchBox.setValue(query);
             searchBox.setResponder(value -> {
+                suspendFollowing();
                 query = value;
                 searchOpen = true;
                 if (drawer != Drawer.CLOSED && drawer != Drawer.DETAIL) {
@@ -105,12 +116,16 @@ final class MapScreen extends Screen {
                 refreshSearch();
                 invalidateHitboxes();
             });
-        } else {
-            searchBox.setRectangle(boxWidth, boxHeight, boxLeft, boxTop);
         }
+        positionSearchBox(field);
+        addRenderableWidget(searchBox);
+    }
+
+    private void positionSearchBox(Rect field) {
+        searchBox.setRectangle(Math.max(1, field.width() - 36), field.height() - 7, field.left() + 23,
+                field.top() + 6);
         searchBox.setHint(Component.literal(field.width() >= 150 ? "Find places or coordinates" : "Find on map")
                 .withColor(AtlasTheme.MUTED & 0xffffff));
-        addRenderableWidget(searchBox);
     }
 
     @Override
@@ -128,11 +143,27 @@ final class MapScreen extends Screen {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        if (searchOpen && searchPane.usesNearbyOrder()) {
+            searchPane.updateOrigin(searchOrigin());
+        }
+    }
+
+    /** Text editing stays exclusive. The waypoint editor is a separate screen. */
+    boolean allowsMovement() {
+        return searchBox == null || getFocused() != searchBox && !searchBox.isFocused();
+    }
+
+    @Override
     public void removed() {
         rememberCamera();
         canvas.cancelDrag();
+        controller.renderer().clearFullscreenLayout();
         invalidateHitboxes();
         searchOpen = false;
+        temporaryKeyHeld = false;
+        clearKeyHeld = false;
         clearFocus();
     }
 
@@ -145,6 +176,11 @@ final class MapScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         synchronizeLayer();
         canvas.advance();
+        MapController.PlayerPosition player = renderedPlayer();
+        boolean liveFollowing = followingPlayer && player != null;
+        if (liveFollowing) {
+            canvas.follow(player.x(), player.z());
+        }
         ui.beginFrame(font, mouseX, mouseY, keyboardAction);
 
         AtlasLayout chrome = layout();
@@ -165,12 +201,9 @@ final class MapScreen extends Screen {
             double hoverY = pointerOnMap && !canvas.dragging() ? mouseY : Double.NaN;
             controller.renderer().render(graphics, pack, layer, controller.state(), view, false, selectedId,
                     controller.highlightedRoute(), controller.state().labels(), hoverX, hoverY,
-                    chrome.occlusions(searchPanel, drawerPanel, helpPanel));
-            if (isLiveLayer()) {
-                MapController.PlayerPosition player = controller.player();
-                if (player != null) {
-                    MapRenderer.drawPlayer(graphics, view, player);
-                }
+                    chrome.occlusions(searchPanel, drawerPanel, helpPanel, AtlasLayout.playerMask(view, player)));
+            if (player != null) {
+                MapRenderer.drawPlayer(graphics, view, player);
             }
             drawCoordinateTarget(graphics, view);
         }
@@ -178,28 +211,32 @@ final class MapScreen extends Screen {
         graphics.nextStratum();
         graphics.outline(FRAME - 1, FRAME - 1, width - 2 * FRAME + 2, height - 2 * FRAME + 2, AtlasTheme.LINE);
         drawTop(graphics, chrome, mouseX, mouseY);
-        drawBottom(graphics, chrome, view, pointerOnMap, mouseX, mouseY);
+        drawBottom(graphics, chrome, view, pointerOnMap, liveFollowing, mouseX, mouseY);
         searchPane.draw(graphics, font, searchPanel);
         drawDrawer(graphics, drawerPanel, mouseX, mouseY);
         drawHelp(graphics, helpPanel);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
         if (layer != null && pointerOnMap && !canvas.dragging()) {
-            findMapHover(view, mouseX, mouseY);
+            findMapHover(view, player, mouseX, mouseY);
         }
         ui.drawHint(graphics, width, height);
         ui.finishFrame();
     }
 
     private AtlasLayout layout() {
-        if (chromeLayout == null || !chromeLayout.fits(width, height)) {
-            chromeLayout = new AtlasLayout(width, height);
+        boolean dungeonFloors = layer != null && layer.dungeonView() != null;
+        if (chromeLayout == null || !chromeLayout.fits(width, height, dungeonFloors)) {
+            chromeLayout = new AtlasLayout(width, height, dungeonFloors);
         }
         return chromeLayout;
     }
 
     private void drawTop(GuiGraphicsExtractor graphics, AtlasLayout chrome, int mouseX, int mouseY) {
         drawWorldButton(graphics, chrome.worlds(), mouseX, mouseY);
+        if (chrome.floors() != null) {
+            drawFloorButton(graphics, chrome.floors());
+        }
         Rect field = chrome.search();
         boolean focused = searchOpen || searchBox.isFocused();
         AtlasTheme.control(graphics, field.left(), field.top(), field.width(), field.height(),
@@ -229,12 +266,27 @@ final class MapScreen extends Screen {
         ui.text(graphics, name, plate.left() + 20, ui.middleText(plate), plate.width() - 32, AtlasTheme.TEXT);
         AtlasTheme.icon(graphics, Icon.CHEVRON, plate.right() - 7, plate.centerY(), AtlasTheme.MUTED);
         if (plate.contains(mouseX, mouseY)) {
-            ui.hint("Map worlds and packs");
+            ui.hint("Map worlds and packs", layer == null ? "" : layer.name());
+        }
+    }
+
+    private void drawFloorButton(GuiGraphicsExtractor graphics, Rect plate) {
+        String label = layer.dungeonView().label();
+        boolean hover = ui.register(plate, Tool.FLOORS.label, toolAction(Tool.FLOORS));
+        AtlasTheme.control(graphics, plate.left(), plate.top(), plate.width(), plate.height(), hover,
+                drawer == Drawer.FLOORS);
+        AtlasTheme.icon(graphics, Icon.LAYERS, plate.left() + 10, plate.centerY(), AtlasTheme.GOLD);
+        if (plate.width() > CONTROL) {
+            ui.text(graphics, label, plate.left() + 20, ui.middleText(plate), plate.width() - 32, AtlasTheme.TEXT);
+            AtlasTheme.icon(graphics, Icon.CHEVRON, plate.right() - 7, plate.centerY(), AtlasTheme.MUTED);
+        }
+        if (hover) {
+            ui.hint(Tool.FLOORS.label, label);
         }
     }
 
     private void drawBottom(GuiGraphicsExtractor graphics, AtlasLayout chrome, MapView view, boolean pointerOnMap,
-                            int mouseX, int mouseY) {
+                            boolean liveFollowing, int mouseX, int mouseY) {
         Rect tools = chrome.navigation();
         Rect north = chrome.navigationControl(0);
         AtlasTheme.panel(graphics, north.left(), north.top(), north.width(), north.height());
@@ -243,7 +295,12 @@ final class MapScreen extends Screen {
 
         for (int index = 0; index < NAVIGATION.length; index++) {
             Tool tool = NAVIGATION[index];
-            drawTool(graphics, chrome.navigationControl(index + 1), tool, false, tool == Tool.HELP && helpOpen);
+            Rect control = chrome.navigationControl(index + 1);
+            boolean selected = tool == Tool.LOCATE && liveFollowing || tool == Tool.HELP && helpOpen;
+            drawTool(graphics, control, tool, false, selected);
+            if (tool == Tool.LOCATE && liveFollowing && control.contains(mouseX, mouseY)) {
+                ui.hint("Following player");
+            }
         }
 
         if (layer != null) {
@@ -320,10 +377,15 @@ final class MapScreen extends Screen {
         if (availableHeight < 43) {
             return null;
         }
-        if (drawer == Drawer.WORLDS) {
+        if (drawer == Drawer.WORLDS || drawer == Drawer.FLOORS) {
+            if (drawer == Drawer.FLOORS && chrome.floors() == null) {
+                return null;
+            }
             int panelWidth = Math.min(181, width - 2 * MARGIN);
             int panelHeight = Math.min(availableHeight, 29 + menus.contentHeight(drawer, layer) + 4);
-            return new Rect(MARGIN, chrome.overlayTop(), panelWidth, panelHeight);
+            int left = drawer == Drawer.WORLDS ? MARGIN
+                    : Math.min(chrome.floors().left(), width - MARGIN - panelWidth);
+            return new Rect(left, chrome.overlayTop(), panelWidth, panelHeight);
         }
         boolean lootDetails = drawer == Drawer.DETAIL && AtlasLootView.supports(selectedFeature);
         int desiredWidth = lootDetails ? Math.clamp((int) (width * 0.47), 163, 232)
@@ -397,9 +459,12 @@ final class MapScreen extends Screen {
             stripe = AtlasTheme.GOLD;
         }
 
-        String kind = pin != null ? "WAYPOINT" : feature != null
+        boolean temporary = pin != null && MapState.isTemporary(pin.id());
+        boolean death = pin != null && MapState.isDeathWaypoint(pin.id());
+        String kind = death ? "DEATH WAYPOINT" : pin != null ? "WAYPOINT" : feature != null
                 ? AtlasSearch.categoryName(layer, feature).toUpperCase(Locale.ROOT) : "MAP COORDINATES";
-        String name = pin != null ? pin.name() : feature != null ? feature.name() : "New destination";
+        String name = pin != null ? pin.name() : feature != null ? feature.name() : null;
+        String title = name == null ? "New destination" : name;
         String icon = pin != null ? pin.icon() : feature != null ? feature.icon() : null;
         if (icon != null) {
             controller.renderer().drawLegendIcon(graphics, pack, layer, icon, stripe, left + 5, panel.top() + 11, 11);
@@ -407,10 +472,10 @@ final class MapScreen extends Screen {
             AtlasTheme.icon(graphics, Icon.TARGET, left + 5, panel.top() + 11, stripe);
         }
         ui.text(graphics, kind, left + 14, panel.top() + 8, panel.width() - 44, stripe);
-        ui.title(graphics, name, left, panel.top() + 25, right - left, AtlasTheme.TEXT);
-        if (font.width(name) > right - left && mouseY >= panel.top() + 21 && mouseY < panel.top() + 35
+        ui.title(graphics, title, left, panel.top() + 25, right - left, AtlasTheme.TEXT);
+        if (font.width(title) > right - left && mouseY >= panel.top() + 21 && mouseY < panel.top() + 35
                 && mouseX >= left && mouseX < right) {
-            ui.hint(name);
+            ui.hint(title);
         }
 
         AtlasSearch.Coordinates target = pin != null
@@ -419,7 +484,7 @@ final class MapScreen extends Screen {
         ui.text(graphics, AtlasUi.location(target.x(), target.y(), target.z()), left, panel.top() + 40,
                 right - left - 20, AtlasTheme.CYAN);
         ui.button(graphics, new Rect(right - 15, panel.top() + 36, 15, 15), "Copy coordinates", Icon.COPY,
-                false, false, false, () -> copyCoordinates(target));
+                false, false, false, () -> copyCoordinates(target, feature, name));
 
         int primaryY = panel.bottom() - 24;
         Rect primary = new Rect(left, primaryY, right - left, CONTROL);
@@ -427,7 +492,11 @@ final class MapScreen extends Screen {
         int descriptionBottom = secondary == null ? primary.top() - 4 : secondary.top() - 3;
         drawDescription(graphics, panel, feature, panel.top() + 55, descriptionBottom, mouseX, mouseY);
 
-        if (pin != null) {
+        if (temporary) {
+            ui.button(graphics, primary, "Save waypoint", Icon.PIN, true, false, true, () -> openEditor(pin, true));
+            ui.button(graphics, secondary, "Clear temporary waypoint", Icon.CLOSE, true, false, false,
+                    this::clearNavigation);
+        } else if (pin != null) {
             boolean active = isActive(pin.id());
             navigationButton(graphics, primary, active, () -> activatePin(pin), mouseX, mouseY);
             drawSecondary(graphics, secondary, "Edit", Icon.PIN, false, () -> openEditor(pin, true),
@@ -480,7 +549,25 @@ final class MapScreen extends Screen {
         int accent = AtlasTheme.featureColor(layer, point);
         controller.renderer().drawLegendIcon(graphics, pack, layer, point.icon(), accent, left + 5, top + 9, 11);
         String category = AtlasSearch.categoryName(layer, point).toUpperCase(Locale.ROOT);
-        ui.text(graphics, category, left + 14, top + 6, panel.width() - 49, accent);
+        MapState.Waypoint saved = controller.state().savedWaypoint(layer, MapState.featureWaypointId(point.id()));
+        int categoryWidth = panel.width() - (saved == null ? 49 : 67);
+        Integer level = AtlasEliteLevels.level(layer, point);
+        if (level != null) {
+            String label = "Lv. " + level;
+            int levelWidth = font.width(label);
+            int levelX = left + 14 + categoryWidth - levelWidth;
+            ui.text(graphics, label, levelX, top + 6, levelWidth, AtlasTheme.CYAN);
+            categoryWidth -= levelWidth + 7;
+            if (font.width(category) > categoryWidth) {
+                category = "ELITE";
+            }
+        }
+        ui.text(graphics, category, left + 14, top + 6, categoryWidth, accent);
+        if (saved != null) {
+            Rect manage = new Rect(panel.right() - 38, top + 5, 14, 14);
+            ui.button(graphics, manage, "Manage waypoint", Icon.SETTINGS,
+                    false, false, false, () -> selectPin(saved));
+        }
         ui.title(graphics, point.name(), left, top + 19, right - left, AtlasTheme.TEXT);
         if (font.width(point.name()) > right - left - 3 && mouseX >= left && mouseX < right
                 && mouseY >= top + 16 && mouseY < top + 29) {
@@ -491,7 +578,7 @@ final class MapScreen extends Screen {
         ui.text(graphics, AtlasUi.location(target.x(), target.y(), target.z()), left, top + 30,
                 right - left - 20, AtlasTheme.CYAN);
         ui.button(graphics, new Rect(right - 15, top + 25, 15, 15), "Copy coordinates", Icon.COPY,
-                false, false, false, () -> copyCoordinates(target));
+                false, false, false, () -> copyCoordinates(target, point, point.name()));
     }
 
     private void drawLootItemHeading(GuiGraphicsExtractor graphics, Rect panel, MapPack.Point point,
@@ -563,7 +650,7 @@ final class MapScreen extends Screen {
             ui.button(graphics, primary, tracked ? "Stop tracking" : "Track route", Icon.ROUTE, true, tracked,
                     !tracked, () -> toggleRoute(feature.id()));
         } else {
-            boolean active = isActive("poi:" + feature.id());
+            boolean active = isActive(MapState.featureWaypointId(feature.id()));
             navigationButton(graphics, primary, active, () -> setFeaturePin(feature, shiftHeld()), mouseX, mouseY);
         }
     }
@@ -634,9 +721,20 @@ final class MapScreen extends Screen {
         }
         List<FormattedCharSequence> warning = hidden
                 ? font.split(Component.literal("Filtered category. Preview shown."), width) : List.of();
-        List<FormattedCharSequence> lines = description.isBlank()
-                ? List.of() : font.split(Component.literal(description), width);
-        detailBody = new DetailBody(feature, width, hidden, warning, lines);
+        List<FormattedCharSequence> lines = new ArrayList<>();
+        if (feature instanceof MapPack.Region && layer.isPublicTerritoryCategory(feature.category())) {
+            var tier = TERRITORY_TIER.matcher(description);
+            if (tier.find()) {
+                // The published dungeon tier bands are 0–10, 20–30, 40–50, 60–70, and 80–90.
+                int averageLevel = (Integer.parseInt(tier.group(1)) - 1) * 20 + 5;
+                lines.addAll(font.split(Component.literal("Average level: " + averageLevel + " (est.)")
+                        .withStyle(style -> style.withColor(AtlasTheme.CYAN & 0xffffff).withBold(true)), width));
+            }
+        }
+        if (!description.isBlank()) {
+            lines.addAll(font.split(Component.literal(description), width));
+        }
+        detailBody = new DetailBody(feature, width, hidden, warning, List.copyOf(lines));
         return detailBody;
     }
 
@@ -667,8 +765,9 @@ final class MapScreen extends Screen {
             return null;
         }
         int panelWidth = Math.min(200, width - 2 * MARGIN);
-        int panelHeight = Math.min(height - 65, 76);
-        return new Rect(MARGIN, chrome.navigation().top() - panelHeight - 25, panelWidth, panelHeight);
+        int bottom = chrome.navigation().top() - 25;
+        int panelHeight = Math.min(bottom - chrome.overlayTop(), 88);
+        return panelHeight < 73 ? null : new Rect(MARGIN, bottom - panelHeight, panelWidth, panelHeight);
     }
 
     private void drawHelp(GuiGraphicsExtractor graphics, Rect panel) {
@@ -684,8 +783,13 @@ final class MapScreen extends Screen {
         int room = panel.width() - 16;
         ui.text(graphics, "Drag to pan  /  Scroll to zoom", x, y + 20, room, AtlasTheme.MUTED);
         ui.text(graphics, "Right-click to place or edit a pin", x, y + 32, room, AtlasTheme.MUTED);
-        ui.text(graphics, "Ctrl+F to search  /  F to locate", x, y + 44, room, AtlasTheme.MUTED);
+        ui.text(graphics, "Ctrl+F to search  /  F to follow", x, y + 44, room, AtlasTheme.MUTED);
         ui.text(graphics, "Shift-click to keep existing pins", x, y + 56, room, AtlasTheme.MUTED);
+        KeyMapping quick = KeyMapping.get(DungeonRealmsMapClient.TEMPORARY_WAYPOINT_KEY);
+        if (panel.height() >= 85 && quick != null && !quick.isUnbound()) {
+            ui.text(graphics, quick.getTranslatedKeyMessage().getString() + " to place or clear a temporary pin",
+                    x, y + 68, room, AtlasTheme.MUTED);
+        }
     }
 
     private void drawCoordinateTarget(GuiGraphicsExtractor graphics, MapView view) {
@@ -700,27 +804,30 @@ final class MapScreen extends Screen {
         }
     }
 
-    private void findMapHover(MapView view, int mouseX, int mouseY) {
+    private void findMapHover(MapView view, MapController.PlayerPosition player, int mouseX, int mouseY) {
         MapRenderer renderer = controller.renderer();
         MapState.Waypoint pin = renderer.hitPin(layer, controller.state(), view, mouseX, mouseY);
-        MapPack.Feature feature = pin == null ? renderer.hitFeature(layer, controller.state(), view, mouseX, mouseY)
-                : null;
-        if (pin != null) {
-            String kind = isActive(pin.id()) ? "Active waypoint" : "Saved waypoint";
-            String distance = distanceLabel(pin.x(), pin.z());
-            boolean hasCaption = renderer.hasVisibleCaption(pin);
-            ui.hint(hasCaption ? kind : pin.name(), hasCaption ? distance : metadata(kind, distance));
-        } else if (feature != null) {
+        MapPack.Feature feature = pin == null
+                ? renderer.hitFeature(layer, controller.state(), view, mouseX, mouseY) : waypointLootPoint(pin);
+        if (feature != null) {
             String kind = AtlasSearch.categoryName(layer, feature);
             AtlasSearch.Coordinates target = position(feature);
-            String distance = distanceLabel(target.x(), target.z());
-            boolean hasCaption = renderer.hasVisibleCaption(feature);
+            String distance = distanceLabel(player, target.x(), target.z());
+            boolean hasCaption = pin == null ? renderer.hasVisibleCaption(feature) : renderer.hasVisibleCaption(pin);
             ui.hint(hasCaption ? kind : feature.name(), hasCaption ? distance : metadata(kind, distance));
+        } else if (pin != null) {
+            String distance = distanceLabel(player, pin.x(), pin.z());
+            if (MapState.isTemporary(pin.id())) {
+                ui.hint(pin.name(), distance);
+            } else {
+                String kind = isActive(pin.id()) ? "Active waypoint" : "Saved waypoint";
+                boolean hasCaption = renderer.hasVisibleCaption(pin);
+                ui.hint(hasCaption ? kind : pin.name(), hasCaption ? distance : metadata(kind, distance));
+            }
         }
     }
 
-    private String distanceLabel(double x, double z) {
-        MapController.PlayerPosition player = isLiveLayer() ? controller.player() : null;
+    private static String distanceLabel(MapController.PlayerPosition player, double x, double z) {
         if (player == null) {
             return "";
         }
@@ -733,6 +840,7 @@ final class MapScreen extends Screen {
     }
 
     private void openSearch() {
+        suspendFollowing();
         if (searchOpen) {
             setInitialFocus(searchBox);
             return;
@@ -780,12 +888,22 @@ final class MapScreen extends Screen {
     }
 
     private void refreshSearch() {
-        searchPane.refresh(layer, controller.state(), query);
+        searchPane.refresh(layer, controller.state(), query, searchOrigin());
+    }
+
+    private AtlasSearch.Origin searchOrigin() {
+        MapController.PlayerPosition player = controller.player();
+        return player == null ? null : new AtlasSearch.Origin(controller.liveLayer(), player.x(), player.z());
     }
 
     private void selectResult(AtlasSearch.Match result) {
         if (result.layer() != layer) {
-            controller.selectLayer(result.layer().id());
+            MapPack.Layer destination = result.layer();
+            if (destination.isDungeonInstance() && destination.dungeonView() != null) {
+                controller.selectDungeonView(destination.id());
+            } else {
+                controller.selectLayer(destination.id());
+            }
             synchronizeLayer();
         }
         closeSearch();
@@ -817,14 +935,10 @@ final class MapScreen extends Screen {
     }
 
     private void jumpToCoordinates(AtlasSearch.Coordinates position) {
-        if (!layer.bounds().contains(position.x(), position.z())) {
-            for (MapPack.Layer map : pack.maps()) {
-                if (map.bounds().contains(position.x(), position.z())) {
-                    controller.selectLayer(map.id());
-                    synchronizeLayer();
-                    break;
-                }
-            }
+        MapPack.Layer destination = pack.layerAt(layer, position.x(), position.z());
+        if (destination != layer) {
+            controller.selectLayer(destination.id());
+            synchronizeLayer();
         }
         closeSearch();
         clearSelection();
@@ -834,6 +948,7 @@ final class MapScreen extends Screen {
     }
 
     private void moveTo(double x, double z, double zoom) {
+        suspendFollowing();
         MapView view = canvas.view();
         Rect inspector = drawerBounds(layout());
         double destinationX = inspector == null ? view.centerScreenX() : (view.left() + inspector.left()) / 2.0;
@@ -849,10 +964,15 @@ final class MapScreen extends Screen {
         invalidateHitboxes();
         rememberCamera();
         boolean packChanged = pack != nextPack;
+        boolean hadDungeonFloors = layer != null && layer.dungeonView() != null;
         pack = nextPack;
         layer = nextLayer;
+        boolean hasDungeonFloors = layer != null && layer.dungeonView() != null;
+        if (searchBox != null && hadDungeonFloors != hasDungeonFloors) {
+            positionSearchBox(layout().search());
+        }
         clearSelection();
-        if (drawer == Drawer.DETAIL) {
+        if (drawer == Drawer.DETAIL || drawer == Drawer.FLOORS && !hasDungeonFloors) {
             setDrawer(Drawer.CLOSED);
         }
         drawerScroll = 0;
@@ -871,16 +991,22 @@ final class MapScreen extends Screen {
         if (saved != null) {
             canvas.restore(saved);
         }
-        if ((opening || saved == null) && isLiveLayer()) {
+        if ((followingPlayer || saved == null) && isLiveLayer()) {
             MapController.PlayerPosition player = controller.player();
-            if (player != null && (opening || layer.bounds().contains(player.x(), player.z()))) {
-                double zoom = saved == null ? nearbyZoom() : Math.max(nearbyZoom(), canvas.view().zoom());
+            if (player != null && (followingPlayer || layer.bounds().contains(player.x(), player.z()))) {
+                double zoom = saved == null ? nearbyZoom() : canvas.view().zoom();
+                if (opening) {
+                    zoom = Math.max(nearbyZoom(), zoom);
+                }
                 canvas.focus(player.x(), player.z(), zoom, false);
             }
         }
     }
 
     private double nearbyZoom() {
+        if (layer != null && layer.isDungeonInstance()) {
+            return width <= 390 || height <= 205 ? 1.0 : 1.5;
+        }
         return width <= 390 || height <= 205 ? 0.43 : 0.5;
     }
 
@@ -894,19 +1020,53 @@ final class MapScreen extends Screen {
         return layer != null && pack == controller.livePack() && layer == controller.liveLayer();
     }
 
+    private MapController.PlayerPosition renderedPlayer() {
+        var player = minecraft.player;
+        if (player == null || !isLiveLayer()) {
+            return null;
+        }
+        // Screen's render argument is the frame duration, not the player's tick interpolation.
+        float tick = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        Vec3 position = player.getPosition(tick);
+        return new MapController.PlayerPosition(position.x(), position.y(), position.z(), player.getViewYRot(tick));
+    }
+
+    private void suspendFollowing() {
+        if (followingPlayer) {
+            followingPlayer = false;
+            controller.suspendLiveMapFollow();
+        }
+    }
+
     private void locatePlayer() {
         closeSearch();
         clearSelection();
         setDrawer(Drawer.CLOSED);
+        followingPlayer = true;
         controller.focusLiveMap();
         synchronizeLayer();
         MapController.PlayerPosition player = isLiveLayer() ? controller.player() : null;
         if (player == null) {
-            canvas.fit(true);
+            fitMap();
             showNotice("Showing map bounds");
         } else {
             canvas.focus(player.x(), player.z(), Math.max(nearbyZoom(), canvas.view().zoom()), false);
         }
+    }
+
+    private void fitMap() {
+        suspendFollowing();
+        MapPack.Bounds explored = controller.renderer().exploredDungeonBounds(layer);
+        if (explored == null) {
+            canvas.fit(true);
+        } else {
+            canvas.fit(explored, true);
+        }
+    }
+
+    private void panMap(double x, double z) {
+        suspendFollowing();
+        canvas.pan(x, z);
     }
 
     private void zoomCenter(double factor) {
@@ -915,6 +1075,18 @@ final class MapScreen extends Screen {
     }
 
     private void chooseWorld(MapPack targetPack, MapPack.Layer targetLayer) {
+        if (targetLayer.isDungeonInstance()) {
+            controller.focusLiveMap();
+            if (targetLayer.dungeonView() == null) {
+                followingPlayer = true;
+                synchronizeLayer();
+                setDrawer(Drawer.CLOSED);
+            } else {
+                followDungeonFloor();
+            }
+            return;
+        }
+        suspendFollowing();
         controller.selectPack(targetPack.id());
         controller.selectLayer(targetLayer.id());
         synchronizeLayer();
@@ -922,8 +1094,22 @@ final class MapScreen extends Screen {
         setDrawer(Drawer.CLOSED);
     }
 
+    private void chooseDungeonView(MapPack.Layer targetLayer) {
+        suspendFollowing();
+        controller.selectDungeonView(targetLayer.id());
+        synchronizeLayer();
+        setDrawer(Drawer.CLOSED);
+    }
+
+    private void followDungeonFloor() {
+        followingPlayer = true;
+        controller.followDungeonFloor();
+        synchronizeLayer();
+        setDrawer(Drawer.CLOSED);
+    }
+
     private void focusPin(MapState.Waypoint pin) {
-        selectPin(pin);
+        selectWaypointDetails(pin);
         moveTo(pin.x(), pin.z(), canvas.markerZoom());
     }
 
@@ -975,6 +1161,28 @@ final class MapScreen extends Screen {
         setDrawer(Drawer.DETAIL);
     }
 
+    private void selectWaypointDetails(MapState.Waypoint pin) {
+        MapPack.Point lootPoint = waypointLootPoint(pin);
+        if (lootPoint == null) {
+            selectPin(pin);
+        } else {
+            selectFeature(lootPoint);
+        }
+    }
+
+    private MapPack.Point waypointLootPoint(MapState.Waypoint pin) {
+        String pointId = MapState.waypointFeatureId(pin);
+        if (pointId == null) {
+            return null;
+        }
+        MapPack.Point point = layer.point(pointId);
+        if (!AtlasLootView.supports(point) || point.x() != pin.x() || point.z() != pin.z()
+                || !Objects.equals(blockY(point.y()), pin.y())) {
+            return null;
+        }
+        return point;
+    }
+
     private void activatePin(MapState.Waypoint pin) {
         controller.state().selectWaypoint(layer, pin.id());
         menus.invalidate();
@@ -999,11 +1207,11 @@ final class MapScreen extends Screen {
 
     private MapState.Waypoint selectedPin() {
         if (layer != null && selectedWaypointId != null) {
-            for (MapState.Waypoint pin : controller.state().waypoints(layer)) {
-                if (pin.id().equals(selectedWaypointId)) {
-                    return pin;
-                }
+            if (MapState.isTemporary(selectedWaypointId)) {
+                MapState.Waypoint active = controller.state().activeWaypoint(layer);
+                return active != null && selectedWaypointId.equals(active.id()) ? active : null;
             }
+            return controller.state().savedWaypoint(layer, selectedWaypointId);
         }
         return null;
     }
@@ -1015,8 +1223,9 @@ final class MapScreen extends Screen {
 
     private void setFeaturePin(MapPack.Feature feature, boolean append) {
         AtlasSearch.Coordinates coordinates = position(feature);
-        MapState.Waypoint waypoint = new MapState.Waypoint("poi:" + feature.id(), feature.name(), coordinates.x(),
-                coordinates.y(), coordinates.z(), feature.icon(), AtlasTheme.featureColor(layer, feature));
+        MapState.Waypoint waypoint = new MapState.Waypoint(MapState.featureWaypointId(feature.id()), feature.name(),
+                coordinates.x(), coordinates.y(), coordinates.z(), feature.icon(),
+                AtlasTheme.featureColor(layer, feature));
         controller.state().putWaypoint(layer, waypoint, append);
         menus.invalidate();
     }
@@ -1036,10 +1245,10 @@ final class MapScreen extends Screen {
         return y == null ? null : (int) Math.floor(y);
     }
 
-    private void copyCoordinates(AtlasSearch.Coordinates target) {
-        String x = Integer.toString((int) Math.floor(target.x()));
-        String z = Integer.toString((int) Math.floor(target.z()));
-        minecraft.keyboardHandler.setClipboard(target.y() == null ? x + " " + z : x + " " + target.y() + " " + z);
+    private void copyCoordinates(AtlasSearch.Coordinates target, MapPack.Feature feature, String name) {
+        String territory = feature instanceof MapPack.Region region && "territory".equals(region.category())
+                ? region.name() : controller.renderer().territoryName(layer, target.x(), target.z());
+        minecraft.keyboardHandler.setClipboard(AtlasSearch.clipboardLocation(name, layer.name(), territory, target));
         showNotice("Coordinates copied");
     }
 
@@ -1063,8 +1272,13 @@ final class MapScreen extends Screen {
 
     private void openEditor(MapState.Waypoint pin, boolean append) {
         MapPack.Layer editedLayer = layer;
-        boolean existing = controller.state().waypoints(layer).stream().anyMatch(value -> value.id().equals(pin.id()));
-        minecraft.gui.setScreen(new WaypointEditorScreen(this, controller.renderer(), pack, layer, pin, existing,
+        MapState.Waypoint edited = MapState.isTemporary(pin.id())
+                ? new MapState.Waypoint(UUID.randomUUID().toString(), "Waypoint",
+                        pin.x(), pin.y(), pin.z(), "waypoint", pin.color())
+                : pin;
+        boolean existing = controller.state().waypoints(layer).stream()
+                .anyMatch(value -> value.id().equals(edited.id()));
+        minecraft.gui.setScreen(new WaypointEditorScreen(this, controller.renderer(), pack, layer, edited, existing,
                 updated -> {
                     if (existing) {
                         controller.state().updateWaypoint(editedLayer, updated);
@@ -1076,6 +1290,59 @@ final class MapScreen extends Screen {
                         selectPin(updated);
                     }
                 }));
+    }
+
+    private void openRouteColor() {
+        MapState state = controller.state();
+        minecraft.gui.setScreen(new RouteColorScreen(this, state.routeColor(), color -> {
+            state.setRouteColor(color);
+            menus.invalidate();
+            invalidateHitboxes();
+        }));
+    }
+
+    private boolean toggleTemporaryWaypoint(double mouseX, double mouseY) {
+        MapView view = canvas.view();
+        if (layer == null || canvas.dragging() || !view.contains(mouseX, mouseY) || overlayCovers(mouseX, mouseY)) {
+            return false;
+        }
+        MapState state = controller.state();
+        MapState.Waypoint clicked = controller.renderer().hitPin(layer, state, view, mouseX, mouseY);
+        if (clicked != null && MapState.isTemporary(clicked.id())) {
+            clearNavigation();
+            return true;
+        }
+        double x = Math.floor(view.worldX(mouseX, mouseY));
+        double z = Math.floor(view.worldZ(mouseX, mouseY));
+        MapState.Waypoint waypoint = state.setTemporaryWaypoint(layer, x, null, z);
+        if (selectedWaypointId != null && MapState.isTemporary(selectedWaypointId)) {
+            selectedWaypointId = waypoint.id();
+        }
+        closeSearch();
+        menus.invalidate();
+        invalidateHitboxes();
+        showNotice("Temporary waypoint set");
+        return true;
+    }
+
+    private void clearNavigation() {
+        if (layer == null) {
+            return;
+        }
+        MapState state = controller.state();
+        MapState.Waypoint active = state.activeWaypoint(layer);
+        if (active == null) {
+            return;
+        }
+        state.clearActive(layer);
+        if (MapState.isTemporary(active.id())) {
+            if (active.id().equals(selectedWaypointId)) {
+                closePanel();
+            }
+            showNotice("Temporary waypoint cleared");
+        }
+        menus.invalidate();
+        invalidateHitboxes();
     }
 
     @Override
@@ -1099,6 +1366,10 @@ final class MapScreen extends Screen {
             return true;
         }
 
+        KeyMapping quick = KeyMapping.get(DungeonRealmsMapClient.TEMPORARY_WAYPOINT_KEY);
+        if (quick != null && quick.matchesMouse(event)) {
+            return toggleTemporaryWaypoint(event.x(), event.y());
+        }
         closeSearch();
         MapView view = canvas.view();
         if (layer == null || !view.contains(event.x(), event.y())) {
@@ -1124,7 +1395,9 @@ final class MapScreen extends Screen {
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
         if (canvas.dragging() && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
-            canvas.drag(event.x(), event.y());
+            if (canvas.drag(event.x(), event.y())) {
+                suspendFollowing();
+            }
             return true;
         }
         return super.mouseDragged(event, dx, dy);
@@ -1137,12 +1410,15 @@ final class MapScreen extends Screen {
             return super.mouseReleased(event);
         }
         boolean clicked = canvas.finishDrag(event.x(), event.y());
+        if (!clicked) {
+            suspendFollowing();
+        }
         MapView view = canvas.view();
         if (clicked && layer != null && view.contains(event.x(), event.y()) && !overlayCovers(event.x(), event.y())) {
             MapRenderer renderer = controller.renderer();
             MapState.Waypoint pin = renderer.hitPin(layer, controller.state(), view, event.x(), event.y());
             if (pin != null) {
-                selectPin(pin);
+                selectWaypointDetails(pin);
                 activatePin(pin);
             } else {
                 MapPack.Feature feature = renderer.hitFeature(layer, controller.state(), view, event.x(), event.y());
@@ -1181,6 +1457,7 @@ final class MapScreen extends Screen {
             return true;
         }
         if (canvas.view().contains(x, y) && scrollY != 0) {
+            suspendFollowing();
             canvas.zoomAt(x, y, Math.pow(AtlasViewport.ZOOM_STEP, Math.clamp(scrollY, -4, 4)));
             return true;
         }
@@ -1225,14 +1502,20 @@ final class MapScreen extends Screen {
                 onClose();
                 return true;
             }
-            if (event.key() == InputConstants.KEY_SLASH) {
-                openSearch();
-                return true;
-            }
         }
 
         if (event.key() == InputConstants.KEY_TAB) {
             moveActionFocus(event.hasShiftDown());
+            return true;
+        }
+        if (allowsMovement() && waypointKey(event)) {
+            return true;
+        }
+        if (allowsMovement() && AtlasMovement.matchesMovementKey(minecraft.options, event)) {
+            return false;
+        }
+        if (!searchBox.isFocused() && event.key() == InputConstants.KEY_SLASH) {
+            openSearch();
             return true;
         }
         if (event.isSelection() && keyboardAction >= 0 && keyboardAction < actions.size()) {
@@ -1256,10 +1539,10 @@ final class MapScreen extends Screen {
             case InputConstants.KEY_EQUALS, InputConstants.KEY_ADD -> zoomCenter(AtlasViewport.ZOOM_STEP);
             case InputConstants.KEY_MINUS -> zoomCenter(1 / AtlasViewport.ZOOM_STEP);
             case InputConstants.KEY_F -> locatePlayer();
-            case InputConstants.KEY_LEFT -> canvas.pan(-40, 0);
-            case InputConstants.KEY_RIGHT -> canvas.pan(40, 0);
-            case InputConstants.KEY_UP -> canvas.pan(0, -40);
-            case InputConstants.KEY_DOWN -> canvas.pan(0, 40);
+            case InputConstants.KEY_LEFT -> panMap(-40, 0);
+            case InputConstants.KEY_RIGHT -> panMap(40, 0);
+            case InputConstants.KEY_UP -> panMap(0, -40);
+            case InputConstants.KEY_DOWN -> panMap(0, 40);
             case InputConstants.KEY_PAGEUP -> scrollDrawer(-Math.max(AtlasMenus.ROW_HEIGHT, height - 100));
             case InputConstants.KEY_PAGEDOWN -> scrollDrawer(Math.max(AtlasMenus.ROW_HEIGHT, height - 100));
             default -> {
@@ -1267,6 +1550,41 @@ final class MapScreen extends Screen {
             }
         }
         return true;
+    }
+
+    private boolean waypointKey(KeyEvent event) {
+        KeyMapping clear = KeyMapping.get(CLEAR_WAYPOINT_KEY);
+        if (clear != null && clear.matches(event)) {
+            if (!clearKeyHeld) {
+                clearNavigation();
+            }
+            clearKeyHeld = true;
+            return true;
+        }
+        KeyMapping quick = KeyMapping.get(DungeonRealmsMapClient.TEMPORARY_WAYPOINT_KEY);
+        if (quick != null && quick.matches(event)) {
+            if (!temporaryKeyHeld) {
+                var window = minecraft.getWindow();
+                toggleTemporaryWaypoint(minecraft.mouseHandler.getScaledXPos(window),
+                        minecraft.mouseHandler.getScaledYPos(window));
+            }
+            temporaryKeyHeld = true;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean keyReleased(KeyEvent event) {
+        KeyMapping clear = KeyMapping.get(CLEAR_WAYPOINT_KEY);
+        if (clear != null && clear.matches(event)) {
+            clearKeyHeld = false;
+        }
+        KeyMapping quick = KeyMapping.get(DungeonRealmsMapClient.TEMPORARY_WAYPOINT_KEY);
+        if (quick != null && quick.matches(event)) {
+            temporaryKeyHeld = false;
+        }
+        return super.keyReleased(event);
     }
 
     private boolean searchKeys(KeyEvent event) {
@@ -1339,6 +1657,7 @@ final class MapScreen extends Screen {
         SEARCH("Search the atlas", Icon.SEARCH, MapScreen::openSearch),
         CLEAR_SEARCH("Clear search", Icon.CLOSE, MapScreen::clearSearch),
         WORLDS("Worlds", Icon.MAP, screen -> screen.toggleDrawer(Drawer.WORLDS)),
+        FLOORS("Dungeon floors", Icon.LAYERS, screen -> screen.toggleDrawer(Drawer.FLOORS)),
         FILTERS("Filters", Icon.FILTER, screen -> screen.toggleDrawer(Drawer.FILTERS)),
         PINS("Pins", Icon.PIN, screen -> screen.toggleDrawer(Drawer.PINS)),
         SETTINGS("Settings", Icon.SETTINGS, screen -> screen.toggleDrawer(Drawer.SETTINGS)),
@@ -1347,7 +1666,7 @@ final class MapScreen extends Screen {
         BACK_TO_LOOT("Back to loot", null, screen -> screen.inspectLoot(null)),
         ZOOM_OUT("Zoom out", Icon.MINUS, screen -> screen.zoomCenter(1 / AtlasViewport.ZOOM_STEP)),
         ZOOM_IN("Zoom in", Icon.PLUS, screen -> screen.zoomCenter(AtlasViewport.ZOOM_STEP)),
-        FIT("Fit map", Icon.FIT, screen -> screen.canvas.fit(true)),
+        FIT("Fit map", Icon.FIT, MapScreen::fitMap),
         LOCATE("Locate player", Icon.TARGET, MapScreen::locatePlayer),
         HELP("Map controls", Icon.HELP, MapScreen::toggleHelp);
 

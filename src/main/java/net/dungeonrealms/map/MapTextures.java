@@ -60,7 +60,7 @@ final class MapTextures implements AutoCloseable {
     private long pixels;
 
     Identifier getTile(MapPack pack, MapPack.Tile tile, double deviceScale, int mipBias) {
-        Source source = new Source(pack, tile.path(), tile.width(), tile.height());
+        Source source = new Source(pack.assetOwner(), tile.path(), tile.width(), tile.height());
         int divisor = tileDivisor(tile, deviceScale, mipBias);
         Loaded exact = request(new Asset(source, divisor));
         if (exact != null) {
@@ -84,7 +84,7 @@ final class MapTextures implements AutoCloseable {
     }
 
     Identifier getIcon(MapPack pack, String path, int displayPixels) {
-        Source source = new Source(pack, path, 0, 0);
+        Source source = new Source(pack.assetOwner(), path, 0, 0);
         int side = Math.min(MAX_ICON_SAMPLE, Integer.highestOneBit(Math.max(15, displayPixels - 1)) << 1);
         Loaded exact = request(new Asset(source, side));
         if (exact != null) {

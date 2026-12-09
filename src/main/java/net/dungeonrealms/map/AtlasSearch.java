@@ -12,9 +12,10 @@ import java.util.regex.Pattern;
 
 /** Searches all layers in the current map pack without modifying their visibility. */
 final class AtlasSearch {
+    static final String BLOCK = "[+-]?\\d+(?:\\.\\d+)?";
     private static final Pattern ACCENTS = Pattern.compile("\\p{M}+");
     private static final Pattern SEPARATORS = Pattern.compile("[^\\p{L}\\p{N}]+");
-    private static final String BLOCK = "[+-]?\\d+(?:\\.\\d+)?";
+    private static final String LOCATION_SEPARATOR = " · ";
     private static final Pattern AXIS = Pattern.compile("(?i)([xyz])\\s*[:=]?\\s*(" + BLOCK + ")");
     private static final Pattern SEPARATOR = Pattern.compile("[,\\s]+");
     private static final Pattern POSITION = Pattern.compile("(" + BLOCK + ")[,\\s]+(" + BLOCK
@@ -26,6 +27,7 @@ final class AtlasSearch {
             .thenComparing(match -> match.layer().id());
 
     private final List<Entry> entries;
+    private final boolean bundled;
 
     enum Filter {
         ALL("All"), FAVORITES("Favorites"), INCOMPLETE("Incomplete");
@@ -38,6 +40,7 @@ final class AtlasSearch {
     }
 
     AtlasSearch(MapPack pack) {
+        bundled = pack != null && MapPack.BUNDLED_ID.equals(pack.id());
         List<Entry> index = new ArrayList<>();
         if (pack != null) {
             for (MapPack.Layer layer : pack.maps()) {
@@ -83,15 +86,23 @@ final class AtlasSearch {
         }
     }
 
-    List<Match> find(MapPack.Layer current, MapState state, String value, Filter filter) {
+    boolean usesNearbyOrder(String value) {
+        return bundled && Service.forQuery(normalize(value)) != null;
+    }
+
+    List<Match> find(MapPack.Layer current, MapState state, String value, Filter filter, Origin origin) {
         String query = normalize(value);
-        String[] words = query.isEmpty() ? NO_WORDS : query.split(" ");
+        Service service = bundled ? Service.forQuery(query) : null;
+        String[] words = query.isEmpty() || service != null ? NO_WORDS : query.split(" ");
         List<Match> found = new ArrayList<>();
         for (Entry entry : entries) {
             if (entry.label() != null && (filter != Filter.ALL || query.isEmpty())) {
                 continue;
             }
-            int rank = rank(entry, query, words);
+            if (service != null && !service.matches(entry.feature())) {
+                continue;
+            }
+            int rank = service == null ? rank(entry, query, words) : 0;
             if (rank < 0) {
                 continue;
             }
@@ -110,21 +121,58 @@ final class AtlasSearch {
             found.add(new Match(entry.layer(), entry.feature(), null, entry.displayName(), entry.categoryName(),
                     priority, favorite, completed, hidden(entry.layer(), entry.feature(), state)));
         }
-        found.sort(ORDER);
+        Comparator<Match> order = service == null || origin == null ? ORDER
+                : Comparator.comparingDouble((Match match) -> nearbyDistance(match, origin)).thenComparing(ORDER);
+        found.sort(order);
         return found;
+    }
+
+    private static double nearbyDistance(Match match, Origin origin) {
+        if (match.layer() != origin.layer() || !(match.feature() instanceof MapPack.Point point)) {
+            return Double.POSITIVE_INFINITY;
+        }
+        double dx = point.x() - origin.x();
+        double dz = point.z() - origin.z();
+        return dx * dx + dz * dz;
+    }
+
+    private enum Service {
+        BANK, REPAIR_ANVIL, MERCHANT;
+
+        static Service forQuery(String query) {
+            return switch (query) {
+                case "bank", "banks", "a bank" -> BANK;
+                case "anvil", "anvils", "an anvil", "repair anvil", "repair anvils", "a repair anvil" -> REPAIR_ANVIL;
+                case "merchant", "merchants", "a merchant" -> MERCHANT;
+                default -> null;
+            };
+        }
+
+        boolean matches(MapPack.Feature feature) {
+            if (!(feature instanceof MapPack.Point point)) {
+                return false;
+            }
+            return switch (this) {
+                case BANK -> "banks".equals(point.category());
+                case REPAIR_ANVIL -> "anvils".equals(point.category());
+                case MERCHANT -> "markets".equals(point.category())
+                        || ("banks".equals(point.category()) && point.id().endsWith("-merchant"));
+            };
+        }
     }
 
     private static int rank(Entry entry, String query, String[] words) {
         if (words.length == 0) {
             return "named".equals(entry.feature().category()) ? 0 : 1;
         }
-        if (entry.name().equals(query)) {
+        String name = entry.name();
+        if (name.equals(query) || (name.startsWith("the ") && name.substring(4).equals(query))) {
             return 0;
         }
-        if (entry.name().startsWith(query)) {
+        if (name.startsWith(query)) {
             return 1;
         }
-        if (containsAll(entry.name(), words)) {
+        if (containsAll(name, words)) {
             return 2;
         }
         if (containsAll(entry.tags(), words)) {
@@ -154,6 +202,13 @@ final class AtlasSearch {
 
     static Coordinates coordinates(String query) {
         String input = query.strip();
+        int separator = input.lastIndexOf(LOCATION_SEPARATOR);
+        if (separator >= 0) {
+            int coordinatesStart = separator + LOCATION_SEPARATOR.length();
+            if (input.regionMatches(true, coordinatesStart, "X ", 0, 2)) {
+                input = input.substring(coordinatesStart);
+            }
+        }
         Matcher position = POSITION.matcher(input);
         if (position.matches()) {
             boolean elevated = position.group(3) != null;
@@ -194,6 +249,16 @@ final class AtlasSearch {
         return null;
     }
 
+    static String clipboardLocation(String name, String map, String territory, Coordinates target) {
+        String area = name == null || name.equals(map) ? map : name + LOCATION_SEPARATOR + map;
+        if (territory != null && !territory.equals(map) && !territory.equals(name)) {
+            area += LOCATION_SEPARATOR + territory;
+        }
+        String elevation = target.y() == null ? "" : " Y " + target.y();
+        return area + LOCATION_SEPARATOR + "X " + (int) Math.floor(target.x())
+                + elevation + " Z " + (int) Math.floor(target.z());
+    }
+
     private static String normalize(String value) {
         String plain = value.toLowerCase(Locale.ROOT).replace("'", "").replace("’", "");
         String base = ACCENTS.matcher(Normalizer.normalize(plain, Normalizer.Form.NFD)).replaceAll("");
@@ -204,6 +269,8 @@ final class AtlasSearch {
                  String categoryName, int rank, boolean favorite, boolean completed, boolean hidden) {}
 
     record Coordinates(double x, Integer y, double z) {}
+
+    record Origin(MapPack.Layer layer, double x, double z) {}
 
     private record Entry(MapPack.Layer layer, MapPack.Feature feature, MapPack.Label label, String displayName,
                          String categoryName, String name, String tags, String searchable) {}

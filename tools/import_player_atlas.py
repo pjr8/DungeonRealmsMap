@@ -15,11 +15,20 @@ from zipfile import BadZipFile, ZipFile
 MAP_IDS = {"overworld": "mainland", "avalon": "avalon"}
 ZONE_LAYERS = {"territory", "chaotic", "stronghold"}
 # SHA-256 of the exact manifests served by the official map with the same X-Map-Release header.
-SOURCE_RELEASE = "7d57d9f284ca36e9caabbbaf46d9855b81c1f9acc8fe261607b02d089335ae65"
-SOURCE_ARCHIVE_HASH = "0b90d08236416ab790366d58dfa7c262af25729fd4e6f5e70b486c84dc0e4c3b"
+SOURCE_RELEASE = "32fa7cc1797271c30503b2abe38d0f09373dee6089f820fcebc8410399e13e72"
+SOURCE_ARCHIVE_HASH = "6f727674c37ebd001d3eee3f118d97485b8174108082f1c1656d974a267d82ef"
 MANIFEST_HASHES = {
-    "manifest.json": "9aafd8e7a654618fe35dc87bc7130f5e57fcbd5db1f5d1b3700028b4c2dadfa3",
+    "manifest.json": "47333b2492266262e4e73f6e914ee4e0de19ed4c1ea676d4222a7ce10affa92c",
     "areas/avalon/manifest.json": "660db29e10fb4fa380624ee6c328d991bbf602a31698bf7a028b8c18f1847bf7",
+}
+# Replace published sign anchors with walkable positions inside the active overworld entrance regions.
+# Match the source position as well as the name so later source changes can take precedence.
+DUNGEON_ENTRANCE_APPROACHES = {
+    "The Bandit Trove": ((-977, 62, 742), (-977.5, 60, 740.5)),
+    "The Conjurer's Chapel": ((-1076, 72, 1001.5), (-1076.5, 69, 1001.5)),
+    "Varenglade": ((-817.5, 59, 1400.5), (-817.5, 56, 1400.5)),
+    "The Infernal Abyss": ((-281.5, 28, -478), (-300.5, -22, -475.5)),
+    "Towers of the Crystalline Void": ((938.5, 42, 1054.5), (939.5, 37, 1059.5)),
 }
 # Glyph, color, minimum map zoom, minimap visibility.
 CATEGORY_STYLES = {
@@ -185,8 +194,13 @@ def public_feature(row, map_id, category, color, slugs):
     if slugs[slug] > 1:
         coordinates = json.dumps([x, y, z], separators=(",", ":")).encode()
         feature_id += "." + hashlib.sha256(coordinates).hexdigest()[:10]
+    coords = (x, y, z)
+    if map_id == "mainland" and category == "dungeon_entrances":
+        approach = DUNGEON_ENTRANCE_APPROACHES.get(name)
+        if approach is not None and coords == approach[0]:
+            coords = approach[1]
     feature = dict(id=feature_id, name=name, category=category, mapId=map_id,
-                   description=public_text(description).replace("—", "-").strip(), **position((x, y, z)))
+                   description=public_text(description).replace("—", "-").strip(), **position(coords))
     if is_line is not False or not isinstance(geometry, list) or bool(geometry) != (category in ZONE_LAYERS):
         raise ValueError(f"Unexpected shape in public layer: {feature_id}")
     if geometry:

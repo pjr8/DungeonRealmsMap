@@ -5,6 +5,7 @@ import static net.dungeonrealms.map.AtlasLayout.MARGIN;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -27,6 +28,8 @@ final class AtlasSearchPane {
     private MapPack.Layer layer;
     private MapState state;
     private String query = "";
+    private AtlasSearch.Origin origin;
+    private boolean nearbyOrder;
     private List<AtlasSearch.Match> results = List.of();
     private AtlasSearch.Coordinates coordinates;
     private String coordinateLabel;
@@ -46,7 +49,7 @@ final class AtlasSearchPane {
         for (AtlasSearch.Filter choice : FILTERS) {
             filterActions.add(() -> {
                 filter = choice;
-                refresh(layer, state, query);
+                refresh(layer, state, query, origin);
                 focusSearch.run();
             });
         }
@@ -56,12 +59,14 @@ final class AtlasSearchPane {
         index = new AtlasSearch(pack);
     }
 
-    void refresh(MapPack.Layer layer, MapState state, String query) {
+    void refresh(MapPack.Layer layer, MapState state, String query, AtlasSearch.Origin origin) {
         this.layer = layer;
         this.state = state;
         this.query = query;
+        this.origin = origin;
+        nearbyOrder = index.usesNearbyOrder(query);
         coordinates = layer == null ? null : AtlasSearch.coordinates(query);
-        results = coordinates == null ? index.find(layer, state, query, filter) : List.of();
+        results = coordinates == null ? index.find(layer, state, query, filter, origin) : List.of();
         if (coordinates != null) {
             AtlasSearch.Coordinates target = coordinates;
             coordinateLabel = AtlasUi.location(target.x(), target.y(), target.z());
@@ -74,6 +79,23 @@ final class AtlasSearchPane {
         scroll = 0;
         renderedFrom = -1;
         visibleRows = List.of();
+    }
+
+    boolean usesNearbyOrder() {
+        return nearbyOrder;
+    }
+
+    void updateOrigin(AtlasSearch.Origin next) {
+        if (Objects.equals(origin, next)) {
+            return;
+        }
+        origin = next;
+        List<AtlasSearch.Match> nextResults = index.find(layer, state, query, filter, origin);
+        if (!results.equals(nextResults)) {
+            results = nextResults;
+            renderedFrom = -1;
+            visibleRows = List.of();
+        }
     }
 
     Rect bounds(AtlasLayout chrome, int width, int height) {

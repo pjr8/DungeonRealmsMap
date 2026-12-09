@@ -9,41 +9,6 @@ final class AtlasGeometry {
     private AtlasGeometry() {
     }
 
-    static MapState.Waypoint hitPin(MapPack.Layer layer, List<MapState.Waypoint> waypoints,
-                                    MapView view, double x, double y) {
-        for (int i = waypoints.size() - 1; i >= 0; i--) {
-            MapState.Waypoint pin = waypoints.get(i);
-            if (MapRenderer.iconHit(layer, pin.icon(), view.screenX(pin.x(), pin.z()),
-                    view.screenY(pin.x(), pin.z()), x, y)) {
-                return pin;
-            }
-        }
-        return null;
-    }
-
-    static MapPack.Feature hitFeature(MapPack.Layer layer, LayerIndex index, MapState state, MapView view,
-                                      double x, double y) {
-        MapPack.Point closest = null;
-        double distance = Double.POSITIVE_INFINITY;
-        for (MapPack.Point point : index.points(ShapeBounds.of(view.worldBounds(AtlasMarkers.MAX_MARKER_PADDING)))) {
-            if (!visible(point, layer, state, view)) {
-                continue;
-            }
-            double px = view.screenX(point.x(), point.z());
-            double py = view.screenY(point.x(), point.z());
-            double candidate = distanceSquared(px, py, x, y);
-            if (candidate < distance && MapRenderer.iconHit(layer, point.icon(), px, py, x, y)) {
-                distance = candidate;
-                closest = point;
-            }
-        }
-        if (closest != null) {
-            return closest;
-        }
-
-        return hitShape(layer, index, state, view, x, y, null, null);
-    }
-
     static MapPack.Feature hitShape(MapPack.Layer layer, LayerIndex index, MapState state, MapView view, double x, double y,
                                     String selectedId, String highlightedRouteId) {
         if (!view.contains(x, y)) {

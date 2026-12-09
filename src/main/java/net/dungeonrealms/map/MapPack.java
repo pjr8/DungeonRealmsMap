@@ -15,6 +15,8 @@ import java.util.regex.Pattern;
 /** Immutable catalogue of terrain, navigation features, and the worlds where they apply. */
 public final class MapPack {
     static final String BUNDLED_ID = "dungeonrealms";
+    static final String DUNGEON_ID = "@dungeon";
+    static final String DUNGEON_ATLAS_ID = "dungeon-atlas";
 
     private final String id;
     private final String name;
@@ -24,8 +26,14 @@ public final class MapPack {
     private final Map<String, Layer> mapsById;
     private final Map<String, List<Layer>> mapsByDimension;
     private final Assets assets;
+    private final MapPack assetOwner;
 
     MapPack(String id, String name, List<Host> servers, Set<String> saves, List<Layer> maps, Assets assets) {
+        this(id, name, servers, saves, maps, assets, null);
+    }
+
+    private MapPack(String id, String name, List<Host> servers, Set<String> saves, List<Layer> maps, Assets assets,
+                    MapPack assetOwner) {
         this.id = id;
         this.name = name;
         this.servers = List.copyOf(servers);
@@ -41,6 +49,7 @@ public final class MapPack {
         dimensions.replaceAll((dimension, layers) -> List.copyOf(layers));
         this.mapsByDimension = Map.copyOf(dimensions);
         this.assets = assets;
+        this.assetOwner = assetOwner == null ? this : assetOwner;
     }
 
     public String id() {
@@ -57,6 +66,50 @@ public final class MapPack {
 
     public Layer map(String id) {
         return id == null ? null : mapsById.get(id);
+    }
+
+    MapPack assetOwner() {
+        return assetOwner;
+    }
+
+    MapPack forDungeon(String dungeonId, String instance, String dimension) {
+        if (dungeonId == null) {
+            return null;
+        }
+        List<Layer> views = maps.stream()
+                .filter(layer -> layer.dungeonView != null && dungeonId.equals(layer.dungeonView.id())
+                        && !layer.dungeonView.archived())
+                .map(layer -> layer.forDungeon(instance, dimension)).toList();
+        return views.isEmpty() ? null
+                : new MapPack(DUNGEON_ID, "Live dungeon", List.of(), Set.of(), views, assets, assetOwner);
+    }
+
+    Layer dungeonFloor(int y) {
+        Layer defaultLayer = maps.getFirst();
+        for (Layer candidate : maps) {
+            DungeonView view = candidate.dungeonView;
+            if (view == null) {
+                continue;
+            }
+            if (view.contains(y)) {
+                return candidate;
+            }
+            if (view.defaultView()) {
+                defaultLayer = candidate;
+            }
+        }
+        return defaultLayer;
+    }
+
+    Layer layerAt(Layer preferred, double x, double z) {
+        if (preferred.dungeonView() == null && !preferred.bounds().contains(x, z)) {
+            for (Layer candidate : maps) {
+                if (candidate.bounds().contains(x, z)) {
+                    return candidate;
+                }
+            }
+        }
+        return preferred;
     }
 
     public Layer layer(String dimension) {
@@ -223,6 +276,14 @@ public final class MapPack {
     /** One north-up image placed in world coordinates. */
     public record Tile(String path, Bounds bounds, int width, int height) {}
 
+    /** A named view of a dungeon, with an optional elevation range for automatic selection. */
+    record DungeonView(String id, String view, String label, boolean defaultView, boolean archived,
+                       Integer minY, Integer maxY) {
+        boolean contains(int y) {
+            return minY != null && maxY != null && y >= minY && y < maxY;
+        }
+    }
+
     /** Visibility defaults and appearance for a group of map features. */
     public record Category(String id, String name, String icon, int color, double minZoom, boolean fullscreen,
                            boolean minimap, boolean defaultEnabled) {}
@@ -255,18 +316,32 @@ public final class MapPack {
         }
     }
 
+    enum HandInTrigger { HOPPER, PEDESTAL }
+
+    /** Accepted server item IDs and the block state that confirms a hand-in. */
+    record HandIn(Set<String> items, HandInTrigger trigger) {
+        HandIn {
+            items = Set.copyOf(items);
+        }
+    }
+
     /** A location with optional elevation, equipment drops, and a configurable selection action. */
     public record Point(String id, String name, String category, String icon, double x, Double y, double z,
                         String description, String action, String labelStyle, List<GearDrop> gear,
-                        List<String> otherLoot) implements Feature {
+                        List<String> otherLoot, HandIn handIn) implements Feature {
         public Point {
             gear = List.copyOf(gear);
             otherLoot = List.copyOf(otherLoot);
         }
 
         public Point(String id, String name, String category, String icon, double x, Double y, double z,
+                     String description, String action, String labelStyle, List<GearDrop> gear, List<String> otherLoot) {
+            this(id, name, category, icon, x, y, z, description, action, labelStyle, gear, otherLoot, null);
+        }
+
+        public Point(String id, String name, String category, String icon, double x, Double y, double z,
                      String description, String action, String labelStyle) {
-            this(id, name, category, icon, x, y, z, description, action, labelStyle, List.of(), List.of());
+            this(id, name, category, icon, x, y, z, description, action, labelStyle, List.of(), List.of(), null);
         }
 
         public Point(String id, String name, String category, String icon, double x, Double y, double z,
@@ -310,6 +385,7 @@ public final class MapPack {
         private final List<Region> regions;
         private final List<Route> routes;
         private final List<Label> labels;
+        private final DungeonView dungeonView;
         private final Map<String, Category> categoryIndex;
         private final Map<String, Icon> iconIndex;
         private final Map<String, Point> pointIndex;
@@ -318,8 +394,23 @@ public final class MapPack {
         Layer(String packId, String id, String name, String dimension, Set<String> dimensions, Bounds bounds,
               List<Tile> terrain, List<Category> categories, List<Icon> icons, List<Point> points,
               List<Region> regions, List<Route> routes, List<Label> labels) {
+            this(packId, id, name, dimension, dimensions, bounds, terrain, categories, icons, points, regions,
+                    routes, labels, null, packId + "/" + id);
+        }
+
+        Layer(String packId, String id, String name, String dimension, Set<String> dimensions, Bounds bounds,
+              List<Tile> terrain, List<Category> categories, List<Icon> icons, List<Point> points,
+              List<Region> regions, List<Route> routes, List<Label> labels, DungeonView dungeonView) {
+            this(packId, id, name, dimension, dimensions, bounds, terrain, categories, icons, points, regions,
+                    routes, labels, dungeonView, packId + "/" + (dungeonView == null ? id : dungeonView.id()));
+        }
+
+        private Layer(String packId, String id, String name, String dimension, Set<String> dimensions, Bounds bounds,
+                      List<Tile> terrain, List<Category> categories, List<Icon> icons, List<Point> points,
+                      List<Region> regions, List<Route> routes, List<Label> labels, DungeonView dungeonView,
+                      String preferenceKey) {
             this.packId = packId;
-            this.preferenceKey = packId + "/" + id;
+            this.preferenceKey = preferenceKey;
             this.id = id;
             this.name = name;
             this.dimension = dimension;
@@ -332,6 +423,7 @@ public final class MapPack {
             this.regions = List.copyOf(regions);
             this.routes = List.copyOf(routes);
             this.labels = List.copyOf(labels);
+            this.dungeonView = dungeonView;
             this.categoryIndex = index(categories, Category::id);
             this.iconIndex = index(icons, Icon::id);
             this.pointIndex = index(points, Point::id);
@@ -340,6 +432,23 @@ public final class MapPack {
 
         String preferenceKey() {
             return preferenceKey;
+        }
+
+        DungeonView dungeonView() {
+            return dungeonView;
+        }
+
+        private Layer forDungeon(String instance, String dimension) {
+            return new Layer(DUNGEON_ID, id, name, dimension, Set.of(dimension), bounds, terrain, categories,
+                    icons, points, regions, routes, labels, dungeonView, DUNGEON_ID + "/" + instance);
+        }
+
+        boolean isDungeonInstance() {
+            return DUNGEON_ID.equals(packId);
+        }
+
+        boolean isPublicTerritoryCategory(String category) {
+            return BUNDLED_ID.equals(packId) && "territory".equals(category);
         }
 
         Point point(String id) {

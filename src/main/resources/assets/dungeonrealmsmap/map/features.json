@@ -122,9 +122,9 @@
       "category": "dungeon_entrances",
       "mapId": "mainland",
       "description": "Dungeon entrance",
-      "x": -977,
-      "y": 62,
-      "z": 742,
+      "x": -977.5,
+      "y": 60,
+      "z": 740.5,
       "action": "setWaypoint"
     },
     {
@@ -133,8 +133,8 @@
       "category": "dungeon_entrances",
       "mapId": "mainland",
       "description": "Dungeon entrance",
-      "x": -1076,
-      "y": 72,
+      "x": -1076.5,
+      "y": 69,
       "z": 1001.5,
       "action": "setWaypoint"
     },
@@ -145,7 +145,7 @@
       "mapId": "mainland",
       "description": "Dungeon entrance",
       "x": -817.5,
-      "y": 59,
+      "y": 56,
       "z": 1400.5,
       "action": "setWaypoint"
     },
@@ -155,9 +155,9 @@
       "category": "dungeon_entrances",
       "mapId": "mainland",
       "description": "Dungeon entrance",
-      "x": -281.5,
-      "y": 28,
-      "z": -478,
+      "x": -300.5,
+      "y": -22,
+      "z": -475.5,
       "action": "setWaypoint"
     },
     {
@@ -166,9 +166,9 @@
       "category": "dungeon_entrances",
       "mapId": "mainland",
       "description": "Dungeon entrance",
-      "x": 938.5,
-      "y": 42,
-      "z": 1054.5,
+      "x": 939.5,
+      "y": 37,
+      "z": 1059.5,
       "action": "setWaypoint"
     },
     {
@@ -554,7 +554,7 @@
       "mapId": "mainland",
       "description": "Named elite site",
       "x": -915.0,
-      "y": 60.0,
+      "y": 59.0,
       "z": 939.0,
       "gear": [
         {
@@ -1213,9 +1213,9 @@
       "category": "elite",
       "mapId": "mainland",
       "description": "Named elite site",
-      "x": 849.0,
-      "y": 62.0625,
-      "z": 1313.0,
+      "x": 849.5,
+      "y": 62.0,
+      "z": 1322.5,
       "gear": [
         {
           "name": "Full Helmet of the Damned",
@@ -1506,7 +1506,7 @@
       "mapId": "mainland",
       "description": "Named elite site",
       "x": -981.5,
-      "y": 106.75,
+      "y": 106.0,
       "z": -842.5,
       "gear": [
         {
@@ -9328,6 +9328,6 @@
   ],
   "publicSource": {
     "url": "https://www.dungeonrealms.net/map/",
-    "release": "7d57d9f284ca36e9caabbbaf46d9855b81c1f9acc8fe261607b02d089335ae65"
+    "release": "32fa7cc1797271c30503b2abe38d0f09373dee6089f820fcebc8410399e13e72"
   }
 }

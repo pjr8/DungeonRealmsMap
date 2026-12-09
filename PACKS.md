@@ -53,6 +53,12 @@ maximum. Each tile gives its world rectangle and actual PNG size in pixels. The 
 size. Terrain PNGs can be up to 2048 × 2048 pixels. A layer can add a dimensions array of alias keys and several layers
 can share a dimension. Empty tile arrays are useful for feature-only layers.
 
+The local dungeon atlas uses the pack ID `dungeon-atlas`. Add a `dungeon` object to each terrain layer with the
+template `id`, a distinct `view` ID, and a display `label`. Set `default` on exactly one view per template. All views
+of a template share its name, dimension, and X/Z bounds. Optional `minY` and `maxY` select that view automatically
+for player elevations in the inclusive-minimum, exclusive-maximum range. Specify both limits and keep the ranges
+disjoint. An `archived` template appears in the picker and is available for browsing. See [Terrain export](tools/TERRAIN.md).
+
 ### `features.json`
 
 ```json

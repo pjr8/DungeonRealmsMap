@@ -69,8 +69,12 @@ final class AtlasViewport {
     }
 
     void fit(boolean animate) {
-        if (worldBounds != null) {
-            focus(worldBounds.centerX(), worldBounds.centerZ(), fitZoom(), animate);
+        fit(worldBounds, animate);
+    }
+
+    void fit(MapPack.Bounds bounds, boolean animate) {
+        if (bounds != null) {
+            focus(bounds.centerX(), bounds.centerZ(), fitZoom(bounds), animate);
         }
     }
 
@@ -79,8 +83,12 @@ final class AtlasViewport {
     }
 
     private double fitZoom() {
-        return Math.min(Math.max(1.0, right - left - 18.0) / worldBounds.width(),
-                Math.max(1.0, bottom - top - 18.0) / worldBounds.height());
+        return fitZoom(worldBounds);
+    }
+
+    private double fitZoom(MapPack.Bounds bounds) {
+        return Math.min(Math.max(1.0, right - left - 18.0) / bounds.width(),
+                Math.max(1.0, bottom - top - 18.0) / bounds.height());
     }
 
     void focus(double x, double z, double scale, boolean animate) {
@@ -99,6 +107,14 @@ final class AtlasViewport {
         double offsetX = (left + (right - left) / 2.0 - screenX) / nextZoom;
         double offsetZ = (top + (bottom - top) / 2.0 - screenY) / nextZoom;
         focus(x + offsetX, z + offsetZ, nextZoom, true);
+    }
+
+    /** Keeps the camera on the rendered player position without changing its zoom. */
+    void follow(double x, double z) {
+        if (worldBounds != null && !dragging) {
+            centerX = targetX = x;
+            centerZ = targetZ = z;
+        }
     }
 
     void advance() {
@@ -155,7 +171,7 @@ final class AtlasViewport {
         targetZoom = zoom;
     }
 
-    void drag(double x, double y) {
+    boolean drag(double x, double y) {
         double dx = x - dragOriginX;
         double dy = y - dragOriginY;
         if (moved || dx * dx + dy * dy >= DRAG_THRESHOLD_SQUARED) {
@@ -163,6 +179,7 @@ final class AtlasViewport {
             centerX = targetX = dragStartX - dx / zoom;
             centerZ = targetZ = dragStartZ - dy / zoom;
         }
+        return moved;
     }
 
     boolean finishDrag(double x, double y) {

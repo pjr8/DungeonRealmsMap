@@ -10,25 +10,34 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.dungeonrealms.map.AtlasLayout.Rect;
 import net.dungeonrealms.map.AtlasTheme.Icon;
 
-/** Supplies and renders the list-based world, filter, waypoint, and settings drawers. */
+/** Supplies and renders the world, floor, filter, waypoint, and settings drawers. */
 final class AtlasMenus {
     static final int ROW_HEIGHT = 19;
     private final MapController controller;
     private final AtlasUi ui;
     private final BiConsumer<MapPack, MapPack.Layer> selectWorld;
+    private final Consumer<MapPack.Layer> selectDungeonView;
+    private final Runnable followDungeonFloor;
     private final Consumer<MapState.Waypoint> selectPin;
     private final Runnable newPin;
+    private final Runnable editRouteColor;
     private Drawer cachedDrawer;
     private MapPack.Layer cachedLayer;
+    private MapPack cachedLivePack;
+    private WorldRoute.Status cachedRouteStatus;
     private List<Row> cachedRows;
 
     AtlasMenus(MapController controller, AtlasUi ui, BiConsumer<MapPack, MapPack.Layer> selectWorld,
-               Consumer<MapState.Waypoint> selectPin, Runnable newPin) {
+               Consumer<MapPack.Layer> selectDungeonView, Runnable followDungeonFloor,
+               Consumer<MapState.Waypoint> selectPin, Runnable newPin, Runnable editRouteColor) {
         this.controller = controller;
         this.ui = ui;
         this.selectWorld = selectWorld;
+        this.selectDungeonView = selectDungeonView;
+        this.followDungeonFloor = followDungeonFloor;
         this.selectPin = selectPin;
         this.newPin = newPin;
+        this.editRouteColor = editRouteColor;
     }
 
     void invalidate() {
@@ -45,13 +54,20 @@ final class AtlasMenus {
     }
 
     private List<Row> rows(Drawer drawer, MapPack.Layer layer) {
-        if (cachedRows == null || cachedDrawer != drawer || cachedLayer != layer) {
+        WorldRoute.Status routeStatus = drawer == Drawer.PINS && layer != null
+                ? controller.navigationStatus(layer) : WorldRoute.Status.INACTIVE;
+        MapPack livePack = drawer == Drawer.WORLDS || drawer == Drawer.FLOORS ? controller.livePack() : null;
+        if (cachedRows == null || cachedDrawer != drawer || cachedLayer != layer || cachedRouteStatus != routeStatus
+                || cachedLivePack != livePack) {
             cachedDrawer = drawer;
             cachedLayer = layer;
+            cachedRouteStatus = routeStatus;
+            cachedLivePack = livePack;
             cachedRows = switch (drawer) {
                 case WORLDS -> worldRows(layer);
+                case FLOORS -> floorRows(layer);
                 case FILTERS -> filterRows(layer);
-                case PINS -> pinRows(layer);
+                case PINS -> pinRows(layer, routeStatus);
                 case SETTINGS -> settingsRows();
                 default -> List.of();
             };
@@ -63,16 +79,56 @@ final class AtlasMenus {
         List<Row> rows = new ArrayList<>();
         List<MapPack> packs = controller.packs();
         for (MapPack available : packs) {
+            if (MapPack.DUNGEON_ID.equals(available.id())) {
+                MapPack.Layer live = controller.liveLayer();
+                if (available == controller.livePack() && live != null) {
+                    boolean current = layer != null && layer.isDungeonInstance();
+                    rows.add(new Row("Resume live dungeon", current ? "Current" : "", Icon.TARGET, AtlasTheme.GOLD,
+                            current, false, () -> selectWorld.accept(available, live)));
+                }
+                continue;
+            }
             if (packs.size() > 1) {
                 rows.add(Row.heading(available.name()));
             }
             for (MapPack.Layer map : available.maps()) {
-                boolean current = map == layer;
-                rows.add(new Row(map.name(), current ? "Current" : "", Icon.MAP, AtlasTheme.GOLD, current, false,
+                MapPack.DungeonView view = map.dungeonView();
+                if (view != null && !view.defaultView()) {
+                    continue;
+                }
+                boolean current = map == layer || sameDungeon(map, layer);
+                String badge = current ? "Current" : view != null && view.archived() ? "Archived" : "";
+                rows.add(new Row(map.name(), badge, Icon.MAP, AtlasTheme.GOLD, current, false,
                         () -> selectWorld.accept(available, map)));
             }
         }
         return rows.isEmpty() ? List.of(Row.heading("No maps loaded")) : rows;
+    }
+
+    private List<Row> floorRows(MapPack.Layer layer) {
+        if (layer == null || layer.dungeonView() == null || controller.pack() == null) {
+            return List.of(Row.heading("No dungeon floors"));
+        }
+        List<Row> rows = new ArrayList<>();
+        boolean automatic = controller.followingDungeonFloor();
+        if (layer.isDungeonInstance() && controller.pack() == controller.livePack()) {
+            rows.add(new Row("Auto (player floor)", "", Icon.TARGET, AtlasTheme.GOLD, automatic, false,
+                    followDungeonFloor));
+        }
+        for (MapPack.Layer floor : controller.pack().maps()) {
+            if (sameDungeon(floor, layer)) {
+                boolean selected = floor == layer;
+                String badge = selected && automatic ? "Shown" : "";
+                rows.add(new Row(floor.dungeonView().label(), badge, Icon.LAYERS, AtlasTheme.GOLD,
+                        selected && !automatic, false, () -> selectDungeonView.accept(floor)));
+            }
+        }
+        return rows;
+    }
+
+    private static boolean sameDungeon(MapPack.Layer first, MapPack.Layer second) {
+        return second != null && first.packId().equals(second.packId()) && first.dungeonView() != null
+                && second.dungeonView() != null && first.dungeonView().id().equals(second.dungeonView().id());
     }
 
     private List<Row> filterRows(MapPack.Layer layer) {
@@ -93,7 +149,7 @@ final class AtlasMenus {
         return rows.isEmpty() ? List.of(Row.heading("This map has no filters")) : rows;
     }
 
-    private List<Row> pinRows(MapPack.Layer layer) {
+    private List<Row> pinRows(MapPack.Layer layer, WorldRoute.Status routeStatus) {
         if (layer == null) {
             return List.of(Row.heading("No map loaded"));
         }
@@ -102,22 +158,44 @@ final class AtlasMenus {
         rows.add(new Row("New waypoint", "", Icon.PLUS, AtlasTheme.GOLD, false, true, newPin));
         MapState.Waypoint active = state.activeWaypoint(layer);
         if (active != null) {
-            rows.add(new Row("Stop navigation", "", Icon.TARGET, AtlasTheme.CYAN, false, false,
-                    () -> state.clearActive(layer)));
+            if (MapState.isTemporary(active.id())) {
+                rows.add(new Row(active.name(), "Tracking", Icon.TARGET, AtlasTheme.CYAN, true, false,
+                        () -> selectPin.accept(active)));
+                rows.add(new Row("Clear temporary waypoint", "", Icon.CLOSE, AtlasTheme.CYAN, false, false,
+                        () -> state.clearActive(layer)));
+            } else {
+                rows.add(new Row("Stop navigation", "", Icon.TARGET, AtlasTheme.CYAN, false, false,
+                        () -> state.clearActive(layer)));
+            }
+            String routeMessage = switch (routeStatus) {
+                case PENDING -> "Calculating route...";
+                case READY -> "World path ready";
+                case PARTIAL -> "Path covers nearby terrain";
+                case NO_ROUTE -> "No path through loaded terrain";
+                case INACTIVE -> "";
+            };
+            if (!routeMessage.isEmpty()) {
+                rows.add(Row.heading(routeMessage));
+            }
         }
         if (controller.highlightedRoute() != null) {
             rows.add(new Row("Stop tracking route", "", Icon.ROUTE, AtlasTheme.CYAN, false, false,
                     () -> controller.setHighlightedRoute(null)));
         }
         List<MapState.Waypoint> waypoints = state.waypoints(layer);
-        if (waypoints.isEmpty()) {
-            rows.add(Row.heading("No saved waypoints"));
-        }
+        int saved = 0;
         for (int index = waypoints.size() - 1; index >= 0; index--) {
             MapState.Waypoint pin = waypoints.get(index);
+            if (MapState.isTemporary(pin.id())) {
+                continue;
+            }
+            saved++;
             boolean isActive = active != null && active.id().equals(pin.id());
             rows.add(new Row(pin.name(), isActive ? "Tracking" : "", null, pin.color(), isActive, false,
                     () -> selectPin.accept(pin), pin.icon()));
+        }
+        if (saved == 0) {
+            rows.add(Row.heading("No saved waypoints"));
         }
         return rows;
     }
@@ -129,6 +207,14 @@ final class AtlasMenus {
                 setting("Minimap", state.minimap(), () -> state.setMinimap(!state.minimap())),
                 setting("Heading up", state.rotate(), () -> state.setRotate(!state.rotate())),
                 setting("Waypoint beacon", state.showBeacon(), () -> state.setShowBeacon(!state.showBeacon())),
+                setting("World path", state.routeVisible(), () -> state.setRouteVisible(!state.routeVisible())),
+                new Row("Route color", RouteColorScreen.hex(state.routeColor()), null, 0, false, false,
+                        editRouteColor),
+                new Row("Route opacity", state.routeOpacity() + "%", null, 0, false, false,
+                        () -> state.setRouteOpacity(state.routeOpacity() >= 100 ? 10
+                                : (state.routeOpacity() / 10 + 1) * 10)),
+                new Row("Route width", state.routeWidth() + " px", null, 0, false, false,
+                        () -> state.setRouteWidth(state.routeWidth() >= 6 ? 1 : state.routeWidth() + 1)),
                 new Row("Minimap size", state.hudSize().label(), null, 0, false, false,
                         () -> state.setHudSize(state.hudSize().next())),
                 new Row("HUD corner", cornerLabel(state.hudPosition()), null, 0, false, false,
@@ -220,7 +306,8 @@ final class AtlasMenus {
     }
 
     enum Drawer {
-        CLOSED(""), WORLDS("Worlds"), FILTERS("Map filters"), PINS("Waypoints"), SETTINGS("Map settings"),
+        CLOSED(""), WORLDS("Worlds"), FLOORS("Dungeon floors"), FILTERS("Map filters"), PINS("Waypoints"),
+        SETTINGS("Map settings"),
         DETAIL("Destination");
 
         final String label;

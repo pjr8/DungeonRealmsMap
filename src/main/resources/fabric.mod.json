@@ -8,6 +8,7 @@
   "entrypoints": {
     "client": ["net.dungeonrealms.map.DungeonRealmsMapClient"]
   },
+  "mixins": ["dungeonrealmsmap.mixins.json"],
   "depends": {
     "fabricloader": ">=${loaderVersion}",
     "fabric-api": ">=${fabricApiVersion}",

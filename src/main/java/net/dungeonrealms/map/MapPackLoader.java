@@ -35,6 +35,8 @@ public final class MapPackLoader {
     private static final Gson GSON = new GsonBuilder().setStrictness(Strictness.STRICT).create();
     private static final String RESOURCES = "/assets/dungeonrealmsmap/map/";
     private static final String MANIFEST = "pack.json";
+    private static final String SERVICES = "services.json";
+    private static final String MERCHANT_SERVICES = "Buy or upgrade mounts, buy profession tools, and trade scrap or ore.";
     private static final int ASSET_LIMIT = 16 * 1024 * 1024;
     private static final int JSON_LIMIT = 8 * 1024 * 1024;
     private static final int WORLD_LIMIT = 30_000_000;
@@ -65,7 +67,7 @@ public final class MapPackLoader {
             return asset;
         };
         try {
-            MapPack pack = readPack(bundled, bundled);
+            MapPack pack = readPack(bundled, bundled, true);
             if (!MapPack.BUNDLED_ID.equals(pack.id())) {
                 throw new IllegalArgumentException("Unexpected bundled map pack ID");
             }
@@ -86,12 +88,13 @@ public final class MapPackLoader {
                     if (Files.isDirectory(entry) && Files.exists(entry.resolve(MANIFEST))) {
                         Path root = entry.toRealPath();
                         MapPack.Assets directory = path -> openDirectory(root, path);
-                        addPack(readPack(directory, directory), packs, ids);
+                        addPack(readPack(directory, directory, false), packs, ids);
                     } else if (Files.isRegularFile(entry) && entry.getFileName().toString()
                             .toLowerCase(Locale.ROOT).endsWith(".zip")) {
                         Path file = entry.toRealPath();
                         try (ZipFile zip = new ZipFile(file.toFile(), StandardCharsets.UTF_8)) {
-                            addPack(readPack(path -> openZipEntry(zip, path), path -> openZip(file, path)), packs, ids);
+                            addPack(readPack(path -> openZipEntry(zip, path), path -> openZip(file, path), false),
+                                    packs, ids);
                         }
                     }
                 } catch (IOException | IllegalArgumentException invalid) {
@@ -111,7 +114,7 @@ public final class MapPackLoader {
         packs.add(pack);
     }
 
-    private static MapPack readPack(MapPack.Assets reader, MapPack.Assets runtime) throws IOException {
+    private static MapPack readPack(MapPack.Assets reader, MapPack.Assets runtime, boolean bundled) throws IOException {
         JsonObject manifest = readJson(reader, MANIFEST);
         if (integer(manifest, "schemaVersion", 0, 1) != 1) {
             throw new IllegalArgumentException("Unsupported map pack schema");
@@ -129,6 +132,9 @@ public final class MapPackLoader {
 
         JsonObject terrain = readJson(reader, text(manifest, "terrain", "terrain.json", 300));
         JsonObject features = readJson(reader, text(manifest, "features", "features.json", 300));
+        if (bundled && MapPack.BUNDLED_ID.equals(packId)) {
+            applyBundledServices(features, readJson(reader, SERVICES));
+        }
         List<JsonObject> maps = objects(terrain, "maps", 128);
         if (maps.isEmpty()) {
             throw new IllegalArgumentException("At least one map layer is required");
@@ -144,7 +150,7 @@ public final class MapPackLoader {
         List<MapPack.Icon> icons = readIcons(features, reader);
         Map<String, MapPack.Category> categories = readCategories(features);
         String primaryMap = id(maps.getFirst(), "id");
-        readFeatures(features, primaryMap, content, categories);
+        readFeatures(features, primaryMap, content, categories, MapPack.DUNGEON_ATLAS_ID.equals(packId));
         readLabels(features, primaryMap, content);
 
         List<MapPack.Layer> layers = new ArrayList<>();
@@ -158,12 +164,137 @@ public final class MapPackLoader {
             }
             MapPack.Bounds bounds = bounds(object(map.get("bounds"), "bounds"));
             List<MapPack.Tile> tiles = readTiles(map, bounds, reader);
+            MapPack.DungeonView view = readDungeonView(packId, map);
+            if (view != null && tiles.isEmpty()) {
+                throw new IllegalArgumentException("A dungeon view needs terrain tiles");
+            }
             FeatureContent layerContent = content.get(mapId);
             layers.add(new MapPack.Layer(packId, mapId, name(map, mapId, 100), dimension, dimensions,
                     bounds, tiles, List.copyOf(categories.values()), icons,
-                    layerContent.points, layerContent.regions, layerContent.routes, layerContent.labels));
+                    layerContent.points, layerContent.regions, layerContent.routes, layerContent.labels, view));
         }
+        validateDungeonViews(packId, layers);
         return new MapPack(packId, name, servers, saves, layers, runtime);
+    }
+
+    private static MapPack.DungeonView readDungeonView(String packId, JsonObject map) {
+        if (!has(map, "dungeon")) {
+            return null;
+        }
+        if (!MapPack.DUNGEON_ATLAS_ID.equals(packId)) {
+            throw new IllegalArgumentException("Dungeon views belong in the dungeon atlas pack");
+        }
+        JsonObject view = object(map.get("dungeon"), "dungeon view");
+        String label = text(view, "label", null, 80).strip();
+        boolean altitude = has(view, "minY");
+        if (label.isEmpty() || altitude != has(view, "maxY")) {
+            throw new IllegalArgumentException("A dungeon view needs a label and either both elevation limits or neither");
+        }
+        Integer minY = altitude ? integer(view, "minY", -2032, 2032) : null;
+        Integer maxY = altitude ? integer(view, "maxY", -2032, 2032) : null;
+        if (altitude && minY >= maxY) {
+            throw new IllegalArgumentException("Dungeon elevation range is empty");
+        }
+        return new MapPack.DungeonView(id(view, "id"), id(view, "view"), label,
+                bool(view, "default", false), bool(view, "archived", false), minY, maxY);
+    }
+
+    private static void validateDungeonViews(String packId, List<MapPack.Layer> layers) {
+        if (!MapPack.DUNGEON_ATLAS_ID.equals(packId)) {
+            return;
+        }
+        Map<String, List<MapPack.Layer>> dungeons = new HashMap<>();
+        for (MapPack.Layer layer : layers) {
+            MapPack.DungeonView view = layer.dungeonView();
+            if (view == null) {
+                throw new IllegalArgumentException("The dungeon atlas needs labelled views");
+            }
+            dungeons.computeIfAbsent(view.id(), key -> new ArrayList<>()).add(layer);
+        }
+        for (List<MapPack.Layer> views : dungeons.values()) {
+            MapPack.Layer first = views.getFirst();
+            Set<String> viewIds = new HashSet<>();
+            int defaults = 0;
+            for (int i = 0; i < views.size(); i++) {
+                MapPack.Layer layer = views.get(i);
+                MapPack.DungeonView view = layer.dungeonView();
+                if (!viewIds.add(view.view()) || !layer.bounds().equals(first.bounds())
+                        || !layer.dimension().equals(first.dimension()) || !layer.name().equals(first.name())
+                        || view.archived() != first.dungeonView().archived()) {
+                    throw new IllegalArgumentException("Inconsistent dungeon views for " + view.id());
+                }
+                if (view.defaultView()) {
+                    defaults++;
+                }
+                for (int j = 0; view.minY() != null && j < i; j++) {
+                    MapPack.DungeonView previous = views.get(j).dungeonView();
+                    if (previous.minY() != null && view.minY() < previous.maxY() && previous.minY() < view.maxY()) {
+                        throw new IllegalArgumentException("Overlapping dungeon elevation ranges for " + view.id());
+                    }
+                }
+            }
+            if (defaults != 1) {
+                throw new IllegalArgumentException("Exactly one default view is required for " + first.dungeonView().id());
+            }
+        }
+    }
+
+    private static void applyBundledServices(JsonObject features, JsonObject services) {
+        Set<String> bankMarkers = markerIds(services, "bankMarkers");
+        Set<String> retiredPoints = markerIds(services, "retiredPoints");
+        String suffix = " · Merchant";
+        JsonArray points = new JsonArray();
+        for (JsonElement item : array(features, "points", 30000)) {
+            JsonObject point = object(item, "point");
+            String featureId = id(point, "id");
+            boolean market = "markets".equals(id(point, "category"));
+            if (retiredPoints.remove(featureId)) {
+                if (!market || bankMarkers.contains(featureId)) {
+                    throw new IllegalArgumentException("Expected a retired market point: " + featureId);
+                }
+                continue;
+            }
+            if (market) {
+                String name = name(point, null, 150);
+                if (bankMarkers.remove(featureId)) {
+                    if (!name.endsWith(" Bank" + suffix)) {
+                        throw new IllegalArgumentException("Expected a published bank marker: " + featureId);
+                    }
+                    // Keep the original ID so saved waypoints and favorites still refer to this location.
+                    point.addProperty("name", name.substring(0, name.length() - suffix.length()));
+                    point.addProperty("category", "banks");
+                    point.addProperty("icon", "bank");
+                    point.addProperty("description", "Bank access and Merchant services. " + MERCHANT_SERVICES);
+                } else if (name.endsWith(suffix)) {
+                    String description = name.equals("Avalon Stronghold" + suffix)
+                            ? "For the guild that owns the stronghold. " + MERCHANT_SERVICES : MERCHANT_SERVICES;
+                    point.addProperty("description", description);
+                }
+            }
+            points.add(point);
+        }
+        if (!bankMarkers.isEmpty()) {
+            throw new IllegalArgumentException("Unknown published bank markers: " + bankMarkers);
+        }
+        if (!retiredPoints.isEmpty()) {
+            throw new IllegalArgumentException("Unknown retired points: " + retiredPoints);
+        }
+        points.addAll(array(services, "points", 128));
+        features.add("points", points);
+        JsonArray categories = array(features, "categories", 256);
+        categories.addAll(array(services, "categories", 256));
+        features.add("categories", categories);
+    }
+
+    private static Set<String> markerIds(JsonObject services, String key) {
+        Set<String> ids = new HashSet<>();
+        for (JsonElement entry : array(services, key, 128)) {
+            String marker = string(entry, "marker ID", 128);
+            if (!ids.add(marker)) {
+                throw new IllegalArgumentException("Duplicate marker in " + key + ": " + marker);
+            }
+        }
+        return ids;
     }
 
     private static List<MapPack.Tile> readTiles(JsonObject layer, MapPack.Bounds bounds, MapPack.Assets reader)
@@ -220,12 +351,14 @@ public final class MapPackLoader {
     }
 
     private static void readFeatures(JsonObject data, String defaultMap, Map<String, FeatureContent> content,
-                                     Map<String, MapPack.Category> categories) {
+                                     Map<String, MapPack.Category> categories, boolean dungeonAtlas) {
         for (JsonObject item : objects(data, "points", 30000)) {
             FeatureHeader header = readFeature(item, defaultMap, content, categories, "setWaypoint");
+            Double y = optionalY(item);
             header.content.points.add(new MapPack.Point(header.id, header.name, header.category.id(), header.icon,
-                    coordinate(item, "x"), optionalY(item), coordinate(item, "z"), header.description, header.action,
-                    text(item, "labelStyle", "", 32), readGear(item), readLootLines(item, "otherLoot", 40, 160)));
+                    coordinate(item, "x"), y, coordinate(item, "z"), header.description, header.action,
+                    text(item, "labelStyle", "", 32), readGear(item), readLootLines(item, "otherLoot", 40, 160),
+                    dungeonAtlas ? readHandIn(item, y) : null));
         }
         for (JsonObject item : objects(data, "regions", 5000)) {
             FeatureHeader header = readFeature(item, defaultMap, content, categories, "openDetails");
@@ -241,6 +374,29 @@ public final class MapPackLoader {
             header.content.routes.add(new MapPack.Route(header.id, header.name, header.category.id(), header.icon,
                     vertices(item, 2), header.description, header.action, color(item, header.category.color())));
         }
+    }
+
+    private static MapPack.HandIn readHandIn(JsonObject point, Double y) {
+        if (!has(point, "handIn")) {
+            return null;
+        }
+        JsonObject data = object(point.get("handIn"), "hand-in objective");
+        MapPack.HandInTrigger trigger = switch (text(data, "trigger", null, 16)) {
+            case "hopper" -> MapPack.HandInTrigger.HOPPER;
+            case "pedestal" -> MapPack.HandInTrigger.PEDESTAL;
+            default -> throw new IllegalArgumentException("Invalid hand-in trigger");
+        };
+        Set<String> items = new HashSet<>();
+        for (JsonElement entry : array(data, "items", 12)) {
+            String name = string(entry, "hand-in item", 128);
+            if (!ID.matcher(name).matches() || !items.add(name)) {
+                throw new IllegalArgumentException("Invalid or repeated hand-in item");
+            }
+        }
+        if (items.isEmpty() || y == null || y != Math.rint(y)) {
+            throw new IllegalArgumentException("Hand-ins need accepted items and an exact block Y");
+        }
+        return new MapPack.HandIn(items, trigger);
     }
 
     private static List<MapPack.GearDrop> readGear(JsonObject point) {

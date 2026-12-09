@@ -28,6 +28,10 @@ class PublicAtlasImportTest(unittest.TestCase):
                     layer = category["id"]
                     rows = json.loads(archive.read(f"{manifest['dataPath']}/{category['file']}"))
                     for x, y, z, name, _, geometry, _, _, *equipment in rows:
+                        if map_id == "mainland" and layer == "dungeon_entrances":
+                            source, approach = importer.DUNGEON_ENTRANCE_APPROACHES[name]
+                            self.assertEqual((x, y, z), source)
+                            x, y, z = approach
                         key = (map_id, layer, name, x, y, z)
                         if geometry:
                             expected_areas[key + (tuple((vx, vz) for vx, _, vz in geometry),)] += 1

@@ -15,6 +15,7 @@ import static net.dungeonrealms.smoke.AtlasTestUi.inputSearch;
 import static net.dungeonrealms.smoke.AtlasTestUi.list;
 import static net.dungeonrealms.smoke.AtlasTestUi.move;
 import static net.dungeonrealms.smoke.AtlasTestUi.openAtlas;
+import static net.dungeonrealms.smoke.AtlasTestUi.requireAction;
 import static net.dungeonrealms.smoke.AtlasTestUi.screenMatches;
 import static net.dungeonrealms.smoke.AtlasTestUi.search;
 import static net.dungeonrealms.smoke.AtlasTestUi.setGui;
@@ -43,6 +44,9 @@ public final class MapVerification implements FabricClientGameTest {
         try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(settings -> {
             settings.setName("DungeonRealms");
             settings.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
+            if (!Boolean.getBoolean("drmap.smoke.baseline")) {
+                DungeonMapChecks.configureWorld(settings);
+            }
         }).create()) {
             world.getServer().runCommand("gamerule minecraft:send_command_feedback false");
             world.getServer().runCommand("time set noon");
@@ -54,6 +58,8 @@ public final class MapVerification implements FabricClientGameTest {
                 context.takeScreenshot("baseline-atlas");
                 return;
             }
+            DungeonMapChecks.verify(context, world);
+            AtlasMovementChecks.verify(context, world);
             verifyAtlas(context, world);
         } catch (Exception exception) {
             throw new RuntimeException(exception);
@@ -86,6 +92,7 @@ public final class MapVerification implements FabricClientGameTest {
         Object controller = field(screen, "controller");
         Object state = call(controller, "state");
         check(call(layer, "id").equals("mainland"), "Atlas opens on Andalucia");
+        EntranceWaypointChecks.verify(controller, layer);
         check(list(layer, "points").size() >= 70 && list(layer, "regions").size() >= 84,
                 "Bundled point and region data present");
         check(!list(layer, "terrain").isEmpty(), "Bundled multilayer terrain present");
@@ -114,6 +121,10 @@ public final class MapVerification implements FabricClientGameTest {
         clickAction(context, screen, "Fit map");
         context.waitTicks(18);
         context.takeScreenshot("mainland-atlas-fit");
+        TerritoryChecks.verifyMainland(context, screen, controller, layer, state);
+        ServiceMarkerChecks.verify(context, screen, controller, layer, state);
+        NearbyServiceSearchChecks.verify(context, world, screen, controller);
+        MarkerOverlapChecks.verify(context, screen, controller, layer, state);
         clickAction(context, screen, "Locate player");
         context.waitFor(client -> {
             Object centered = call(field(screen, "canvas"), "view");
@@ -161,6 +172,14 @@ public final class MapVerification implements FabricClientGameTest {
         EliteLootChecks.verifyEliteLoot(context, screen);
         verifyCaptionStreaks(context, screen, controller);
 
+        search(context, screen, "infernal abyss", "The Infernal Abyss", false);
+        clickAction(context, screen, "Navigate", "Navigate to", "Go");
+        Object abyss = call(state, "activeWaypoint", layer);
+        check(abyss != null && Double.valueOf(-300.5).equals(call(abyss, "x"))
+                        && Integer.valueOf(-22).equals(call(abyss, "y"))
+                        && Double.valueOf(-475.5).equals(call(abyss, "z")),
+                "Navigating to the Infernal Abyss targets the underground portal approach");
+
         search(context, screen, "bandit trove", DUNGEON, true);
         Object feature = field(screen, "selectedFeature");
         String featureId = (String) call(feature, "id");
@@ -174,6 +193,10 @@ public final class MapVerification implements FabricClientGameTest {
         check(waypoint != null && call(waypoint, "name").equals(DUNGEON), "Detail action activates navigation");
         closeAtlas(context, screen);
         context.takeScreenshot("mainland-navigation");
+        AtlasNavigationChecks.verifyTemporaryAndRoute(context, world, layer, controller, state, waypoint);
+        DeathWaypointChecks.verify(context, world, layer, controller, state, waypoint);
+        ChatCoordinateChecks.verify(context, world, controller, state, layer, waypoint);
+        EliteHudChecks.verify(context, world, state);
 
         setGui(context, 1280, 720, 4);
         check(context.computeOnClient(client -> client.getWindow().getGuiScale()) == 4, "Effective GUI scale 4");
@@ -236,6 +259,7 @@ public final class MapVerification implements FabricClientGameTest {
                 && (double) call(destination, "x") == -1295 && (double) call(destination, "z") == -3371
                 && (int) call(destination, "y") == 78, "Labeled coordinate search resolves across map layers");
         context.takeScreenshot("atlas-coordinate-search");
+        ClipboardLocationChecks.verify(context, compact, state);
         closeAtlas(context, compact);
 
         context.runOnClient(client -> {
@@ -287,6 +311,10 @@ public final class MapVerification implements FabricClientGameTest {
             context.waitTicks(10);
             captions = context.computeOnClient(client -> atlasCaptions(controller));
         }
+        // Avoid counting the deliberately dark hover outline of a territory as a caption artifact.
+        var close = requireAction(context, screen, "Close atlas");
+        move(context, close.centerX(), close.centerY());
+        context.waitTicks(4);
         Path shot = context.takeScreenshot(frame);
         check(captions.size() >= (screen.width < 400 ? 1 : 2), frame + " exercises visible map captions");
         check(!DiagonalStreakCheck.hasStreaks(shot), frame + " has no long parallel dark streaks");

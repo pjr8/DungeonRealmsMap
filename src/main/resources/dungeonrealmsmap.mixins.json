@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.dungeonrealms.map.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["BossHealthOverlayAccessor", "ChatComponentMixin", "ChatScreenMixin", "ClientLevelMixin", "HudTitleMixin"]
+}
